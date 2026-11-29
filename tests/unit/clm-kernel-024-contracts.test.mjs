@@ -29,14 +29,15 @@ import {
 } from '../../server/mcard-modality.mjs';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const EXPECTED_026_INTEGRITY =
-  'sha512-btzi4BD6Sdcc/8bUCxkYY6nN5s3Mf8putkbNyO/4lIpMR11BpchrzFIlmwWfO7H4Rc9ouam0Ljeu32CRhY3uiA==';
+// npm registry integrity of clm-kernel-0.0.28.tgz (`npm view clm-kernel@0.0.28 dist.integrity`).
+const EXPECTED_KERNEL_INTEGRITY =
+  'sha512-eJjsFph1Iv9ykkJ/H0F5Q+IqP7rscK9dXt9cwfVcBePjQknueTw4Z5RLFDjTIqjTHyp5Sk8IGxh3mBnOlThRsw==';
 
-test('KC-01: clm-kernel@0.0.26 metadata subpaths and LandingPage lockfile integrity are authentic', () => {
+test('KC-01: clm-kernel@0.0.28 metadata subpaths and LandingPage lockfile integrity are authentic', () => {
   const pkgJsonPath = findPackageJSON('clm-kernel', import.meta.url);
   const pkgDir = path.dirname(pkgJsonPath);
   const installedPkg = JSON.parse(fs.readFileSync(pkgJsonPath, 'utf8'));
-  assert.equal(installedPkg.version, '0.0.26');
+  assert.equal(installedPkg.version, '0.0.28');
 
   const surfacePath = fileURLToPath(import.meta.resolve('clm-kernel/api-surface.json'));
   const capabilitiesPath = fileURLToPath(import.meta.resolve('clm-kernel/published-capabilities.json'));
@@ -50,15 +51,15 @@ test('KC-01: clm-kernel@0.0.26 metadata subpaths and LandingPage lockfile integr
   const byId = new Map(capabilities.capabilities.map((cap) => [cap.id, cap]));
   for (let i = 1; i <= 24; i += 1) {
     const id = `KC-${String(i).padStart(2, '0')}`;
-    assert.equal(byId.get(id)?.status, 'ready', `${id} must be ready in clm-kernel@0.0.26`);
+    assert.equal(byId.get(id)?.status, 'ready', `${id} must be ready in clm-kernel@0.0.28`);
   }
-  assert.equal(byId.get('KC-26')?.status, 'ready', 'KC-26 must be ready in clm-kernel@0.0.26');
+  assert.equal(byId.get('KC-26')?.status, 'ready', 'KC-26 must be ready in clm-kernel@0.0.28');
 
   const lock = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'package-lock.json'), 'utf8'));
   const lockEntry = lock.packages['node_modules/clm-kernel'];
-  assert.equal(lockEntry.version, '0.0.26');
-  assert.equal(lockEntry.resolved, 'https://registry.npmjs.org/clm-kernel/-/clm-kernel-0.0.26.tgz');
-  assert.equal(lockEntry.integrity, EXPECTED_026_INTEGRITY);
+  assert.equal(lockEntry.version, '0.0.28');
+  assert.equal(lockEntry.resolved, 'https://registry.npmjs.org/clm-kernel/-/clm-kernel-0.0.28.tgz');
+  assert.equal(lockEntry.integrity, EXPECTED_KERNEL_INTEGRITY);
 });
 
 test('KC-02: runConsumerConformance passes on Node SQLite MCardFileSystem with zero failed cases', async () => {
@@ -216,7 +217,7 @@ transitions:
   assert.equal(tokenState.p2.length, 0);
 });
 
-test('KC-15: mcard-modality supports clm-kernel@0.0.26 95-type dictionary and compound extensions', () => {
+test('KC-15: mcard-modality supports clm-kernel@0.0.28 95-type dictionary and compound extensions', () => {
   const jsxRes = classifyMCardModality('export const App = () => <div />;', { filename: 'App.jsx' });
   assert.equal(jsxRes.mimeType, 'text/jsx');
   assert.equal(jsxRes.modality, 'code');
