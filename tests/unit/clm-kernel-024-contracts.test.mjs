@@ -29,15 +29,15 @@ import {
 } from '../../server/mcard-modality.mjs';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-// npm registry integrity of clm-kernel-0.0.28.tgz (`npm view clm-kernel@0.0.28 dist.integrity`).
+// npm registry integrity of clm-kernel-0.0.29.tgz (`npm view clm-kernel@0.0.29 dist.integrity`).
 const EXPECTED_KERNEL_INTEGRITY =
-  'sha512-eJjsFph1Iv9ykkJ/H0F5Q+IqP7rscK9dXt9cwfVcBePjQknueTw4Z5RLFDjTIqjTHyp5Sk8IGxh3mBnOlThRsw==';
+  'sha512-oRkgpXbVYROwVCHIh4KolTQ6JCE7tgPOFZXIiZXRifqFxBdzjAdihKcuRoDRIBvSj1WLZmOmW1caSyHgoj72nw==';
 
-test('KC-01: clm-kernel@0.0.28 metadata subpaths and LandingPage lockfile integrity are authentic', () => {
+test('KC-01: clm-kernel@0.0.29 metadata subpaths and LandingPage lockfile integrity are authentic', () => {
   const pkgJsonPath = findPackageJSON('clm-kernel', import.meta.url);
   const pkgDir = path.dirname(pkgJsonPath);
   const installedPkg = JSON.parse(fs.readFileSync(pkgJsonPath, 'utf8'));
-  assert.equal(installedPkg.version, '0.0.28');
+  assert.equal(installedPkg.version, '0.0.29');
 
   const surfacePath = fileURLToPath(import.meta.resolve('clm-kernel/api-surface.json'));
   const capabilitiesPath = fileURLToPath(import.meta.resolve('clm-kernel/published-capabilities.json'));
@@ -51,14 +51,14 @@ test('KC-01: clm-kernel@0.0.28 metadata subpaths and LandingPage lockfile integr
   const byId = new Map(capabilities.capabilities.map((cap) => [cap.id, cap]));
   for (let i = 1; i <= 24; i += 1) {
     const id = `KC-${String(i).padStart(2, '0')}`;
-    assert.equal(byId.get(id)?.status, 'ready', `${id} must be ready in clm-kernel@0.0.28`);
+    assert.equal(byId.get(id)?.status, 'ready', `${id} must be ready in clm-kernel@0.0.29`);
   }
-  assert.equal(byId.get('KC-26')?.status, 'ready', 'KC-26 must be ready in clm-kernel@0.0.28');
+  assert.equal(byId.get('KC-26')?.status, 'ready', 'KC-26 must be ready in clm-kernel@0.0.29');
 
   const lock = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'package-lock.json'), 'utf8'));
   const lockEntry = lock.packages['node_modules/clm-kernel'];
-  assert.equal(lockEntry.version, '0.0.28');
-  assert.equal(lockEntry.resolved, 'https://registry.npmjs.org/clm-kernel/-/clm-kernel-0.0.28.tgz');
+  assert.equal(lockEntry.version, '0.0.29');
+  assert.equal(lockEntry.resolved, 'https://registry.npmjs.org/clm-kernel/-/clm-kernel-0.0.29.tgz');
   assert.equal(lockEntry.integrity, EXPECTED_KERNEL_INTEGRITY);
 });
 
