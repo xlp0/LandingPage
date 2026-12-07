@@ -4,10 +4,13 @@
 | --- | --- |
 | Audience | Developers, operators, and release reviewers inspecting historical release milestones |
 | BMAD Owner | Tech Writer (`bmad-agent-tech-writer`) and Scrum Master |
-| Status / Scope | Historical release log; earlier SMO/ERB entries record historical `0.0.9` and `0.0.10` milestones superseded by `clm-kernel@0.0.29` |
+| Status / Scope | Historical release log; earlier SMO/ERB entries record historical `0.0.9` and `0.0.10` milestones superseded by `clm-kernel@0.0.30` |
 All notable changes to the PKC Landing Page are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+
+- **Published `clm-kernel@0.0.30` Consensus (`0.0.31` Workspace, `2026-12-07`)**:
+  - Upgraded published `clm-kernel@0.0.30` (`sha512-bFCiH8q6SwtUFNCDm3wH7mmTdtfJtMlBFSXMhT1GTFJc7Ec33SZ2RlZxm9gXyGu9a3V6WFqyiMhOlxDXOVoa9A==`) across `package.json`, `package-lock.json`, `tools/ui-verify/{package.json,package-lock.json}`, `server/mcard-api.mjs` (`KERNEL_PROVENANCE = 'clm-kernel@0.0.30'`), `server/mcard-modality.mjs` (`KERNEL_PROVENANCE = 'clm-kernel@0.0.30'`), `js/harness/recorder.js` (`DEFAULT_CLM_KERNEL_VERSION = '0.0.30'`), unit contract suites (`tests/unit/clm-kernel-024-contracts.test.mjs`, `tests/unit/server-and-renderer-contracts.test.mjs`, `tests/unit/test-run-schema.test.mjs`, `tests/unit/check-docs-net-ids.test.mjs`), `README.md`, `tests/README.md`, `tests/TEST_DOCUMENTATION.md`, and `docs/`, tracking active `clm/` workspace `0.0.31`.
 
 - **Published `clm-kernel@0.0.29` Consensus (`0.0.30` Workspace, `2026-12-01`)**:
   - Upgraded published `clm-kernel@0.0.29` (`sha512-oRkgpXbVYROwVCHIh4KolTQ6JCE7tgPOFZXIiZXRifqFxBdzjAdihKcuRoDRIBvSj1WLZmOmW1caSyHgoj72nw==`) across `package.json`, `package-lock.json`, `tools/ui-verify/{package.json,package-lock.json}`, `server/mcard-api.mjs` (`KERNEL_PROVENANCE = 'clm-kernel@0.0.29'`), `server/mcard-modality.mjs` (`KERNEL_PROVENANCE = 'clm-kernel@0.0.29'`), `js/harness/recorder.js` (`DEFAULT_CLM_KERNEL_VERSION = '0.0.29'`), unit contract suites (`tests/unit/clm-kernel-024-contracts.test.mjs`, `tests/unit/server-and-renderer-contracts.test.mjs`, `tests/unit/test-run-schema.test.mjs`, `tests/unit/check-docs-net-ids.test.mjs`), `README.md`, `tests/README.md`, `tests/TEST_DOCUMENTATION.md`, and `docs/`, tracking active `clm/` workspace `0.0.30` and verified by `npm run docs:check` (`298` docs) and `npm run test:unit` (`322/322` tests).
