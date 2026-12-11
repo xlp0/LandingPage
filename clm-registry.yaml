@@ -1977,7 +1977,7 @@ sprints:
     code: TKN-01
     title: Sprint TKN-01 Submodule reuse contract, narrow-waist parity, and estate pins
     dod:
-      total: 8
+      total: 11
       vcard_refs:
         - vcard:tkn-01:dod_tkn_01_01_the_one_primitive_descriptor_source_projects_into_
         - vcard:tkn-01:dod_tkn_01_02_the_finite_primitive_case_matrix_reproduces_equal_
@@ -1987,6 +1987,9 @@ sprints:
         - vcard:tkn-01:dod_tkn_01_06_the_clone_lane_runs_on_the_commit_that_holds_the_w
         - vcard:tkn-01:dod_tkn_01_07_clm_kernel_clm_rust_core_tests_hash_algorithm_vect
         - vcard:tkn-01:dod_tkn_01_08_the_case_non_ascii_utf8_carries_edge_classes_non_a
+        - vcard:tkn-01:dod_tkn_01_09_both_satori_codecs_verify_the_message_preimage_and
+        - vcard:tkn-01:dod_tkn_01_10_the_studio_reuse_baselines_named_in_architectural_
+        - vcard:tkn-01:dod_tkn_01_11_the_kernel_stays_on_the_0_0_x_line_through_wave_1_
       state: sealed
   - handle: urn:pcard:sprint:TKN-02
     card_type: pcard
@@ -1994,13 +1997,15 @@ sprints:
     code: TKN-02
     title: Sprint TKN-02 Sovereign identity core, DID custody, delegation, and recovery
     dod:
-      total: 6
+      total: 8
       vcard_refs:
         - vcard:tkn-02:dod_tkn_02_01_clm_kernel_clm_rust_core_src_layer3_identity_chain
         - vcard:tkn-02:dod_tkn_02_02_clm_kernel_clm_rust_core_tests_identity_custody_ne
         - vcard:tkn-02:dod_tkn_02_03_a_recovery_bundle_exported_by_clm_kernel_clm_rust_
         - vcard:tkn-02:dod_tkn_02_04_clm_types_lattice_handle_taxonomy_json_gains_kind_
         - vcard:tkn-02:dod_tkn_02_05_clm_stays_standalone_clone_certified_with_zero_upw
+        - vcard:tkn-02:dod_tkn_02_07_an_interrupted_rotation_leaves_exactly_one_of_the_
+        - vcard:tkn-02:dod_tkn_02_08_the_string_key_retirement_keeps_the_public_surface
         - vcard:tkn-02:dod_tkn_02_06_clm_kernel_clm_rust_core_tests_identity_keychain_r
       state: sealed
   - handle: urn:pcard:sprint:TKN-03
@@ -2009,10 +2014,12 @@ sprints:
     code: TKN-03
     title: Sprint TKN-03 kernel node gateway, writer lease, and thin transports
     dod:
-      total: 9
+      total: 11
       vcard_refs:
         - vcard:tkn-03:dod_tkn_03_01_clm_kernel_clm_rust_core_src_layer4_node_gateway_r
         - vcard:tkn-03:dod_tkn_03_02_clm_kernel_clm_rust_core_src_layer2_writer_lease_r
+        - vcard:tkn-03:dod_tkn_03_10_every_kernel_owned_sqlite_file_sets_pragma_user_ve
+        - vcard:tkn-03:dod_tkn_03_11_a_card_above_max_inline_card_bytes_round_trips_ove
         - vcard:tkn-03:dod_tkn_03_03_the_host_in_layer4_commands_serve_stdio_rs_serves_
         - vcard:tkn-03:dod_tkn_03_04_clm_bindings_tauri_plugin_clm_src_lib_rs_exposes_o
         - vcard:tkn-03:dod_tkn_03_05_clm_stays_standalone_clone_certified_at_the_pinned
@@ -2021,22 +2028,33 @@ sprints:
         - vcard:tkn-03:dod_tkn_03_08_card_describe_returns_carddescription_carrying_the
         - vcard:tkn-03:dod_tkn_03_09_clm_kernel_clm_rust_core_src_layer4_node_methods_m
       state: sealed
+  - handle: urn:pcard:sprint:TKN-03a
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: TKN-03a
+    title: Sprint TKN-03A kernel first-run identity, bundled corpus, and ready record
+    dod:
+      total: 4
+      vcard_refs:
+        - vcard:tkn-03a:dod_tkn_03a_01_clm_kernel_clm_rust_core_tests_first_run_and_corp
+        - vcard:tkn-03a:dod_tkn_03a_02_clm_kernel_clm_rust_core_src_layer4_ready_record_
+        - vcard:tkn-03a:dod_tkn_03a_03_the_seven_first_run_rows_carry_their_capability_a
+        - vcard:tkn-03a:dod_tkn_03a_04_clm_stays_standalone_clone_certified_with_the_new
+      state: sealed
   - handle: urn:pcard:sprint:TKN-04
     card_type: pcard
     archetype: ClmTriadManifest
     code: TKN-04
     title: Sprint TKN-04 root Tauri shell, first-run identity, and offline first boot
     dod:
-      total: 8
+      total: 6
       vcard_refs:
         - vcard:tkn-04:dod_tkn_04_01_app_src_tauri_src_main_rs_compiles_with_zero_tauri
-        - vcard:tkn-04:dod_tkn_04_02_clm_kernel_clm_rust_core_tests_first_run_and_corpu
-        - vcard:tkn-04:dod_tkn_04_03_app_src_tauri_resources_seed_manifest_json_resolve
-        - vcard:tkn-04:dod_tkn_04_04_mcard_studio_src_edge_tauri_kernelgatewayclient_ts
-        - vcard:tkn-04:dod_tkn_04_05_repository_root_tracked_top_level_entries_stay_wit
-        - vcard:tkn-04:dod_tkn_04_06_tests_ci_test_app_build_scripts_py_proves_that_eac
-        - vcard:tkn-04:dod_tkn_04_07_clm_kernel_clm_rust_core_src_layer4_ready_record_r
-        - vcard:tkn-04:dod_tkn_04_08_mcard_studio_src_core_intents_togatewaycall_ts_hol
+        - vcard:tkn-04:dod_tkn_04_02_app_src_tauri_resources_seed_manifest_json_resolve
+        - vcard:tkn-04:dod_tkn_04_03_mcard_studio_src_edge_tauri_kernelgatewayclient_ts
+        - vcard:tkn-04:dod_tkn_04_04_repository_root_tracked_top_level_entries_stay_wit
+        - vcard:tkn-04:dod_tkn_04_05_tests_ci_test_app_build_scripts_py_proves_that_eac
+        - vcard:tkn-04:dod_tkn_04_06_mcard_studio_src_core_intents_togatewaycall_ts_hol
       state: sealed
   - handle: urn:pcard:sprint:TKN-05
     card_type: pcard
@@ -2059,10 +2077,12 @@ sprints:
     code: TKN-06
     title: Sprint TKN-06 Seed-node storage vault budget pins and folder mount
     dod:
-      total: 7
+      total: 9
       vcard_refs:
         - vcard:tkn-06:dod_tkn_06_01_clm_kernel_clm_rust_core_src_layer2_seed_vault_rs_
         - vcard:tkn-06:dod_tkn_06_02_clm_kernel_clm_rust_core_tests_workspace_mount_neg
+        - vcard:tkn-06:dod_tkn_06_08_clm_kernel_clm_rust_core_tests_seed_vault_root_rs_
+        - vcard:tkn-06:dod_tkn_06_09_the_stage_rules_every_method_adding_sprint_runs_fi
         - vcard:tkn-06:dod_tkn_06_03_landingpage_tools_node_lab_suites_storage_budget_p
         - vcard:tkn-06:dod_tkn_06_04_mcard_studio_src_ui_renderers_storagebudgetpresent
         - vcard:tkn-06:dod_tkn_06_05_landingpage_tools_node_lab_native_storage_native_m
@@ -2296,7 +2316,7 @@ sprints:
     code: TKN-20
     title: Sprint TKN-20 Reticulum node lifecycle binding and honest link state
     dod:
-      total: 7
+      total: 8
       vcard_refs:
         - vcard:tkn-20:dod_tkn_20_01_clm_kernel_clm_rust_core_src_layer3_mesh_reticulum
         - vcard:tkn-20:dod_tkn_20_02_clm_kernel_clm_rust_core_tests_binding_card_negati
@@ -2305,6 +2325,7 @@ sprints:
         - vcard:tkn-20:dod_tkn_20_05_no_call_path_leads_from_a_node_gateway_method_hand
         - vcard:tkn-20:dod_tkn_20_06_clm_kernel_clm_rust_core_src_layer3_mesh_routing_p
         - vcard:tkn-20:dod_tkn_20_07_clm_kernel_clm_rust_core_tests_binding_rotation_an
+        - vcard:tkn-20:dod_tkn_20_08_a_sealed_policy_card_is_written_to_routing_mesh_db
       state: sealed
   - handle: urn:pcard:sprint:TKN-21
     card_type: pcard
@@ -7239,8 +7260,8 @@ sprints:
 
 projection_provenance:
   generated_from: registry/sprints.yaml
-  source_sha256: 931cb14e89405796c4396355fe4e6012b4577c6a633e9a630ff0ab5f25eeb2fa
-  projection_sha256: 1a6fd2aed87cbc05d3cbee7d7f4d8829b5cc74aa9c88ab0fc811ece720621b87
+  source_sha256: 619f79210aa80a78aadc0b68bd01745ecbc748313f4035c3ce240456b112704d
+  projection_sha256: 8777e2103e3155dda4bbe404df0000c53324c29b61179499cb7e0974caecb68b
   kernel_version: 0.0.31
-  sprint_count: 372
+  sprint_count: 373
   unresolved_trace_refs: 0
