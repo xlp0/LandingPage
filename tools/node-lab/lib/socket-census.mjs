@@ -3,6 +3,10 @@ import { basename } from 'node:path';
 import { appendFileSync } from 'node:fs';
 import { members, processes } from './process-group.mjs';
 
+function unspecified(address) {
+  const ip = address.replace(/^\[/, '').replace(/\]$/, '').toLowerCase();
+  return ip === '::' || ip === '0.0.0.0';
+}
 function loopback(address) {
   const ip = address.replace(/^\[/, '').replace(/\]$/, '').toLowerCase();
   return ip === '::1' || /^127\.\d+\.\d+\.\d+$/.test(ip) || /^::ffff:127\.\d+\.\d+\.\d+$/.test(ip);
@@ -18,17 +22,25 @@ export function sockets(pids) {
     const script =
       '$ErrorActionPreference="Stop";$p=@(' +
       ids +
-      ');$t=@(Get-NetTCPConnection | Where-Object {$_.OwningProcess -in $p} | Select-Object OwningProcess,LocalAddress,RemoteAddress,State);$u=@(Get-NetUDPEndpoint | Where-Object {$_.OwningProcess -in $p} | Select-Object OwningProcess,LocalAddress);ConvertTo-Json -Compress -InputObject @($t+$u)';
+      ');$t=@(Get-NetTCPConnection | Where-Object {$_.OwningProcess -in $p} | Select-Object OwningProcess,LocalAddress,RemoteAddress,State);$u=@(Get-NetUDPEndpoint | Where-Object {$_.OwningProcess -in $p} | Select-Object OwningProcess,LocalAddress,LocalPort);ConvertTo-Json -Compress -InputObject @($t+$u)';
     const result = spawnSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', script], {
       encoding: 'utf8',
       windowsHide: true,
     });
     if (result.error || result.status !== 0) throw result.error ?? new Error(result.stderr);
-    return JSON.parse(result.stdout).filter(
-      (row) =>
+    return JSON.parse(result.stdout).filter((row) => {
+      if (
+        (row.State === 100 || row.State === 'Bound') &&
+        unspecified(row.LocalAddress) &&
+        (!row.RemoteAddress || unspecified(row.RemoteAddress))
+      ) {
+        return false;
+      }
+      return (
         !loopback(row.LocalAddress) ||
-        (row.RemoteAddress && row.State !== 2 && row.State !== 'Listen' && !loopback(row.RemoteAddress)),
-    );
+        (row.RemoteAddress && row.State !== 2 && row.State !== 'Listen' && !loopback(row.RemoteAddress))
+      );
+    });
   }
   const result = spawnSync('lsof', ['-w', '-nP', '-a', '-i', '-p', pids.join(','), '-Fpn'], { encoding: 'utf8' });
   if (result.error || ![0, 1].includes(result.status) || (result.status === 1 && result.stderr.trim()))
@@ -76,17 +88,28 @@ export function startCensus(binary, log) {
       failure ??= e;
     }
   };
-  const timer = setInterval(tick, 500);
+  let active = true;
+  let timer;
+  const schedule = () => {
+    if (!active) return;
+    timer = setTimeout(() => {
+      tick();
+      schedule();
+    }, 500);
+  };
+  schedule();
   return {
     stop() {
-      clearInterval(timer);
+      active = false;
+      clearTimeout(timer);
     },
     sample() {
       tick();
       if (failure) throw failure;
     },
     finish() {
-      clearInterval(timer);
+      active = false;
+      clearTimeout(timer);
       tick();
       if (failure) throw failure;
       if (!observed) throw new Error('socket census never observed the packaged app');
