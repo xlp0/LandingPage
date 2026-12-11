@@ -8,8 +8,10 @@ export function preflight(suites, environment) {
     if (!(name in environment)) throw new Error('unset prerequisite ' + name);
     if (!environment[name]?.trim()) throw new Error('empty prerequisite ' + name);
     const path = resolve(environment[name]);
-    if (!statSync(path, { throwIfNoEntry: false })?.isFile())
-      throw new Error('missing binary for ' + name + ' at ' + path);
+    const entry = statSync(path, { throwIfNoEntry: false });
+    if (name === 'TKN_TEST_PICK_PATH') {
+      if (!entry?.isDirectory()) throw new Error('missing test picker directory at ' + path);
+    } else if (!entry?.isFile()) throw new Error('missing binary for ' + name + ' at ' + path);
     paths[name] = path;
   }
   return paths;

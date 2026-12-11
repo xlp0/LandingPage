@@ -221,6 +221,51 @@
       "applies_to": []
     },
     {
+      "name": "mount.list",
+      "capability": "card.read",
+      "streaming": false,
+      "sets": [
+        "workbench",
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
+      "name": "mount.read",
+      "capability": "card.read",
+      "streaming": false,
+      "sets": [
+        "workbench",
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
+      "name": "mount.register",
+      "capability": "vault.manage",
+      "streaming": false,
+      "sets": [
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
+      "name": "mount.register_path",
+      "capability": "vault.manage",
+      "streaming": false,
+      "sets": [],
+      "applies_to": []
+    },
+    {
+      "name": "mount.revoke",
+      "capability": "vault.manage",
+      "streaming": false,
+      "sets": [
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
       "name": "node.diagnose_stream",
       "capability": "card.read",
       "streaming": true,
@@ -269,8 +314,92 @@
         "console"
       ],
       "applies_to": []
+    },
+    {
+      "name": "vault.evict",
+      "capability": "vault.manage",
+      "streaming": false,
+      "sets": [
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
+      "name": "vault.evict_preview",
+      "capability": "card.read",
+      "streaming": false,
+      "sets": [
+        "workbench",
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
+      "name": "vault.get",
+      "capability": "card.read",
+      "streaming": false,
+      "sets": [
+        "workbench",
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
+      "name": "vault.pin",
+      "capability": "vault.manage",
+      "streaming": false,
+      "sets": [
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
+      "name": "vault.put",
+      "capability": "vault.manage",
+      "streaming": false,
+      "sets": [
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
+      "name": "vault.set_budget",
+      "capability": "vault.manage",
+      "streaming": false,
+      "sets": [
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
+      "name": "vault.set_root",
+      "capability": "vault.manage",
+      "streaming": false,
+      "sets": [
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
+      "name": "vault.status",
+      "capability": "card.read",
+      "streaming": false,
+      "sets": [
+        "workbench",
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
+      "name": "vault.unpin",
+      "capability": "vault.manage",
+      "streaming": false,
+      "sets": [
+        "console"
+      ],
+      "applies_to": []
     }
   ],
-  "rows_sha256": "8a8495b15bc5690f6225b3dc73dfd8226f5aa9ffc9c57a6ec30b1fdf7914ed29",
-  "schema_sha256": "d00d9e67e9bb7b966cb10627731f80263cce3ea48629bc0c28f51c3b0cae9dcc"
+  "rows_sha256": "f14b52f3bb16a51f1817e3e512c5017f3dae7ee42c90ad17fc1d11fa244cdd62",
+  "schema_sha256": "2675e54890066004fb37bd7ec624ad93e73624275d9526496573a841fb3a4091"
 }

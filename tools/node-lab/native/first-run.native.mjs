@@ -29,7 +29,7 @@ async function selectCard(browser, hash) {
     await click(browser, 'button=More cards');
   await click(browser, 'button=' + hash);
 }
-async function restoreOrCreate(browser, previous, passphrase) {
+export async function restoreOrCreate(browser, previous, passphrase) {
   if (previous) {
     await click(browser, 'summary');
     await field(browser, 'textarea[name=bundle]', previous);
@@ -66,7 +66,9 @@ export async function run({ paths, profile, baseline, output }) {
   const binary = paths.TKN_APP_BINARY,
     passphrase = randomBytes(24).toString('base64url');
   const census = startCensus(binary, join(output, 'sockets.jsonl'));
-  let original,
+  let sockets,
+    webview,
+    original,
     tests = 0;
   try {
     for (const restore of [false, true]) {
@@ -76,6 +78,7 @@ export async function run({ paths, profile, baseline, output }) {
         const browser = app.browser;
         await selectWindow(browser, 'console');
         checkMethodTable(await gateway(browser, 'node.methods'), baseline);
+        webview = await browser.execute(() => navigator.userAgent);
         await ready(dir, baseline);
         census.sample();
         assert.equal((await gateway(browser, 'identity.first_run_status')).step, 'none');
@@ -147,8 +150,9 @@ export async function run({ paths, profile, baseline, output }) {
       }
       await delay(150);
     }
+    sockets = census.finish();
   } finally {
-    var sockets = census.finish();
+    census.stop();
   }
-  return { tests, skips: 0, sockets };
+  return { tests, skips: 0, sockets, webview };
 }

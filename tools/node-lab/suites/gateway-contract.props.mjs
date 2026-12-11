@@ -137,7 +137,10 @@ export async function run({ paths, profile }) {
         }
         const initial = await node.call('handle.history', { handle });
         assert.deepEqual(initial.items, [refs[0]]);
-        assert.throws(() => assert.deepEqual(initial.items, refs), 'no-op rebind must fail history control');
+        // Rebinding the current B to itself is the negative control for the B-to-A transition.
+        await node.call('handle.bind', { handle, hash: refs[1] });
+        assert.deepEqual(await node.call('handle.history', { handle }), initial);
+        assert.notEqual((await node.call('handle.resolve', { handle })).hash, refs[0]);
         await node.call('handle.bind', { handle, hash: refs[0] });
         assert.equal((await node.call('handle.resolve', { handle })).hash, refs[0]);
         const before = await node.call('handle.history', { handle });

@@ -4,8 +4,8 @@ import { canonicalJson, sha256 } from './canonical-json.mjs';
 
 const MAX_FRAME = 1048576;
 export class RpcError extends Error {
-  constructor(frame) {
-    super(frame.error.message);
+  constructor(frame, method) {
+    super(method + ': ' + frame.error.message);
     this.kind = frame.error.data.kind;
     this.code = frame.error.code;
   }
@@ -19,11 +19,21 @@ export class StdioNode {
   #stderr = '';
   #exit;
 
-  constructor(bin, profile, role = 'console') {
+  constructor(bin, profile, role = 'console', vaultRoot) {
     this.role = role;
     this.child = spawn(
       bin,
-      ['serve', '--stdio', '--role', role, '--profile-dir', profile, '--keystore', 'file'],
+      [
+        'serve',
+        '--stdio',
+        '--role',
+        role,
+        '--profile-dir',
+        profile,
+        '--keystore',
+        'file',
+        ...(vaultRoot ? ['--vault-root', vaultRoot] : []),
+      ],
       {
         stdio: ['pipe', 'pipe', 'pipe'],
         windowsHide: true,
@@ -88,7 +98,7 @@ export class StdioNode {
       const expected = { UnknownMethod: -32601, InvalidParams: -32602 }[frame.error.data.kind] ?? -32000;
       if (frame.error.code !== expected) throw new Error('error code differs from declared kind');
       this.#pending.delete(frame.id);
-      item.reject(new RpcError(frame));
+      item.reject(new RpcError(frame, item.method));
       return;
     }
     if (frame.result.digest !== 'sha256:' + sha256(canonicalJson(frame.result.value)))
@@ -104,7 +114,7 @@ export class StdioNode {
     if (bytes.length > MAX_FRAME) throw new Error('request exceeds frame limit');
     let timer;
     const reply = new Promise((resolve, reject) => {
-      this.#pending.set(id, { resolve, reject, onEvent, next: 0 });
+      this.#pending.set(id, { method, resolve, reject, onEvent, next: 0 });
       timer = setTimeout(() => this.#fail(new Error('request timed out: ' + method)), 90000);
       this.child.stdin.write(bytes);
     }).finally(() => clearTimeout(timer));
@@ -132,8 +142,8 @@ export class StdioNode {
   }
 }
 
-export async function withNode(bin, profile, role, operation) {
-  const node = new StdioNode(bin, profile, role);
+export async function withNode(bin, profile, role, operation, vaultRoot) {
+  const node = new StdioNode(bin, profile, role, vaultRoot);
   try {
     return await operation(node);
   } finally {

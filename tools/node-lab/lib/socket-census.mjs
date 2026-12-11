@@ -78,6 +78,9 @@ export function startCensus(binary, log) {
   };
   const timer = setInterval(tick, 500);
   return {
+    stop() {
+      clearInterval(timer);
+    },
     sample() {
       tick();
       if (failure) throw failure;

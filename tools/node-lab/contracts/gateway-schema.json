@@ -158,12 +158,26 @@
             "module.mount",
             "module.replace",
             "module.unload",
+            "mount.list",
+            "mount.read",
+            "mount.register",
+            "mount.register_path",
+            "mount.revoke",
             "node.diagnose_stream",
             "node.methods",
             "node.status",
             "session.close",
             "session.open",
-            "stream.cancel"
+            "stream.cancel",
+            "vault.evict",
+            "vault.evict_preview",
+            "vault.get",
+            "vault.pin",
+            "vault.put",
+            "vault.set_budget",
+            "vault.set_root",
+            "vault.status",
+            "vault.unpin"
           ]
         },
         "params": {"type": "object"}
@@ -270,6 +284,26 @@
           "then": {"properties": {"params": {"$ref": "#/x-node/contracts/module.unload/params"}}}
         },
         {
+          "if": {"properties": {"method": {"const": "mount.list"}}},
+          "then": {"properties": {"params": {"$ref": "#/x-node/contracts/mount.list/params"}}}
+        },
+        {
+          "if": {"properties": {"method": {"const": "mount.read"}}},
+          "then": {"properties": {"params": {"$ref": "#/x-node/contracts/mount.read/params"}}}
+        },
+        {
+          "if": {"properties": {"method": {"const": "mount.register"}}},
+          "then": {"properties": {"params": {"$ref": "#/x-node/contracts/mount.register/params"}}}
+        },
+        {
+          "if": {"properties": {"method": {"const": "mount.register_path"}}},
+          "then": {"properties": {"params": {"$ref": "#/x-node/contracts/mount.register_path/params"}}}
+        },
+        {
+          "if": {"properties": {"method": {"const": "mount.revoke"}}},
+          "then": {"properties": {"params": {"$ref": "#/x-node/contracts/mount.revoke/params"}}}
+        },
+        {
           "if": {"properties": {"method": {"const": "node.diagnose_stream"}}},
           "then": {"properties": {"params": {"$ref": "#/x-node/contracts/node.diagnose_stream/params"}}}
         },
@@ -292,6 +326,42 @@
         {
           "if": {"properties": {"method": {"const": "stream.cancel"}}},
           "then": {"properties": {"params": {"$ref": "#/x-node/contracts/stream.cancel/params"}}}
+        },
+        {
+          "if": {"properties": {"method": {"const": "vault.evict"}}},
+          "then": {"properties": {"params": {"$ref": "#/x-node/contracts/vault.evict/params"}}}
+        },
+        {
+          "if": {"properties": {"method": {"const": "vault.evict_preview"}}},
+          "then": {"properties": {"params": {"$ref": "#/x-node/contracts/vault.evict_preview/params"}}}
+        },
+        {
+          "if": {"properties": {"method": {"const": "vault.get"}}},
+          "then": {"properties": {"params": {"$ref": "#/x-node/contracts/vault.get/params"}}}
+        },
+        {
+          "if": {"properties": {"method": {"const": "vault.pin"}}},
+          "then": {"properties": {"params": {"$ref": "#/x-node/contracts/vault.pin/params"}}}
+        },
+        {
+          "if": {"properties": {"method": {"const": "vault.put"}}},
+          "then": {"properties": {"params": {"$ref": "#/x-node/contracts/vault.put/params"}}}
+        },
+        {
+          "if": {"properties": {"method": {"const": "vault.set_budget"}}},
+          "then": {"properties": {"params": {"$ref": "#/x-node/contracts/vault.set_budget/params"}}}
+        },
+        {
+          "if": {"properties": {"method": {"const": "vault.set_root"}}},
+          "then": {"properties": {"params": {"$ref": "#/x-node/contracts/vault.set_root/params"}}}
+        },
+        {
+          "if": {"properties": {"method": {"const": "vault.status"}}},
+          "then": {"properties": {"params": {"$ref": "#/x-node/contracts/vault.status/params"}}}
+        },
+        {
+          "if": {"properties": {"method": {"const": "vault.unpin"}}},
+          "then": {"properties": {"params": {"$ref": "#/x-node/contracts/vault.unpin/params"}}}
         }
       ]
     },
@@ -354,7 +424,12 @@
                     "Unavailable",
                     "Internal",
                     "ModuleDraining",
-                    "ModuleFailed"
+                    "ModuleFailed",
+                    "BudgetExceeded",
+                    "VaultRootUnavailable",
+                    "ScopeEscapeDenied",
+                    "PreviewStale",
+                    "VaultIntegrityError"
                   ]
                 }
               },
@@ -390,7 +465,12 @@
                         "Unavailable",
                         "Internal",
                         "ModuleDraining",
-                        "ModuleFailed"
+                        "ModuleFailed",
+                        "BudgetExceeded",
+                        "VaultRootUnavailable",
+                        "ScopeEscapeDenied",
+                        "PreviewStale",
+                        "VaultIntegrityError"
                       ]
                     }
                   }
@@ -531,7 +611,21 @@
             "identity.export_recovery",
             "identity.first_run_status",
             "identity.restore",
-            "identity.verify_recovery"
+            "identity.verify_recovery",
+            "mount.list",
+            "mount.read",
+            "mount.register",
+            "mount.register_path",
+            "mount.revoke",
+            "vault.evict",
+            "vault.evict_preview",
+            "vault.get",
+            "vault.pin",
+            "vault.put",
+            "vault.set_budget",
+            "vault.set_root",
+            "vault.status",
+            "vault.unpin"
           ]
         },
         "params": {}
@@ -561,12 +655,26 @@
               "module.mount",
               "module.replace",
               "module.unload",
+              "mount.list",
+              "mount.read",
+              "mount.register",
+              "mount.register_path",
+              "mount.revoke",
               "node.diagnose_stream",
               "node.methods",
               "node.status",
               "session.close",
               "session.open",
-              "stream.cancel"
+              "stream.cancel",
+              "vault.evict",
+              "vault.evict_preview",
+              "vault.get",
+              "vault.pin",
+              "vault.put",
+              "vault.set_budget",
+              "vault.set_root",
+              "vault.status",
+              "vault.unpin"
             ]
           }
         }
@@ -773,6 +881,41 @@
         "applies_to": []
       },
       {
+        "name": "mount.list",
+        "capability": "card.read",
+        "streaming": false,
+        "sets": ["workbench", "console"],
+        "applies_to": []
+      },
+      {
+        "name": "mount.read",
+        "capability": "card.read",
+        "streaming": false,
+        "sets": ["workbench", "console"],
+        "applies_to": []
+      },
+      {
+        "name": "mount.register",
+        "capability": "vault.manage",
+        "streaming": false,
+        "sets": ["console"],
+        "applies_to": []
+      },
+      {
+        "name": "mount.register_path",
+        "capability": "vault.manage",
+        "streaming": false,
+        "sets": [],
+        "applies_to": []
+      },
+      {
+        "name": "mount.revoke",
+        "capability": "vault.manage",
+        "streaming": false,
+        "sets": ["console"],
+        "applies_to": []
+      },
+      {
         "name": "node.diagnose_stream",
         "capability": "card.read",
         "streaming": true,
@@ -805,6 +948,69 @@
         "capability": null,
         "streaming": false,
         "sets": ["workbench", "console"],
+        "applies_to": []
+      },
+      {
+        "name": "vault.evict",
+        "capability": "vault.manage",
+        "streaming": false,
+        "sets": ["console"],
+        "applies_to": []
+      },
+      {
+        "name": "vault.evict_preview",
+        "capability": "card.read",
+        "streaming": false,
+        "sets": ["workbench", "console"],
+        "applies_to": []
+      },
+      {
+        "name": "vault.get",
+        "capability": "card.read",
+        "streaming": false,
+        "sets": ["workbench", "console"],
+        "applies_to": []
+      },
+      {
+        "name": "vault.pin",
+        "capability": "vault.manage",
+        "streaming": false,
+        "sets": ["console"],
+        "applies_to": []
+      },
+      {
+        "name": "vault.put",
+        "capability": "vault.manage",
+        "streaming": false,
+        "sets": ["console"],
+        "applies_to": []
+      },
+      {
+        "name": "vault.set_budget",
+        "capability": "vault.manage",
+        "streaming": false,
+        "sets": ["console"],
+        "applies_to": []
+      },
+      {
+        "name": "vault.set_root",
+        "capability": "vault.manage",
+        "streaming": false,
+        "sets": ["console"],
+        "applies_to": []
+      },
+      {
+        "name": "vault.status",
+        "capability": "card.read",
+        "streaming": false,
+        "sets": ["workbench", "console"],
+        "applies_to": []
+      },
+      {
+        "name": "vault.unpin",
+        "capability": "vault.manage",
+        "streaming": false,
+        "sets": ["console"],
         "applies_to": []
       }
     ],
@@ -1230,6 +1436,126 @@
           "required": ["module", "status", "epoch"]
         }
       },
+      "mount.list": {
+        "params": {
+          "oneOf": [
+            {"type": "object", "properties": {}, "additionalProperties": false},
+            {
+              "type": "object",
+              "properties": {
+                "mount_handle": {"type": "string", "pattern": "^[A-Za-z0-9_-]{43}$"},
+                "relative_dir": {"type": "string"},
+                "cursor": {"type": "string", "pattern": "^[A-Za-z0-9_-]{43}$"},
+                "limit": {"type": "integer", "minimum": 1, "maximum": 500}
+              },
+              "additionalProperties": false,
+              "required": ["mount_handle", "relative_dir"]
+            }
+          ]
+        },
+        "value": {
+          "type": "object",
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "mount_handle": {"type": "string", "pattern": "^[A-Za-z0-9_-]{43}$"},
+                      "name": {"type": "string", "minLength": 1}
+                    },
+                    "additionalProperties": false,
+                    "required": ["mount_handle", "name"]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "name": {"type": "string", "minLength": 1},
+                      "kind": {"enum": ["file", "directory"]}
+                    },
+                    "additionalProperties": false,
+                    "required": ["name", "kind"]
+                  }
+                ]
+              }
+            },
+            "next_cursor": {"anyOf": [{"type": "string", "pattern": "^[A-Za-z0-9_-]{43}$"}, {"type": "null"}]}
+          },
+          "additionalProperties": false,
+          "required": ["items", "next_cursor"]
+        }
+      },
+      "mount.read": {
+        "params": {
+          "type": "object",
+          "properties": {
+            "mount_handle": {"type": "string", "pattern": "^[A-Za-z0-9_-]{43}$"},
+            "relative_path": {"type": "string", "minLength": 1}
+          },
+          "additionalProperties": false,
+          "required": ["mount_handle", "relative_path"]
+        },
+        "value": {
+          "type": "object",
+          "properties": {
+            "hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+            "content": {"$ref": "#/definitions/NodeBase64", "maxLength": 699052},
+            "size": {"type": "integer", "minimum": 0, "maximum": 18446744073709551615}
+          },
+          "additionalProperties": false,
+          "required": ["hash", "content", "size"]
+        }
+      },
+      "mount.register": {
+        "params": {
+          "type": "object",
+          "properties": {"pick_token": {"type": "string", "pattern": "^[A-Za-z0-9_-]{43}$"}},
+          "additionalProperties": false,
+          "required": ["pick_token"]
+        },
+        "value": {
+          "type": "object",
+          "properties": {
+            "mount_handle": {"type": "string", "pattern": "^[A-Za-z0-9_-]{43}$"},
+            "name": {"type": "string", "minLength": 1}
+          },
+          "additionalProperties": false,
+          "required": ["mount_handle", "name"]
+        }
+      },
+      "mount.register_path": {
+        "params": {
+          "type": "object",
+          "properties": {"path": {"type": "string", "minLength": 1}},
+          "additionalProperties": false,
+          "required": ["path"]
+        },
+        "value": {
+          "type": "object",
+          "properties": {
+            "mount_handle": {"type": "string", "pattern": "^[A-Za-z0-9_-]{43}$"},
+            "name": {"type": "string", "minLength": 1}
+          },
+          "additionalProperties": false,
+          "required": ["mount_handle", "name"]
+        }
+      },
+      "mount.revoke": {
+        "params": {
+          "type": "object",
+          "properties": {"mount_handle": {"type": "string", "pattern": "^[A-Za-z0-9_-]{43}$"}},
+          "additionalProperties": false,
+          "required": ["mount_handle"]
+        },
+        "value": {
+          "type": "object",
+          "properties": {"revoked": {"const": true}},
+          "additionalProperties": false,
+          "required": ["revoked"]
+        }
+      },
       "node.diagnose_stream": {
         "params": {
           "type": "object",
@@ -1302,6 +1628,197 @@
           "additionalProperties": false,
           "required": ["cancelled"]
         }
+      },
+      "vault.evict": {
+        "params": {
+          "type": "object",
+          "properties": {"preview_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}},
+          "additionalProperties": false,
+          "required": ["preview_digest"]
+        },
+        "value": {
+          "type": "object",
+          "properties": {"evicted": {"const": true}},
+          "additionalProperties": false,
+          "required": ["evicted"]
+        }
+      },
+      "vault.evict_preview": {
+        "params": {
+          "type": "object",
+          "properties": {"bytes_to_free": {"type": "integer", "minimum": 0, "maximum": 18446744073709551615}},
+          "additionalProperties": false,
+          "required": ["bytes_to_free"]
+        },
+        "value": {
+          "type": "object",
+          "properties": {
+            "bytes_to_free": {"type": "integer", "minimum": 0, "maximum": 18446744073709551615},
+            "candidates": {"type": "array", "items": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}},
+            "preview_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+          },
+          "additionalProperties": false,
+          "required": ["bytes_to_free", "candidates", "preview_digest"]
+        }
+      },
+      "vault.get": {
+        "params": {
+          "type": "object",
+          "properties": {"hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}},
+          "additionalProperties": false,
+          "required": ["hash"]
+        },
+        "value": {
+          "type": "object",
+          "properties": {
+            "hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+            "content": {"$ref": "#/definitions/NodeBase64", "maxLength": 699052}
+          },
+          "additionalProperties": false,
+          "required": ["hash", "content"]
+        }
+      },
+      "vault.pin": {
+        "params": {
+          "type": "object",
+          "properties": {"hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}},
+          "additionalProperties": false,
+          "required": ["hash"]
+        },
+        "value": {
+          "type": "object",
+          "properties": {
+            "hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+            "pinned": {"type": "boolean"}
+          },
+          "additionalProperties": false,
+          "required": ["hash", "pinned"]
+        }
+      },
+      "vault.put": {
+        "params": {
+          "type": "object",
+          "properties": {
+            "hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+            "content": {"$ref": "#/definitions/NodeBase64", "maxLength": 699052}
+          },
+          "additionalProperties": false,
+          "required": ["hash", "content"]
+        },
+        "value": {
+          "type": "object",
+          "properties": {"hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}},
+          "additionalProperties": false,
+          "required": ["hash"]
+        }
+      },
+      "vault.set_budget": {
+        "params": {
+          "type": "object",
+          "properties": {"budget_bytes": {"type": "integer", "minimum": 0, "maximum": 18446744073709551615}},
+          "additionalProperties": false,
+          "required": ["budget_bytes"]
+        },
+        "value": {
+          "type": "object",
+          "properties": {
+            "budget_bytes": {"type": "integer", "minimum": 0, "maximum": 18446744073709551615},
+            "pinned_bytes": {"type": "integer", "minimum": 0, "maximum": 18446744073709551615},
+            "evictable_bytes": {"type": "integer", "minimum": 0, "maximum": 18446744073709551615},
+            "free_bytes": {"type": "integer", "minimum": 0, "maximum": 18446744073709551615},
+            "total_bytes": {"type": "integer", "minimum": 0, "maximum": 18446744073709551615},
+            "reserve_bytes": {"type": "integer", "minimum": 0, "maximum": 18446744073709551615},
+            "reserve_blocked": {"type": "boolean"},
+            "repairs": {"type": "integer", "minimum": 0, "maximum": 18446744073709551615}
+          },
+          "additionalProperties": false,
+          "required": [
+            "budget_bytes",
+            "pinned_bytes",
+            "evictable_bytes",
+            "free_bytes",
+            "total_bytes",
+            "reserve_bytes",
+            "reserve_blocked",
+            "repairs"
+          ]
+        }
+      },
+      "vault.set_root": {
+        "params": {
+          "type": "object",
+          "properties": {"pick_token": {"type": "string", "pattern": "^[A-Za-z0-9_-]{43}$"}},
+          "additionalProperties": false,
+          "required": ["pick_token"]
+        },
+        "value": {
+          "type": "object",
+          "properties": {
+            "budget_bytes": {"type": "integer", "minimum": 0, "maximum": 18446744073709551615},
+            "pinned_bytes": {"type": "integer", "minimum": 0, "maximum": 18446744073709551615},
+            "evictable_bytes": {"type": "integer", "minimum": 0, "maximum": 18446744073709551615},
+            "free_bytes": {"type": "integer", "minimum": 0, "maximum": 18446744073709551615},
+            "total_bytes": {"type": "integer", "minimum": 0, "maximum": 18446744073709551615},
+            "reserve_bytes": {"type": "integer", "minimum": 0, "maximum": 18446744073709551615},
+            "reserve_blocked": {"type": "boolean"},
+            "repairs": {"type": "integer", "minimum": 0, "maximum": 18446744073709551615}
+          },
+          "additionalProperties": false,
+          "required": [
+            "budget_bytes",
+            "pinned_bytes",
+            "evictable_bytes",
+            "free_bytes",
+            "total_bytes",
+            "reserve_bytes",
+            "reserve_blocked",
+            "repairs"
+          ]
+        }
+      },
+      "vault.status": {
+        "params": {"type": "object", "properties": {}, "additionalProperties": false},
+        "value": {
+          "type": "object",
+          "properties": {
+            "budget_bytes": {"type": "integer", "minimum": 0, "maximum": 18446744073709551615},
+            "pinned_bytes": {"type": "integer", "minimum": 0, "maximum": 18446744073709551615},
+            "evictable_bytes": {"type": "integer", "minimum": 0, "maximum": 18446744073709551615},
+            "free_bytes": {"type": "integer", "minimum": 0, "maximum": 18446744073709551615},
+            "total_bytes": {"type": "integer", "minimum": 0, "maximum": 18446744073709551615},
+            "reserve_bytes": {"type": "integer", "minimum": 0, "maximum": 18446744073709551615},
+            "reserve_blocked": {"type": "boolean"},
+            "repairs": {"type": "integer", "minimum": 0, "maximum": 18446744073709551615}
+          },
+          "additionalProperties": false,
+          "required": [
+            "budget_bytes",
+            "pinned_bytes",
+            "evictable_bytes",
+            "free_bytes",
+            "total_bytes",
+            "reserve_bytes",
+            "reserve_blocked",
+            "repairs"
+          ]
+        }
+      },
+      "vault.unpin": {
+        "params": {
+          "type": "object",
+          "properties": {"hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}},
+          "additionalProperties": false,
+          "required": ["hash"]
+        },
+        "value": {
+          "type": "object",
+          "properties": {
+            "hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+            "pinned": {"type": "boolean"}
+          },
+          "additionalProperties": false,
+          "required": ["hash", "pinned"]
+        }
       }
     },
     "error_kinds": [
@@ -1314,7 +1831,12 @@
       "Unavailable",
       "Internal",
       "ModuleDraining",
-      "ModuleFailed"
+      "ModuleFailed",
+      "BudgetExceeded",
+      "VaultRootUnavailable",
+      "ScopeEscapeDenied",
+      "PreviewStale",
+      "VaultIntegrityError"
     ],
     "applicability_tags": ["any", "clm", "clm.formal", "sector.mcard", "sector.pcard", "sector.vcard"],
     "limits": {
