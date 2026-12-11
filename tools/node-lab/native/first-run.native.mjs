@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
-import { mkdtemp, readFile } from 'node:fs/promises';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { sha256 } from '../lib/canonical-json.mjs';
@@ -98,6 +98,25 @@ export async function run({ paths, profile, baseline, output }) {
         assert.equal('sha256:' + sha256(await text.getProperty('textContent')), fixture.text);
         tests++;
         await selectCard(browser, fixture.sqlite);
+        await (
+          await browser.$('[data-testid=sqlite-schema-presenter]')
+        ).waitForDisplayed();
+        const { DatabaseSync } = await import('node:sqlite');
+        const dbPath = join(output, 'sample.sqlite');
+        const db = new DatabaseSync(dbPath);
+        let sqliteBytes;
+        try {
+          db.exec('CREATE TABLE sample(id INTEGER PRIMARY KEY, name TEXT); INSERT INTO sample VALUES (1, \'ok\');');
+          db.close();
+          sqliteBytes = await readFile(dbPath);
+        } finally {
+          await rm(dbPath, { force: true });
+        }
+        const { hash: validSqliteHash } = await gateway(browser, 'card.put', {
+          content: sqliteBytes.toString('base64'),
+        });
+        await click(browser, 'button=Refresh cards');
+        await selectCard(browser, validSqliteHash);
         await (
           await browser.$('[data-testid=sqlite-schema-presenter][data-ok=true] [role=tab]')
         ).waitForDisplayed();

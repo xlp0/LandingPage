@@ -46,13 +46,14 @@ export async function gateway(browser, method, params = {}) {
     (method, params, done) => {
       const id = crypto.randomUUID();
       window.__TAURI_INTERNALS__.invoke('plugin:clm|' + method.replaceAll('.', '_'), { id, params }).then(
-        (frame) => done(frame.id === id ? frame : { error: { message: 'uncorrelated reply' } }),
-        (error) => done({ error: { message: String(error) } }),
+        (frame) => done(frame.id === id ? { frame } : { failed: 'uncorrelated reply' }),
+        (error) => done({ failed: String(error) }),
       );
     },
     method,
     params,
   );
-  if (reply.error) throw new Error(reply.error.message);
-  return reply.result.value;
+  if (reply.failed) throw new Error(reply.failed);
+  if (reply.frame.error) throw new Error(reply.frame.error.message);
+  return reply.frame.result.value;
 }

@@ -30,7 +30,7 @@ export function sockets(pids) {
         (row.RemoteAddress && row.State !== 2 && row.State !== 'Listen' && !loopback(row.RemoteAddress)),
     );
   }
-  const result = spawnSync('lsof', ['-nP', '-a', '-i', '-p', pids.join(','), '-Fpn'], { encoding: 'utf8' });
+  const result = spawnSync('lsof', ['-w', '-nP', '-a', '-i', '-p', pids.join(','), '-Fpn'], { encoding: 'utf8' });
   if (result.error || ![0, 1].includes(result.status) || (result.status === 1 && result.stderr.trim()))
     throw result.error ?? new Error(result.stderr || 'lsof failed');
   let pid;
