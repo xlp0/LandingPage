@@ -15,7 +15,7 @@
 
 Persist the guided SPA process that models each target Page as a Place and each Functional Link as a Transition through the existing MCard Triad. Persist the GQC-02A workbench site net the same way, so the Lab's own pages and server calls have a content-addressed topology. Then make package, renderer, and server ownership explicit. The Layer 1 `PetriNetTopology` is the substrate for both nets. Use the published CLM Layer 4 implementation only where its verified contract fits.
 
-Use the [MCard_TDD design contract](./INDEX.md#mcard_tdd-design-contract). Do not change `responsive_test_run:v1` in place, create another SQL schema, or copy CLM process logic into LandingPage.
+Use the [MCard_TDD design contract](./INDEX.md#mcard_tdd-design-contract). Do not change `responsive_test_run:v1` in place, create another SQL schema, or copy CLM process logic into PageSim.
 
 After GQC-02B, the root server product is Express plus the mounted Astro handler. Server ownership in this sprint covers both, and it sets the policy for where new server calls live.
 
@@ -43,7 +43,7 @@ The installed `clm-kernel@0.0.12` exports `Layer4TrellisNavigationNet`, `PlaceMC
 
 Historically at planning time, `LandingPage/package.json` and its lockfile pinned `0.0.12` while the sibling CLM workspace source reported `0.0.13`.
 
-Before `PR-GQC-05` landed, no LandingPage file imported `Layer4TrellisNavigationNet`; `SPRINT-GQC-04` and `SPRINT-GQC-05` subsequently wired `Layer4TrellisNavigationNet` into `src/pages/responsive-lab.astro`, `server/test-run-api.mjs`, and `scripts/net-to-netmcard.mjs` alongside `CanonicalTriadBackend`.
+Before `PR-GQC-05` landed, no PageSim file imported `Layer4TrellisNavigationNet`; `SPRINT-GQC-04` and `SPRINT-GQC-05` subsequently wired `Layer4TrellisNavigationNet` into `src/pages/responsive-lab.astro`, `server/test-run-api.mjs`, and `scripts/net-to-netmcard.mjs` alongside `CanonicalTriadBackend`.
 
 `Layer4TrellisNavigationNet` exposes its namespace maps and marking but no `toNetMCard()` method. `scripts/net-to-netmcard.mjs` provides the explicit adapter that selects its Places, Transitions, and initial marking.
 
@@ -90,7 +90,7 @@ After GQC-02B, the root `ws-server.js` mounts the Astro static output and reques
 - `src/pages/responsive-lab.astro`, `src/islands/SpaTestWorkflow.jsx`, `js/harness/spa-test-workflow.js`, and `tests/features/spa-test-workbench.spec.js` only to display and verify the persisted net and firing receipt from the GQC-04 guide
 - Renderer and server contract tests under `tests/`
 - Optional MPA track only after Product Manager approval: `js/harness/penpot-mpa-navigation-adapter.js`, `tests/fixtures/penpot/sample-mpa.penpot`, `tests/unit/penpot-mpa-navigation-adapter.test.mjs`, and `tests/features/penpot-mpa-assessment.spec.js`
-- Read-only parser inputs: `scripts/penpot-nav.mjs` and `design/landing-navigation.penpot`. The existing design file tests LandingPage navigation only, not the target MPA.
+- Read-only parser inputs: `scripts/penpot-nav.mjs` and `design/landing-navigation.penpot`. The existing design file tests PageSim navigation only, not the target MPA.
 - Read-only input from `docs/sprints/_active/evidence/GQC-00-consumer-map.md`, produced by PR-GQC-00
 - At most one exact source pair named by that read-only map
 - The owning package and architecture docs
@@ -211,8 +211,8 @@ Do not edit the consumer map or change `ws-server.js` or `packages/server/src/ws
 
 - [x] If the Product Manager approves the extension and a target route set, create `tests/fixtures/penpot/sample-mpa.penpot` from that approved scope.
 - [x] Map approved PenPot frames to explicit Page and Place IDs and `navigate` interactions to Transition IDs.
-- [x] The adapter uses the existing PenPot graph and graph hash. It does not create a second LandingPage route registry.
-- [x] The committed LandingPage `design/landing-navigation.penpot` remains a parser regression input, not the MPA target source.
+- [x] The adapter uses the existing PenPot graph and graph hash. It does not create a second PageSim route registry.
+- [x] The committed PageSim `design/landing-navigation.penpot` remains a parser regression input, not the MPA target source.
 - [x] Every unbound frame and unsupported interaction appears in an incomplete mapping report. The adapter does not silently drop it.
 - [x] A design edge counts as a proposed transition only. A live Playwright test verifies the actual target route and action.
 - [x] If no reachable target instance exists, the MPA assessment remains deferred rather than passing from design data alone.
@@ -252,7 +252,7 @@ Do not edit the consumer map or change `ws-server.js` or `packages/server/src/ws
 - Do not add a second Petri-net executor or a second page-transition registry. `check-net.mjs` and trace replay call the kernel's `parsePetriNetYaml`, `IncidenceMatrix`, and `ColoredPetriVM`; they do not reimplement them.
 - Do not move existing Express routes to Astro endpoints in this sprint. The policy applies to new calls.
 - Do not change `responsive_test_run:v1` in place or add SQL tables for Places, Transitions, markings, or receipts.
-- Do not claim the current LandingPage PenPot graph supports arbitrary MPAs.
+- Do not claim the current PageSim PenPot graph supports arbitrary MPAs.
 - Do not write to PenPot files or change target MPA routes in the optional read-only assessment track.
 - Do not change the package format or publish versions as part of this sprint.
 - Do not preserve byte-identical copies indefinitely if one canonical source and a verified consumer build can replace them safely.

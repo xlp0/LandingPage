@@ -1,11 +1,11 @@
-# Property-Based Exploration of LandingPage with Bombadil
+# Property-Based Exploration of PageSim with Bombadil
 
 | Field | Value |
 | --- | --- |
-| Audience | QA engineers, Test Architects, and developers who run, extend or triage LandingPage's Bombadil exploration |
+| Audience | QA engineers, Test Architects, and developers who run, extend or triage PageSim's Bombadil exploration |
 | BMAD Owner | Test Architect and Developer (`bmad-agent-dev`) |
 | Source of Truth | [`tests/bombadil/`](../../tests/bombadil/), [`scripts/bombadil/`](../../scripts/bombadil/), [`src/net/workbench-net.yaml`](../../src/net/workbench-net.yaml), [`js/harness/page-state.js`](../../js/harness/page-state.js), [`docker/bombadil/compose.yml`](../../docker/bombadil/compose.yml) |
-| Status | **Current.** This describes how LandingPage runs Bombadil today, as built by Program BPV (BPV-00 through BPV-07). `@antithesishq/bombadil` is pinned at `0.7.10`. |
+| Status | **Current.** This describes how PageSim runs Bombadil today, as built by Program BPV (BPV-00 through BPV-07). `@antithesishq/bombadil` is pinned at `0.7.10`. |
 | Upstream | [antithesishq/bombadil](https://github.com/antithesishq/bombadil) · [Bombadil Manual](https://antithesishq.github.io/bombadil/) |
 | Monorepo context | [Property-Based UI Verification with Bombadil Across the Four Estates](https://github.com/bkoo/MCard_TDD/blob/main/docs/architecture/bombadil-property-based-ui-verification-across-four-estates.md) (`MCard_TDD/docs/architecture/`) |
 
@@ -15,7 +15,7 @@
 
 Bombadil drives Chromium with generated clicks, typing, scrolling and history
 steps. On every state it sees, it checks properties written in linear temporal
-logic. LandingPage uses it to prove three things that scripted Playwright flows
+logic. PageSim uses it to prove three things that scripted Playwright flows
 cannot cover alone:
 
 1. Every in-scope page loads to a declared state and stays error free under

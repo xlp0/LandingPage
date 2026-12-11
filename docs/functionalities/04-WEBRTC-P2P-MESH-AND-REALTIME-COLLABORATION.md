@@ -15,7 +15,7 @@
 
 ## 1. Dual-Mode Networking Architecture
 
-The LandingPage platform implements a **Dual-Mode WebRTC Architecture** designed to support both completely decentralized zero-server environments (air-gapped or local networks) and high-concurrency orchestrated mesh rooms.
+The PageSim platform implements a **Dual-Mode WebRTC Architecture** designed to support both completely decentralized zero-server environments (air-gapped or local networks) and high-concurrency orchestrated mesh rooms.
 
 ```mermaid
 graph TB

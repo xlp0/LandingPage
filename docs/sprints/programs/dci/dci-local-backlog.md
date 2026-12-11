@@ -21,7 +21,7 @@ Every candidate that previews a drag calls the evaluator that `PKC-06` ships. To
 
 **Evidence.** `src/pages/responsive-lab.astro` mounts `<PkcCardIsland client:visible />` with no props. `commitPreviewSelection` in `src/islands/PkcCardIsland.jsx` calls `onCommitIntent` only when a function was passed. So a commit today changes the island's own status text and nothing else (read from the code on `2026-11-24`).
 
-**Why it waits.** The island belongs to parent sprint `PKC-06`, whose LandingPage part was still changing on `2026-11-24`. Only its owner can say what a slot commit should mean for the stage.
+**Why it waits.** The island belongs to parent sprint `PKC-06`, whose PageSim part was still changing on `2026-11-24`. Only its owner can say what a slot commit should mean for the stage.
 
 **Entry condition.** `DoD-PKC-06-03` is ticked in the parent, and its owner states the intended effect of a slot commit.
 

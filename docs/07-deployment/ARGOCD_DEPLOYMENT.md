@@ -1,4 +1,4 @@
-# THK Mesh Landing Page - ArgoCD Deployment
+# PageSim - ArgoCD Deployment
 
 **Environment:** Test/Development  
 **Deployment Method:** GitOps with ArgoCD  
@@ -416,9 +416,9 @@ LandingPage/
 - **Docker Hub:** https://hub.docker.com/r/henry768/landingpage
 
 ### Source Code
-- **GitHub Repository:** https://github.com/xlp0/LandingPage
-- **Main Branch:** https://github.com/xlp0/LandingPage/tree/main
-- **Workflows:** https://github.com/xlp0/LandingPage/actions
+- **GitHub Repository:** https://github.com/xlp0/PageSim
+- **Main Branch:** https://github.com/xlp0/PageSim/tree/main
+- **Workflows:** https://github.com/xlp0/PageSim/actions
 
 ---
 

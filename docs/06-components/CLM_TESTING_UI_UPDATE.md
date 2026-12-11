@@ -75,7 +75,7 @@ Dashboard header telah diperbarui untuk menampilkan informasi testing yang lebih
   "timestamp": "2025-12-03T03:52:14Z",
   "test_run": 1,
   "status": "failure",
-  "github_actions_url": "https://github.com/xlp0/LandingPage/actions/runs/19881718284",
+  "github_actions_url": "https://github.com/xlp0/PageSim/actions/runs/19881718284",
   "commit_sha": "c7cc7e2d146d50d7a8b165e6d067b2f803a3fa80",
   "branch": "main",
   "actor": "alessandrorumampuk"

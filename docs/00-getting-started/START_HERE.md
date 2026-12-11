@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Audience | Developers and QA engineers onboarding to the LandingPage repository |
+| Audience | Developers and QA engineers onboarding to the PageSim repository |
 | BMAD Owner | Developer (`bmad-agent-dev`) and Architect (`bmad-agent-architect`) |
 | Source of Truth | [`package.json`](../../package.json), [`ws-server.js`](../../ws-server.js), [`astro.config.mjs`](../../astro.config.mjs), and [`src/net/workbench-net.yaml`](../../src/net/workbench-net.yaml) |
 | Consensus Kernel | `clm-kernel@0.0.31` |
@@ -11,8 +11,9 @@
 
 Requires Node.js `>= 22.15.0` (Node `24` LTS recommended) and npm `>= 10.0.0`.
 
+From a standalone `PageSim/` checkout or the workspace’s `LandingPage/` directory, run the following commands.
+
 ```bash
-cd LandingPage
 npm install
 npm run install-browsers
 npm run build
@@ -57,7 +58,7 @@ npm run test:replay
 npm run test:conformance
 ```
 
-`LandingPage` uses **`node:test`** (`npm run test:unit`) and **Playwright** (`smoke`, `components`, `features` projects). Earlier notes stating Astro was not adopted are superseded (`astro@7.4.2` and `@astrojs/preact@6.1.1` are active), while **Vitest remains un-adopted**.
+`PageSim` uses **`node:test`** (`npm run test:unit`) and **Playwright** (`smoke`, `components`, `features` projects). Earlier notes stating Astro was not adopted are superseded (`astro@7.4.2` and `@astrojs/preact@6.1.1` are active), while **Vitest remains un-adopted**.
 
 ## Repository Structure
 
@@ -93,4 +94,4 @@ LandingPage/
 1. **Kernel Consensus (`clm-kernel@0.0.31`).** Server Triad hashing and modality classification delegate to `clm-kernel@0.0.31`, and `js/harness/recorder.js` stamps `lab.clmKernel: '0.0.31'` on new test runs while preserving readability of historical `0.0.10` records. Browser islands never import `clm-kernel`.
 2. **Three Distinct Hash Domains.** Server Triad Blake3 (`server/mcard-api.mjs`), browser compatibility SHA-256 (`public/js/mcard-kernel/compat.js` for `/fiber-inspector.html` and `/fiber-conformance.html`), and build-time PenPot graph SHA-256 (`scripts/penpot-zip.mjs`) never mix.
 3. **Declared Net Transitions.** Every UI-reachable client server call under `src/` or `js/harness/` must be declared in `src/net/workbench-net.yaml` and passes `node scripts/check-package-source-parity.mjs`.
-4. **PenPot Boundary.** `design/landing-navigation.penpot` drives LandingPage's own navigation (`js/nav.js`), while external PenPot MPA target assessment in the Lab remains Optional / Deferred pending Product Manager approval.
+4. **PenPot Boundary.** `design/landing-navigation.penpot` drives PageSim's own navigation (`js/nav.js`), while external PenPot MPA target assessment in the Lab remains Optional / Deferred pending Product Manager approval.

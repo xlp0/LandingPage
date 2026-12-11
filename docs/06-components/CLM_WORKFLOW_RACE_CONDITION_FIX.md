@@ -387,7 +387,7 @@ wait_time=$((retry_count * 3))  # Exponential backoff multiplier
      "test-component" \
      "1" \
      "$GITHUB_TOKEN" \
-     "xlp0/LandingPage" \
+     "xlp0/PageSim" \
      "refs/heads/main"
    ```
 

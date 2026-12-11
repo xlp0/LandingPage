@@ -12,7 +12,7 @@
 
 ## 1. Current Security Invariants
 
-Legacy backend OAuth/PKCE endpoints (`routes/auth.js`: `POST /api/auth/token`, `POST /api/auth/refresh`, `POST /api/auth/logout`) and orphaned client auth helpers (`js/modules/auth-manager.js`, `js/modules/auth-module.js`, `js/components/AuthStatusComponent.js`) were removed in `SPRINT-SLC-04`. Active runtime security guarantees in `LandingPage` consist of:
+Legacy backend OAuth/PKCE endpoints (`routes/auth.js`: `POST /api/auth/token`, `POST /api/auth/refresh`, `POST /api/auth/logout`) and orphaned client auth helpers (`js/modules/auth-manager.js`, `js/modules/auth-module.js`, `js/components/AuthStatusComponent.js`) were removed in `SPRINT-SLC-04`. Active runtime security guarantees in `PageSim` consist of:
 
 - **Unified Content Security Policy (CSP)**: [`ws-server.js`](../../ws-server.js) attaches `buildContentSecurityPolicy()` from [`js/harness/target-membrane.js`](../../js/harness/target-membrane.js) across all routes without `unsafe-eval`.
 - **Origin Allowlist Policy**: [`ws-server.js`](../../ws-server.js) restricts cross-origin access via `buildCorsAllowlist()`.

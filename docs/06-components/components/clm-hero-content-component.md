@@ -7,7 +7,7 @@ The **Hero Content Component** is the **Primary Interaction Component**. It adhe
 
 ### 1.2 Purpose & Narrative Role
 - **Focus**: Eliminates noise. The user is presented with a clear title, subtitle, and a curated set of "one button" entry points (links).
-- **Narrative Anchor**: It declares the identity of the space ("PKC Landing Page") and its philosophy ("Static-first. Modular by design.").
+- **Narrative Anchor**: The existing hero displays “PKC Landing Page” and “Static-first. Modular by design.” Its GitHub link opens the PageSim repository.
 - **Environment Reflection**: It dynamically reflects the environment state (Env Title) to show that the system is alive and context-aware.
 
 ## 🛠️ Concrete Dimension (How?)

@@ -57,7 +57,7 @@ A hash value can point to:
 - 📊 Complex data structures
 - 🎯 Any other resource
 
-## 🏗️ Implementation in Landing Page
+## 🏗️ Implementation in PageSim
 
 ### 1. Redux Slice: `cubic-models-slice.js`
 

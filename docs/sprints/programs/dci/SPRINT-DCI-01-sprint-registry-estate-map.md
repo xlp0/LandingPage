@@ -115,7 +115,7 @@ The page also builds each card by writing registry text into `innerHTML`. No tit
 ## Non-goals
 
 - A change to `routes/clm.js` or to the registry response.
-- A separate filter for sprints that mention LandingPage. Search covers it.
+- A separate filter for sprints that mention PageSim. Search covers it.
 - Showing this repository's own programs. They are not in the coordinator projection.
 - Links to sprint documents. They live in the parent repository, and this repository may not reach into it.
 - Charts, timelines, a dependency graph, and rendering backticks as code.

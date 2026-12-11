@@ -49,8 +49,8 @@ Get the application running in 3 simple steps:
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/xlp0/LandingPage.git
-cd LandingPage
+git clone https://github.com/xlp0/PageSim.git
+cd PageSim
 
 # 2. Build and run with Docker Compose
 docker-compose up -d --build
@@ -69,8 +69,8 @@ docker-compose up -d --build
 
 1. **Clone and navigate to the project:**
    ```bash
-   git clone https://github.com/xlp0/LandingPage.git
-   cd LandingPage
+   git clone https://github.com/xlp0/PageSim.git
+   cd PageSim
    ```
 
 2. **Review the docker-compose.yml configuration:**

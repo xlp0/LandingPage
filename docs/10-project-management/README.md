@@ -5,20 +5,20 @@
 | Audience | Engineers, architects, and QA reviewers working in this documentation tier |
 | BMAD Owner | Scrum Master and Product Manager (`bmad-agent-pm`) |
 | Source of Truth | [`docs/sprints/INDEX.md`](../sprints/INDEX.md) and [`docs/sprints/_active/INDEX.md`](../sprints/_active/INDEX.md) |
-This directory documents the project management framework, historical epics, user stories, and agile methodology used in `LandingPage`, guided by the BMAD agent framework and pstack principles.
+This directory documents the project management framework, historical epics, user stories, and agile methodology used in `PageSim`, guided by the BMAD agent framework and pstack principles.
 
 ---
 
 ## 🎯 Agile Organization & Sprint Architecture
 
-In `LandingPage`, project management follows a multi-tiered structure coordinated with the broader `MCard_TDD` monorepo:
+In `PageSim`, project management follows a multi-tiered structure coordinated with the broader `MCard_TDD` monorepo:
 
 1. **Sprint Specifications (`docs/sprints/`)**:
    - Master sprint directory tracking execution programs.
    - **Graduated Programs**: [**`docs/sprints/08-testing/`**](../sprints/08-testing/INDEX.md) archives the completed 7-sprint **Program ERB: Device-Sensitive Testing Infrastructure** (ERB-00 through ERB-06).
    - **Active Sprints**: [**`docs/sprints/_active/`**](../sprints/_active/INDEX.md) tracks currently in-flight work.
 2. **Cross-Estate Epics**:
-   - `EPIC-COL`: Functional lineage and Git tree SSOT across `clm`, `mcard-studio`, and `LandingPage`.
+   - `EPIC-COL`: Functional lineage and Git tree SSOT across `clm`, `mcard-studio`, and `PageSim`.
    - `EPIC-RVP`: Physical 2D orientation model and layout-box containment.
    - `EPIC-STY`: Unified token palette (`tokens.css`) and strict style audit gates.
    - `EPIC-SMR`: Single-page MCard distillation (`SMR-09`) and portal sample corpus.

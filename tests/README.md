@@ -1,4 +1,4 @@
-# LandingPage Test Suite
+# PageSim Test Suite
 
 | Field | Value |
 | --- | --- |
@@ -7,7 +7,7 @@
 | Source of Truth | [`playwright.config.js`](../playwright.config.js), [`package.json`](../package.json), [`tests/fixtures/server-contract.js`](./fixtures/server-contract.js), and [`tests/gui-coverage.json`](./gui-coverage.json) |
 | Drift Gate | `npm run check:playwright-discovery` and `npm run docs:check` |
 
-This directory holds `node:test` unit and observability suites plus Playwright smoke, component, and feature suites for the LandingPage workbench and its target fixtures. Earlier phase notes referencing Vitest remain un-adopted (`node:test` and Playwright are the sole canonical test runners), whereas Astro (`astro@7.4.2`) and Preact (`preact@11.1.0`) are active in the workbench host.
+This directory holds `node:test` unit and observability suites plus Playwright smoke, component, and feature suites for the PageSim workbench and its target fixtures. Earlier phase notes referencing Vitest remain un-adopted (`node:test` and Playwright are the sole canonical test runners), whereas Astro (`astro@7.4.2`) and Preact (`preact@11.1.0`) are active in the workbench host.
 
 ## Setup
 

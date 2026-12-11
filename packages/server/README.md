@@ -5,7 +5,7 @@ Dormant server package directory (`packages/server`) retained for dead-code revi
 ## Product ownership decision in SPRINT-GQC-05
 
 - Ownership classification in `scripts/package-source-parity.json` is `dormant-unsupported-variant` (`unused-package-copy` for `packages/server/src/room-registry.mjs`), owned by the Platform Dead-Code Backlog Owner.
-- Root `ws-server.js` is the sole supported LandingPage server product used by `npm start`, `npm run dev`, `Dockerfile`, `docker-entrypoint.sh`, and `playwright.config.js`.
+- Root `ws-server.js` is the sole supported PageSim server product used by `npm start`, `npm run dev`, `Dockerfile`, `docker-entrypoint.sh`, and `playwright.config.js`.
 - `packages/server` is not listed in root `package.json#workspaces`, has zero runtime callers, and is not a supported deployment variant.
 
 ## Verified differences from root ws-server.js

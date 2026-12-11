@@ -18,7 +18,7 @@ export class HeroContentComponent extends CubicalComponent {
                 <a href="js/modules/p2p-serverless/example.html" class="px-6 py-3 rounded-full border border-white/40 text-white hover:bg-white/10 transition-colors font-medium">🔗 P2P Demo</a>
                 <a href="js/modules/webrtc-dashboard/index.html" class="px-6 py-3 rounded-full border border-white/40 text-white hover:bg-white/10 transition-colors font-medium">🌐 WebRTC Dashboard</a>
                 <a href="pkc-viewer.html?doc=LaTeX-Test.md" class="px-6 py-3 rounded-full border border-white/40 text-white hover:bg-white/10 transition-colors font-medium">LaTeX Test</a>
-                <a href="https://github.com/xlp0/LandingPage" target="_blank" rel="noopener" class="px-6 py-3 rounded-full border border-white/40 text-white hover:bg-white/10 transition-colors font-medium">GitHub</a>
+                <a href="https://github.com/xlp0/PageSim" target="_blank" rel="noopener" class="px-6 py-3 rounded-full border border-white/40 text-white hover:bg-white/10 transition-colors font-medium">GitHub</a>
                 <a href="/js/modules/video-meeting/index.html" class="px-6 py-3 rounded-full border border-white/40 text-white hover:bg-white/10 transition-colors font-medium">🎥 Video Meeting P2P</a>
             </div>
         `;

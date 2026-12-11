@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Audience | DevOps engineers, operators, and release owners deploying LandingPage |
+| Audience | DevOps engineers, operators, and release owners deploying PageSim |
 | BMAD Owner | Architect (`bmad-agent-architect`) and Developer (`bmad-agent-dev`) |
 | Source of Truth | [`Dockerfile`](../../Dockerfile), [`docker-compose.yml`](../../docker-compose.yml), [`ws-server.js`](../../ws-server.js), and [`.github/workflows/playwright-quality.yml`](../../.github/workflows/playwright-quality.yml) |
 | Consensus Kernel | `clm-kernel@0.0.31` |

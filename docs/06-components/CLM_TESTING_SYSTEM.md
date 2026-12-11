@@ -552,7 +552,7 @@ A: Debug:
 ## Credits
 
 **Author**: Alessandro Rumampuk  
-**Project**: PKC Landing Page - CLM Dashboard  
+**Project**: PageSim - CLM Dashboard\
 **Architecture**: Cubic Logic Model (CLM)  
 **Testing Framework**: Playwright  
 **CI/CD**: GitHub Actions  

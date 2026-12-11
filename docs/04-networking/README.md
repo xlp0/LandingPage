@@ -11,7 +11,7 @@ This directory documents the networking architecture, WebRTC peer-to-peer (P2P) 
 
 ## 🎯 Architecture Overview
 
-The networking tier in `LandingPage` encompasses two primary domains:
+The networking tier in `PageSim` encompasses two primary domains:
 
 1. **WebRTC P2P Mesh & Signaling**:
    - Decentralized peer-to-peer data channels for real-time MCard exchange and multiplayer state synchronization (Chess, Go, Monopoly).

@@ -19,7 +19,7 @@ spec:
     server: https://kubernetes.default.svc
   source:
     path: k8s
-    repoURL: https://github.com/xlp0/LandingPage.git
+    repoURL: https://github.com/xlp0/PageSim.git
     targetRevision: HEAD
     kustomize:
       namePrefix: argocd-test-

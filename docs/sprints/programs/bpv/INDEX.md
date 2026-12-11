@@ -8,7 +8,7 @@
 | BMAD Owner | Product Manager (John) with Architect (Winston), UX Designer (Sally), Developer (Amelia), and TEA |
 | Source of Truth | [`./bpv-plan.md`](./bpv-plan.md), [`../../_active/DECISIONS.tsv`](../../_active/DECISIONS.tsv), [`./evidence/BPV-pre-program-spike.md`](./evidence/BPV-pre-program-spike.md), and [`./evidence/BPV-07-graduation.md`](./evidence/BPV-07-graduation.md) |
 | Status | **Graduated (`2026-11-18`)** (local Docker scheduler continues daily at `02:30` UTC) |
-| Guide | [Property-Based Exploration of LandingPage with Bombadil](../../../08-testing/BOMBADIL_PROPERTY_TESTING.md) |
+| Guide | [Property-Based Exploration of PageSim with Bombadil](../../../08-testing/BOMBADIL_PROPERTY_TESTING.md) |
 
 ## Program summary
 

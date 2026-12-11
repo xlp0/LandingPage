@@ -3,7 +3,7 @@
 **Created:** 2025-12-02  
 **Status:** Planning Phase  
 **Owner:** Henry Koo  
-**Project:** THK Mesh Landing Page Observability Stack
+**Project:** PageSim Observability Stack
 
 ---
 
@@ -23,7 +23,7 @@
 ## Overview
 
 ### Objective
-Set up a complete observability stack using **Grafana** (visualization) and **Loki** (log aggregation) to monitor the THK Mesh Landing Page application, including:
+Set up a complete observability stack using **Grafana** (visualization) and **Loki** (log aggregation) to monitor the PageSim application, including:
 - Component health monitoring
 - Performance metrics
 - Error tracking

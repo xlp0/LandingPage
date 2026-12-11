@@ -12,7 +12,7 @@
 
 ## Outcome
 
-Program DCI makes four parts of the LandingPage UI say what a person can do and where they are. It adds no drag engine, no island, no dependency, and no server call.
+Program DCI makes four parts of the PageSim UI say what a person can do and where they are. It adds no drag engine, no island, no dependency, and no server call.
 
 When the program graduates, five things are true.
 
@@ -30,7 +30,7 @@ No item in the sequence answers a recorded request. Each answers a measured gap,
 
 A coordinator who reads the sprint registry gets groups, filters, a search box, and a link to one sprint. A developer or TEA engineer who tests an app in the Lab gets a shareable Lab link and a stated reason beside each disabled control. A person who lands on any of the four workbench pages can reach the other three without typing a URL.
 
-The engineer who maintains LandingPage next inherits two extended gates and no new gate. `scripts/check-net.mjs` gains one rule for pages without links. `scripts/check-explorable-gui.mjs` scans two more paths for native dialogs.
+The engineer who maintains PageSim next inherits two extended gates and no new gate. `scripts/check-net.mjs` gains one rule for pages without links. `scripts/check-explorable-gui.mjs` scans two more paths for native dialogs.
 
 ## How this plan was made
 
@@ -41,7 +41,7 @@ Three sources ground the plan. They are the operator's study notes on Dragology 
 The scope changed twice, and both changes are part of the record.
 
 1. **The study narrowed it.** The first idea was to add drag interactions. The notes assign the drag engine to `mcard-studio` and record that no user has asked to drag anything. The first draft therefore applied the rules that need no engine, and added a small interpreter and a command bar.
-2. **The review narrowed it again.** While the first draft was written, another session added the LandingPage side of parent sprint `PKC-06` to the working tree. It includes a ninth island and a drag-spec evaluator, `js/harness/pkc-dragology-preview.js`. The reviewers found it. The interpreter in the first draft would have duplicated it. The reviewers also judged the command bar, the gesture recorder, and the drag pilot as work with no named user. Those four items moved to [`./dci-local-backlog.md`](./dci-local-backlog.md), each with the condition that would bring it back.
+2. **The review narrowed it again.** While the first draft was written, another session added the PageSim side of parent sprint `PKC-06` to the working tree. It includes a ninth island and a drag-spec evaluator, `js/harness/pkc-dragology-preview.js`. The reviewers found it. The interpreter in the first draft would have duplicated it. The reviewers also judged the command bar, the gesture recorder, and the drag pilot as work with no named user. Those four items moved to [`./dci-local-backlog.md`](./dci-local-backlog.md), each with the condition that would bring it back.
 
 ## Glossary
 
@@ -88,7 +88,7 @@ The scope changed twice, and both changes are part of the record.
 
 | ID | Decision | Rationale | Alternatives rejected |
 | --- | --- | --- | --- |
-| `DCI-D01` | The program improves LandingPage as Estate 3, the responsive verification lab and portal. | The parent ownership manifest gives it that role under `DEC-29`. The notes carry three different descriptions, and a plan has to pick one. | The universal card browser of the older hub note. The 3D theatre. |
+| `DCI-D01` | The program improves PageSim as Estate 3, the responsive verification lab and portal. | The parent ownership manifest gives it that role under `DEC-29`. The notes carry three different descriptions, and a plan has to pick one. | The universal card browser of the older hub note. The 3D theatre. |
 | `DCI-D02` | The program builds no drag code. Any later candidate that needs a drag preview calls the evaluator that `PKC-06` ships, which is `previewDragSpec` today. | The evaluator exists, is pure, and is tested. A second one would differ in ties, in result states, and in node keys. | The interpreter `js/harness/declared-drag.js` of the first draft. Upstream `dragology`, which needs React. |
 | `DCI-D03` | Extend two existing gates. Add no census script and no ledger file. | `scripts/check-net.mjs` already computes reachability and honours a time-boxed `exception` field. A snapshot harness is terminal for good, so the new rule also accepts a permanent `terminalReason`. `scripts/check-explorable-gui.mjs` already has a native-dialog rule that misses two paths. | The census script and the YAML ledger of the first draft, which repeated both checks and counted call sites that nothing read. |
 | `DCI-D04` | The Petri net is the model for links between workbench pages. The nav component lists its links as literals and fails the build when one disagrees with the net. | This settles the open decision `open-link-source` of `2026-10-27`. The trigger-drift check in `scripts/gen-bombadil-nets.mjs` needs each selector as a literal in the source file. | Links computed from the net at build time, which fail that check. Penpot as the source, which needs a running design server. |
@@ -102,7 +102,7 @@ The scope changed twice, and both changes are part of the record.
 ### Operator scope flags
 
 - **Flag 1, the link source (`DCI-D04`).** The operator confirms that the net is the model for links between workbench pages. A no stops `SPRINT-DCI-02`. The Penpot path waits in the backlog, because the generated nav mounts on the portal only.
-- **Flag 2, the start commit.** On `2026-11-24` at `22:59` local time the working tree held `45` modified files and `6` untracked files from two other change sets: the `clm-kernel@0.0.25` pin and the LandingPage side of `PKC-06`. The `PKC-06` work was still changing files here, and it left four test lines that pin `8` islands beside `9` island files. Program DCI starts after `DoD-PKC-06-03` is ticked in the parent file `docs/sprints/_active/pkc/sprint-pkc-06-dragology-algebra-mpa-spa-unification-and-tfz-llm.md`, on a commit that contains both change sets and on which every gate is green. On `2026-11-24` that box was open, and all `14` gates had not been seen green together. `SPRINT-DCI-00` proves it. The one exception is `PR-DCI-01A`, which touches a file that neither change set touches and can merge on its own approval.
+- **Flag 2, the start commit.** On `2026-11-24` at `22:59` local time the working tree held `45` modified files and `6` untracked files from two other change sets: the `clm-kernel@0.0.25` pin and the PageSim side of `PKC-06`. The `PKC-06` work was still changing files here, and it left four test lines that pin `8` islands beside `9` island files. Program DCI starts after `DoD-PKC-06-03` is ticked in the parent file `docs/sprints/_active/pkc/sprint-pkc-06-dragology-algebra-mpa-spa-unification-and-tfz-llm.md`, on a commit that contains both change sets and on which every gate is green. On `2026-11-24` that box was open, and all `14` gates had not been seen green together. `SPRINT-DCI-00` proves it. The one exception is `PR-DCI-01A`, which touches a file that neither change set touches and can merge on its own approval.
 - **Flag 3, the backlog.** The operator can promote any candidate in [`./dci-local-backlog.md`](./dci-local-backlog.md) once its entry condition holds. A promoted candidate gets its own sprint file and its own review. On `2026-11-25` local time the operator kept every candidate in the backlog.
 
 ## Risks and mitigations

@@ -148,7 +148,7 @@ public/examples/THREEJS_ANIMEJS/
 
 ## REPL as Performance: Redux Integration
 
-Every interaction on this stage follows the **REPL Cycle** (Read-Evaluate-Print-Loop), which maps directly to the **Redux unidirectional data flow** used in the LandingPage application:
+Every interaction on this stage follows the **REPL Cycle** (Read-Evaluate-Print-Loop), which maps directly to the **Redux unidirectional data flow** used in the PageSim application:
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────┐
@@ -199,7 +199,7 @@ To ensure consistent performance and immediate updates across the decentralized 
 
 This arithmetized caching ensures that a "Hard Refresh" is rarely needed for the user to see the latest state of the Theatre.
 
-### Integrating with LandingPage Redux Store
+### Integrating with PageSim Redux Store
 
 The 3D Theatre can be integrated with the existing Redux store (`/js/redux/store.js`) to enable:
 
@@ -272,7 +272,7 @@ The `cubicModels` slice aligns perfectly with the Theatre's temporal structure:
 1. **Single Source of Truth**: All Theatre state in one predictable store
 2. **Time-Travel Debugging**: Redux DevTools for inspecting state changes
 3. **Middleware Support**: `clmMiddleware` can intercept Theatre actions
-4. **Cross-Component Sync**: Theatre state visible to other LandingPage components
+4. **Cross-Component Sync**: Theatre state visible to other PageSim components
 5. **Audit Trail**: Action history stored in `history[]` for VCard generation
 
 ## Extending the Theatre

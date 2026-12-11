@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Audience | Developers and QA engineers running LandingPage locally for the first time |
+| Audience | Developers and QA engineers running PageSim locally for the first time |
 | BMAD Owner | Developer (`bmad-agent-dev`) |
 | Source of Truth | [`package.json`](../../package.json) and [`ws-server.js`](../../ws-server.js) |
 | Drift Gate | `npm run docs:check` |
@@ -11,8 +11,9 @@
 
 Ensure Node.js `>= 18` is installed, then build the Astro client and server bundles.
 
+From a standalone `PageSim/` checkout or the workspace’s `LandingPage/` directory, run the following commands.
+
 ```bash
-cd LandingPage
 npm install
 npm run build
 ```

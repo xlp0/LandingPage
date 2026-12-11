@@ -2,12 +2,12 @@
 
 | Field | Value |
 | --- | --- |
-| Audience | Scrum master, BMAD role owners, developers and QA engineers planning Bombadil adoption in LandingPage |
+| Audience | Scrum master, BMAD role owners, developers and QA engineers planning Bombadil adoption in PageSim |
 | BMAD Owner | Product Manager (John) with Architect (Winston), UX Designer (Sally) and Developer (Amelia) |
 | Source of Truth | This plan, the [BPV sprint files](./INDEX.md), [`DECISIONS.tsv`](../../_active/DECISIONS.tsv) and the [pre-program spike findings](./evidence/BPV-pre-program-spike.md) |
 | Status | `GRADUATED` (`2026-11-18`; archived in `docs/sprints/programs/bpv/`) |
 | Program | BPV, Bombadil Property Verification and Explorable GUI |
-| Guide | [Property-Based Exploration of LandingPage with Bombadil](../../../08-testing/BOMBADIL_PROPERTY_TESTING.md) |
+| Guide | [Property-Based Exploration of PageSim with Bombadil](../../../08-testing/BOMBADIL_PROPERTY_TESTING.md) |
 
 ## Outcome
 
@@ -17,7 +17,7 @@ Every in-scope page has a nightly Bombadil run. Each run proves the page loads t
 
 QA engineers get failures on paths nobody scripted, already shrunk to a few steps. Developers changing an island learn whether any sequence of user actions breaks the net or the recorder lifecycle, without writing more scripted paths. Users of the Responsive UI Lab get one loading and error treatment on every page, controls that work from the keyboard, confirmation before destructive actions and no fake status badges.
 
-The engineer who maintains LandingPage next inherits one page state module instead of six readiness dialects (`BPV-D02`). Net projections are generated, not hand-copied. One lint keeps new controls explorable.
+The engineer who maintains PageSim next inherits one page state module instead of six readiness dialects (`BPV-D02`). Net projections are generated, not hand-copied. One lint keeps new controls explorable.
 
 ## How this plan was made
 

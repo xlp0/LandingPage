@@ -5,13 +5,13 @@
 | Audience | Engineers, architects, and QA reviewers working in this documentation tier |
 | BMAD Owner | Developer (`bmad-agent-dev`) and UX Designer (`bmad-agent-ux-designer`) |
 | Source of Truth | [`src/islands/`](../../src/islands/) and [`js/harness/`](../../js/harness/) |
-This directory documents the component specifications, the Responsive UI Lab harness modules, the Cubical Logic Model (CLM) component framework, and the interactive observability panels in `LandingPage`.
+This directory documents the component specifications, the Responsive UI Lab harness modules, the Cubical Logic Model (CLM) component framework, and the interactive observability panels in `PageSim`.
 
 ---
 
 ## 🎯 Component Systems Overview
 
-`LandingPage` features two complementary component tiers:
+`PageSim` features two complementary component tiers:
 
 ```
 ┌────────────────────────────────────────────────────────┐

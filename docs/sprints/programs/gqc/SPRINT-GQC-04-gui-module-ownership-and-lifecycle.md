@@ -31,7 +31,7 @@ Two nets stay separate. The workbench net in `src/net/workbench-net.yaml` descri
 - `js/cubical-core.js` stores components in a map. `AppEntry` looks up the auth status component by a string key.
 - `responsive-lab.html` already composes device, viewport, target, capture, recorder, and conformance modules from `js/harness/`. After GQC-02B, `src/pages/responsive-lab.astro` composes them as Preact islands recorded in `evidence/GQC-02B-island-map.md`.
 - `app.html` remains `astro-wrapped` after GQC-02B. Its inline script, `window.open` calls, and `location.href` navigation are not yet islands.
-- `js/nav.js` is generated from PenPot and describes LandingPage navigation. It is not the route map for the selected target application.
+- `js/nav.js` is generated from PenPot and describes PageSim navigation. It is not the route map for the selected target application.
 - `clm-kernel@0.0.12` exported `Layer4TrellisNavigationNet`. Its view type URI is distinct from the `mcard:route:/...` handle in `js/nav.js`. Its `ViewPlaceMCard` and `NavigationTransitionPCard` are type aliases of the Layer 1 card types, so a Layer 1 target net can be presented through the Layer 4 facade without conversion. The repository now pins `0.0.23`; the alias relationship and the `p_error_modal` behavior were re-checked by `check:net` and the GQC-05 persistence tests on 2026-11-17.
 - The `clm-kernel` package root imports Node `crypto` at top level. Astro page frontmatter runs in Node at build or request time and may import the kernel. Islands run in the browser and may not.
 - `js/redux/store.js` and `js/store/store.js` configure separate Redux stores and separate auth slices.
@@ -41,7 +41,7 @@ These facts do not prove that the module lists or stores should be merged. GQC-0
 
 ## Work sequence
 
-1. Draw one page-to-entry-point map for the workbench and each approved LandingPage surface. For each Astro page, list its islands, their directives, and the vanilla module each island mounts.
+1. Draw one page-to-entry-point map for the workbench and each approved PageSim surface. For each Astro page, list its islands, their directives, and the vanilla module each island mounts.
 2. Map every module descriptor to the page that loads it and the package or browser source it imports.
 3. Write characterization tests for component registration, module startup order, failure reporting, and cleanup.
 4. Design the P0 Lab guide from target selection through MCard result inspection. Include loading, unsupported, blocked, unavailable, and completed states. Record which guide steps are views of one Place and which cross a declared Transition.

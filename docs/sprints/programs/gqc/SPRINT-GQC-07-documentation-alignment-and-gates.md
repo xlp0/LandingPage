@@ -27,12 +27,12 @@ This sprint does not rewrite every old guide. It chooses an owner for overlappin
 - `js/harness/recorder.js` records kernel provenance `0.0.10`, while `server/mcard-modality.mjs` reports `0.0.12`.
 - The documents do not distinguish the Responsive Lab workbench, a target SPA, a single-page MCard viewer, an MCard `webapp` target, and an MPA.
 - The documents do not define the requested mapping from target Pages to Petri Places and Functional Links to Transitions.
-- PenPot currently describes LandingPage navigation. Existing docs do not say that MPA target assessment remains optional.
+- PenPot currently describes PageSim navigation. Existing docs do not say that MPA target assessment remains optional.
 - The closed `responsive_test_run:v1` schema has no graph reference. Documentation must name the approved linked MCard or versioned schema selected by GQC-05.
 - Historical sprint reports contain their own versions, results, and commands. Those values describe past work and must remain historical.
-- Living docs describe LandingPage as static HTML served by Express. After GQC-02B, pages are Astro routes with Preact islands, mounted inside Express. Setup guides do not name `astro dev`, `astro build`, or the dev port pair.
+- Living docs describe PageSim as static HTML served by Express. After GQC-02B, pages are Astro routes with Preact islands, mounted inside Express. Setup guides do not name `astro dev`, `astro build`, or the dev port pair.
 - No doc describes the workbench site net, its Place and Transition kinds, `check:net`, or the net-parity build check.
-- Earlier planning text says LandingPage does not adopt MCard Studio's Astro stack. That statement is superseded for Astro. It still holds for Vitest.
+- Earlier planning text says PageSim does not adopt MCard Studio's Astro stack. That statement is superseded for Astro. It still holds for Vitest.
 
 ## Source-of-truth ownership
 
@@ -65,7 +65,7 @@ This sprint does not rewrite every old guide. It chooses an owner for overlappin
 5. Define how the browser recorder receives that value without importing the Node package manifest. Have TEA test new writes and historical reads. Record the choice in `DECISIONS.tsv` before changing provenance code.
 6. Document the `responsive_test_run:v1` compatibility rule and the approved MCard graph-to-run link.
 7. Repair local Markdown paths. Replace absolute workstation URLs with repository-relative links.
-8. Update README, architecture, functionality, test, and performance guides as the code changes settle. Explain that the current PenPot graph maps LandingPage routes only.
+8. Update README, architecture, functionality, test, and performance guides as the code changes settle. Explain that the current PenPot graph maps PageSim routes only.
 9. Add a `docs:check` command for local Markdown links, documented package scripts, target types, graph terminology, and explicitly owned version or port facts.
 10. Add the documentation check to CI. Allow historical documents only through a named, reviewed exception.
 11. Update the program and sprint indexes when GQC graduates. Do not move files until all completion evidence exists.
@@ -145,7 +145,7 @@ This sprint does not rewrite every old guide. It chooses an owner for overlappin
 - [x] New test-run records use the selected provenance source. Existing records keep their recorded version.
 - [x] Maintained docs name the Responsive UI Lab as the workbench and distinguish it from target SPAs, MPA candidates, MCard `webapp` targets, and portal samples.
 - [x] Maintained architecture docs use Page-as-Place and Functional-Link-as-Transition terms consistently and link each claim to the approved CLM and MCard source.
-- [x] The current PenPot graph is described as LandingPage navigation only. Any MPA assessment is marked optional and requires approved target bindings.
+- [x] The current PenPot graph is described as PageSim navigation only. Any MPA assessment is marked optional and requires approved target bindings.
 - [x] Docs describe `responsive_test_run:v1` as closed and do not claim that it contains a navigation graph unless GQC-05 adds an approved versioned relationship.
 - [x] Docs distinguish Triad, browser compatibility, and PenPot graph hash contracts.
 - [x] Test docs list only commands and projects that exist and pass discovery.

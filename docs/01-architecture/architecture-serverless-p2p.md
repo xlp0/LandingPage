@@ -1,5 +1,5 @@
 # Serverless P2P Architecture
-## PKC Landing Page - Decentralized Communication System
+## PageSim - Decentralized Communication System
 
 **Document Version:** 1.0  
 **Date:** 2025-11-07  
@@ -10,7 +10,7 @@
 
 ## Executive Summary
 
-This document describes a serverless, browser-native peer-to-peer communication architecture for the PKC Landing Page project. The system eliminates all server-side dependencies after initial page load, enabling true decentralized communication between browser clients.
+This document describes a serverless, browser-native peer-to-peer communication architecture for the PageSim project. The system eliminates all server-side dependencies after initial page load, enabling true decentralized communication between browser clients.
 
 ### Key Goals
 - **Zero server dependencies** for P2P operations

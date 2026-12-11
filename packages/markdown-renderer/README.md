@@ -34,7 +34,7 @@ await MarkdownRendererModule.start();
 await MarkdownRendererModule.stop();
 ```
 
-## Relationship to LandingPage Markdown surfaces
+## Relationship to PageSim Markdown surfaces
 
 `@pkc/markdown-renderer` provides the `markdown-renderer` capability descriptor referenced by `modules.json`. Single-page MCard document rendering on `index.html?noredirect=1` is owned separately by `js/landing-page-mcard.js` and `server/mcard-modality.mjs`. Component-isolation Markdown, KaTeX, and Mermaid DOM rendering is owned separately by `js/renderers/MarkdownRenderer.js`.
 

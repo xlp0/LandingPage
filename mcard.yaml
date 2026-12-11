@@ -131,7 +131,7 @@ deployment:
     - { kind: compose, path: docker-compose.yml }
     - { kind: kubernetes, path: k8s/ }
     - { kind: argocd, path: argocd-application.yaml }
-  argo_source: { repo: "xlp0/LandingPage.git", path: k8s, revision: HEAD }
+  argo_source: { repo: "xlp0/PageSim.git", path: k8s, revision: HEAD }
 
 navigation:
   authoring_surface: penpot

@@ -12,7 +12,7 @@
 
 ## 1. Overview and Active Infrastructure
 
-`LandingPage` runs in standalone Node (`npm start`), Docker Compose ([`docker-compose.yml`](../../docker-compose.yml)), and the local Linux Chromium verification compose stack ([`docker/bombadil/compose.yml`](../../docker/bombadil/compose.yml)), backed by GitHub Actions CI workflows in `.github/workflows/`. Legacy Kubernetes manifests (`k8s/`), root ArgoCD YAML specs (`argocd-application.yaml`, `argocd-project.yaml`, `argocd-repo-secret.yaml`), `deploy-k8s.yml`, and Grafana metrics collector dumps/scripts were retired in `SPRINT-SLC-00`.
+`PageSim` runs in standalone Node (`npm start`), Docker Compose ([`docker-compose.yml`](../../docker-compose.yml)), and the local Linux Chromium verification compose stack ([`docker/bombadil/compose.yml`](../../docker/bombadil/compose.yml)), backed by GitHub Actions CI workflows in `.github/workflows/`. Legacy Kubernetes manifests (`k8s/`), root ArgoCD YAML specs (`argocd-application.yaml`, `argocd-project.yaml`, `argocd-repo-secret.yaml`), `deploy-k8s.yml`, and Grafana metrics collector dumps/scripts were retired in `SPRINT-SLC-00`.
 
 ```mermaid
 graph TD

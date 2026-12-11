@@ -9,12 +9,12 @@
 
 ## 1. Context and Architectural Goal
 
-In the current `LandingPage` codebase, two disconnected rendering paths exist.
+In the current `PageSim` codebase, two disconnected rendering paths exist.
 
 1. [`LandingPage/js/renderers/RendererRegistry.js`](../../../js/renderers/RendererRegistry.js) registers nine content renderers (`CLMRenderer`, `MarkdownRenderer`, `LatexRenderer`, `ImageRenderer`, `TextRenderer`, `PDFRenderer`, `AudioRenderer`, `VideoRenderer`, `EmbedRenderer`), and `LandingPage/js/redux/slices/content-renderer-slice.js` (retired in `SPRINT-SLC-03`; `CONTENT_TYPES` moved to [`LandingPage/js/renderers/index.js`](../../../js/renderers/index.js)) defined `CONTENT_TYPES` (`markdown`, `image`, `video`, `audio`, `pdf`, `text`, `json`, `html`, `code`, `binary`, `unknown`).
 2. [`LandingPage/js/landing-page-mcard.js`](../../../js/landing-page-mcard.js) (`renderPage(card)`) ignores `RendererRegistry.js` and [`LandingPage/js/external-portal-membrane.js`](../../../js/external-portal-membrane.js) completely. It checks only `contentType === 'text/html' ? card.content : '<pre class="mcard-page-body">...</pre>'`, which injects `text/html` directly into `host.innerHTML` without an iframe sandbox and collapses static media, markdown, LaTeX, and source code into raw `<pre>` blocks. Meanwhile, [`LandingPage/js/renderers/EmbedRenderer.js`](../../../js/renderers/EmbedRenderer.js) renders an `<iframe>` without `sandbox` or `referrerpolicy` attributes.
 
-`SMO-03` unifies `LandingPage`'s browser projection layer with the 4-modality contract established in `SMO-01` and `SMO-02` and aligns it with `mcard-studio`'s `@mcard/studio/viewlets` registry and `workbenchExecutionPolicy.ts` (`ULR-07` and `ULR-08`).
+`SMO-03` unifies `PageSim`'s browser projection layer with the 4-modality contract established in `SMO-01` and `SMO-02` and aligns it with `mcard-studio`'s `@mcard/studio/viewlets` registry and `workbenchExecutionPolicy.ts` (`ULR-07` and `ULR-08`).
 
 ---
 
@@ -48,7 +48,7 @@ In the current `LandingPage` codebase, two disconnected rendering paths exist.
 
 ### 2.5 Deterministic 4-Modality Sample Corpus (`scripts/seed-portal-samples.mjs`) and `:5320` Workbench Target
 - Expand or annotate [`scripts/seed-portal-samples.mjs`](../../../scripts/seed-portal-samples.mjs) so the seeded `data/samples/portal_samples.mcard.db` and `data/samples/portal_samples_manifest.yaml` declare each sample's `modality` (`media`, `document`, `code`, `webapp`) and exercise all four modalities deterministically while keeping existing sample handles intact for `mcard-studio`'s `ResponsiveViewportLabViewlet`.
-- Ensure [`app-config.json`](../../../app-config.json) and `ALLOWED_FIXTURE_ORIGINS` in [`server/mcard-api.mjs`](../../../server/mcard-api.mjs) include `http://127.0.0.1:5320` and `http://localhost:5320` so `LandingPage`'s `responsive-lab.html` can mount and test `mcard-studio` directly.
+- Ensure [`app-config.json`](../../../app-config.json) and `ALLOWED_FIXTURE_ORIGINS` in [`server/mcard-api.mjs`](../../../server/mcard-api.mjs) include `http://127.0.0.1:5320` and `http://localhost:5320` so `PageSim`'s `responsive-lab.html` can mount and test `mcard-studio` directly.
 
 ---
 
@@ -65,7 +65,7 @@ In the current `LandingPage` codebase, two disconnected rendering paths exist.
   node scripts/seed-portal-samples.mjs
   ```
 - [x] **DoD-SMO-03-03 (Cross-Estate `mcard-studio` `:5320` Target & Unit Suite)**:
-  `app-config.json` and `server/mcard-api.mjs` permit `http://127.0.0.1:5320` and `http://localhost:5320` fixture probing, and all unit tests in `LandingPage` pass:
+  `app-config.json` and `server/mcard-api.mjs` permit `http://127.0.0.1:5320` and `http://localhost:5320` fixture probing, and all unit tests in `PageSim` pass:
   ```bash
   npm run test:unit
   ```

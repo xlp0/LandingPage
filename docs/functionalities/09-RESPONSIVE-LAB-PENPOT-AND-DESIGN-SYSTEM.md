@@ -15,7 +15,7 @@
 
 ## 1. Overview & Workbench Architecture
 
-The LandingPage frontend is engineered to guarantee perfect visual fidelity, accessibility, and responsiveness across the entire spectrum of consumer hardware (mobile phones, foldable devices, tablets, desktop monitors, and 4K/8K displays). 
+The PageSim frontend is engineered to guarantee perfect visual fidelity, accessibility, and responsiveness across the entire spectrum of consumer hardware (mobile phones, foldable devices, tablets, desktop monitors, and 4K/8K displays).
 
 Rather than relying on basic browser devtools, the platform includes a built-in, standalone **Responsive UI Lab** ([`responsive-lab.html`](../../src/pages/responsive-lab.astro)) and an automated **Penpot Design-to-Code Drift Verification Pipeline**.
 
@@ -74,7 +74,7 @@ Governed by specification **RVP-02**, the device registry replaces ad-hoc CSS me
 
 ## 3. Responsive Lab Capabilities ([`responsive-lab.html`](../../src/pages/responsive-lab.astro))
 
-- **Single Target Ingestion (`?target=<URL>`)**: Dynamically binds the laboratory viewport stage to any designated LandingPage URL (e.g., `http://localhost:4321/` or `/index.html`), enabling focused benchmarking of a single web target.
+- **Single Target Ingestion (`?target=<URL>`)**: Dynamically binds the laboratory viewport stage to any designated PageSim URL (e.g., `http://localhost:4321/` or `/index.html`), enabling focused benchmarking of a single web target.
 - **Linkable Lab URL State (`?device=...&w=...&h=...&orientation=...&mode=...`)**: Synchronizes user-committed device preset (`device`), custom dimensions (`w`, `h`), orientation (`portrait`, `landscape`), and dock mode (`explore`, `guided-spa`, `bombadil`, `verify`) into the address bar with `history.replaceState` and a `#btn-copy-lab-link` copy button, while reporting ignored query parameters in `#lab-url-state-notice`. Example link: `/responsive-lab.html?target=%2Findex.html&device=iphone-16-pro&orientation=landscape&mode=verify`.
 - **Disabled Control Refusal Reasons (`SPRINT-DCI-04`)**: Disabled stage and recorder controls surface visible explanations in `#stage-refusal-hint` and `#rec-start-reason` linked via `aria-describedby` (`js/harness/refusal-reasons.js`):
 
@@ -114,4 +114,4 @@ The project integrates directly with open-source design tool **Penpot**:
 - **Theme Modes**: Supports `dark`, `light`, and `high-contrast` themes via `data-theme` DOM attributes.
 - **Style Audits** (`style-audit/`, written by [`tests/features/style-audit.spec.js`](../../tests/features/style-audit.spec.js); git-ignored): Machine-generated audits validating color contrast ratios against WCAG 2.1 AA standards across all views.
 
-- **PenPot Scope Boundary**: `design/landing-navigation.penpot` compiles LandingPage's own navigation bar into `js/nav.js`. External PenPot MPA target assessment inside Responsive UI Lab remains **Optional / Deferred** pending explicit Product Manager approval and live Playwright verification.
+- **PenPot Scope Boundary**: `design/landing-navigation.penpot` compiles PageSim's own navigation bar into `js/nav.js`. External PenPot MPA target assessment inside Responsive UI Lab remains **Optional / Deferred** pending explicit Product Manager approval and live Playwright verification.

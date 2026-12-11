@@ -8,10 +8,10 @@
 
 ## Executive Summary
 
-`Program SMO` refines `LandingPage` into a sovereign, modular, and generalizable **Universal 4-Modality MCard Content Browser and Device-Sensitive Testing Workbench** that seamlessly fits the `MCard_TDD` monorepo alongside `mcard-studio@0.0.3` (`@mcard/studio@0.0.3`) and `clm-kernel@0.0.10`:
+`Program SMO` refines `PageSim` into a sovereign, modular, and generalizable **Universal 4-Modality MCard Content Browser and Device-Sensitive Testing Workbench** that seamlessly fits the `MCard_TDD` monorepo alongside `mcard-studio@0.0.3` (`@mcard/studio@0.0.3`) and `clm-kernel@0.0.10`:
 
-1. **Submodule Sovereignty and Monorepo Duality (`INV-SMO-01`)**. `LandingPage` operates identically whether cloned as a standalone Git repository or mounted as Submodule 3 within `MCard_TDD`. Zero runtime or test files import across `../clm` or `../mcard-studio` filesystem paths.
-2. **Published Latest `clm-kernel@0.0.10` Consensus (`INV-SMO-02`)**. Both consumer submodules (`LandingPage` and `mcard-studio`) exact-pin `clm-kernel@0.0.10` in `package.json`, `package-lock.json`, and runtime fixtures, passing the live npm registry consensus check (`check-kernel-version-consensus.mjs`).
+1. **Submodule Sovereignty and Monorepo Duality (`INV-SMO-01`)**. `PageSim` operates identically whether cloned as a standalone Git repository or mounted as Submodule 3 within `MCard_TDD`. Zero runtime or test files import across `../clm` or `../mcard-studio` filesystem paths.
+2. **Published Latest `clm-kernel@0.0.10` Consensus (`INV-SMO-02`)**. Both consumer submodules (`PageSim` and `mcard-studio`) exact-pin `clm-kernel@0.0.10` in `package.json`, `package-lock.json`, and runtime fixtures, passing the live npm registry consensus check (`check-kernel-version-consensus.mjs`).
 3. **Binary-Safe Canonical Triad Store & Raw Streaming (`INV-SMO-03`)**. `CanonicalTriadBackend` in `server/mcard-api.mjs` verifies digests over raw `Buffer` / `Uint8Array` bytes before UTF-8 decoding, preserving non-UTF-8 bytes for binary media files and streaming them safely via `GET /api/mcard/:hash/raw` with `X-Content-Type-Options: nosniff`.
 4. **Universal 4-Modality Browser Projection (`INV-SMO-03`, `INV-SMO-04`)**. `js/landing-page-mcard.js`, `js/renderers/RendererRegistry.js`, `js/renderers/EmbedRenderer.js`, and `js/external-portal-membrane.js` project all content addresses across four explicit modalities:
    - **Modality 1 (Static Media)**: Binary media files (`image/*`, `audio/*`, `video/*`, `application/pdf`, 3D `.glb`) rendered with zero script execution.
@@ -37,7 +37,7 @@
 
 ## Program Invariants Record (`INV-SMO-01` .. `INV-SMO-05`)
 
-- **`INV-SMO-01` (Submodule Sovereignty)**: Zero relative filesystem imports across `../clm` or `../mcard-studio` in `LandingPage` source or tests.
+- **`INV-SMO-01` (Submodule Sovereignty)**: Zero relative filesystem imports across `../clm` or `../mcard-studio` in `PageSim` source or tests.
 - **`INV-SMO-02` (Published Latest `clm-kernel` Consensus)**: Exact-pin parity to `0.0.10` across `package.json`, `package-lock.json`, and `recorder.js`, verified against the live npm registry.
 - **`INV-SMO-03` (Universal 4-Modality MCard Content Browser Contract)**: Digest verification over raw bytes before string decoding; streaming `GET /api/mcard/:hash/raw`; `clm-kernel` `TypeInterpreter` classification across `media`, `document`, `code`, and `webapp`.
 - **`INV-SMO-04` (Sandboxed Membrane and Inert Inspection Law)**: Zero raw `innerHTML` execution of untrusted HTML; sandboxed `iframe[sandbox="allow-scripts allow-forms"]` without `allow-same-origin`; inert syntax-escaped projection of source code.

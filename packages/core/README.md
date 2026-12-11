@@ -7,7 +7,7 @@ Standalone PKC module loader and browser capability detector (`@pkc/core` `1.0.0
 - Workspace package name is `@pkc/core` (`1.0.0`), registered in root `package.json#workspaces`.
 - Ownership classification in `scripts/package-source-parity.json` is `separate-product-variant`.
 - Standalone package source lives in `packages/core/src/index.js`, `packages/core/src/pkc-core.js` (`4,080 B`), and `packages/core/src/capabilities.js`, bundled by `npm run build` into `packages/core/dist/index.js`.
-- LandingPage browser runtime uses `js/pkc-core.js` (`6,888 B`), which adds `SPRINT-GQC-04` topological `dependsOn` ordering, reverse `PKC.stop()` teardown, and `onModuleError` failure isolation for optional modules. Both variants remain separate in `SPRINT-GQC-05`.
+- PageSim browser runtime uses `js/pkc-core.js` (`6,888 B`), which adds `SPRINT-GQC-04` topological `dependsOn` ordering, reverse `PKC.stop()` teardown, and `onModuleError` failure isolation for optional modules. Both variants remain separate in `SPRINT-GQC-05`.
 
 ## Installation and build
 

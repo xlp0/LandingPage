@@ -1,6 +1,6 @@
 # Polymorphic Content Rendering Pipeline
 
-This document describes the content rendering architecture used by `LandingPage` and `MCard` display surfaces.
+This document describes the content rendering architecture used by `PageSim` and `MCard` display surfaces.
 
 ---
 

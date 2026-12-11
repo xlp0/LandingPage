@@ -15,7 +15,7 @@
 
 Create a verified map of the Responsive UI Lab, the applications it can test, the current Playwright signal, and the MCard and CLM navigation contracts. Record the user journey, target classifications, owners, and open decisions before implementation. This sprint changes no production or test behavior.
 
-The program now runs LandingPage on Astro with Preact islands and models every workbench page as a Place and every hyperlink, redirect, page switch, and UI-reachable server call as a Transition on the CLM Layer 1 substrate. GQC-00 records the facts those later sprints need: the candidate workbench Places and Transitions, the Layer 1 API in the pinned kernel, and the Astro migration hazards. GQC-02A authors the net. GQC-02B migrates the host.
+The program now runs PageSim on Astro with Preact islands and models every workbench page as a Place and every hyperlink, redirect, page switch, and UI-reachable server call as a Transition on the CLM Layer 1 substrate. GQC-00 records the facts those later sprints need: the candidate workbench Places and Transitions, the Layer 1 API in the pinned kernel, and the Astro migration hazards. GQC-02A authors the net. GQC-02B migrates the host.
 
 The primary product journey is to select a SPA target, load it in the Responsive UI Lab, choose a device and viewport, exercise a functional link, record or replay the journey, and inspect its MCard result. The Lab is the workbench. The application inside its iframe is the target.
 
@@ -50,8 +50,8 @@ The following observations were checked during planning on the local system date
 | Capture lifecycle | `InteractionRecorder.setSource()` detaches the old source. `CaptureProbeAgentSource.destroy()` removes its listeners and timer. | Test repeated target changes before choosing lifecycle ownership. |
 | Workbench target | The Responsive Lab defaults to `app.html`; `app-config.json` does not classify targets as SPA, MPA, MCard `webapp`, or fixture. | The Product Manager approves target types and the default SPA sample before target-list changes. |
 | Landing smoke test | Top-level `index.html` redirects to `responsive-lab.html`, but `tests/smoke/landing-page.spec.js` expects the old `MCard Manager` view. | Record the mismatch as baseline drift. GQC-01 characterizes the intended smoke journey before changing assertions. |
-| PenPot navigation | `design/landing-navigation.penpot` produces 3 LandingPage frames and 4 navigation interactions in `js/nav.js`. | Reuse this graph for LandingPage navigation only. Treat arbitrary target MPA mapping as optional. |
-| CLM Layer 4 navigation | Installed `clm-kernel@0.0.12` exports `Layer4TrellisNavigationNet`, but no current LandingPage file imports it. A local probe succeeded with CLM view type URIs and sent an invalid action to `p_error_modal`. | Treat kernel use as a planned integration, not shipped behavior. Keep route handles separate from CLM type URIs. Verify target mapping, browser compatibility, and Triad persistence before adoption. |
+| PenPot navigation | `design/landing-navigation.penpot` produces 3 PageSim frames and 4 navigation interactions in `js/nav.js`. | Reuse this graph for PageSim navigation only. Treat arbitrary target MPA mapping as optional. |
+| CLM Layer 4 navigation | Installed `clm-kernel@0.0.12` exports `Layer4TrellisNavigationNet`, but no current PageSim file imports it. A local probe succeeded with CLM view type URIs and sent an invalid action to `p_error_modal`. | Treat kernel use as a planned integration, not shipped behavior. Keep route handles separate from CLM type URIs. Verify target mapping, browser compatibility, and Triad persistence before adoption. |
 | Test-run schema | `responsive_test_run:v1` has a closed set of top-level keys and no navigation-net reference. | Preserve v1. Use an approved linked MCard or a versioned schema for graph traceability. |
 | Package copies | Browser and package files for core, P2P, Markdown entry, and room registry are byte-identical. Root and packaged server files differ. | Compare consumers and package goals before consolidating. |
 | Rendering | `js/landing-page-mcard.js` uses a four-modality classifier. `RendererRegistry` registers MIME-specific renderers. | Preserve distinct contracts unless consumer evidence proves overlap. |
@@ -75,7 +75,7 @@ This map separates the workbench from its target applications. GQC-00 confirms t
 | Mission Control | Candidate target application, mode not classified | `app.html`, `js/app-entry.js`, `js/cubical-core.js`, `js/pkc-core.js` | `tests/smoke/apps-menu.spec.js`, `tests/features/presentation-lattice.spec.js`, `tests/features/chat-panel.spec.js`, `tests/features/new-text-card.spec.js` | Product Manager confirms target type |
 | Local SPA fixture | Deterministic P0 target for journey tests | Planned under `tests/fixtures/` in GQC-02 | Not present | Planned test fixture, not current product support |
 | MCard samples and webapp cards | Content-browser and portal examples, not an SPA route graph | `server/mcard-api.mjs`, `js/landing-page-mcard.js`, seeded MCard database | `tests/single-page-mcard.test.mjs`, smoke and modality specs | Keep separate from target Page and Place coverage |
-| PenPot navigation | Optional source for a future MPA mapping adapter | `design/landing-navigation.penpot`, `scripts/penpot-nav.mjs`, `scripts/penpot-drift.mjs`, `js/nav.js` | `tests/features/penpot-navigation.spec.js` | Current graph covers LandingPage routes only |
+| PenPot navigation | Optional source for a future MPA mapping adapter | `design/landing-navigation.penpot`, `scripts/penpot-nav.mjs`, `scripts/penpot-drift.mjs`, `js/nav.js` | `tests/features/penpot-navigation.spec.js` | Current graph covers PageSim routes only |
 | Fiber tools | Internal diagnostics until approved | `fiber-inspector.html`, `fiber-conformance.html`, `js/runtime/`, `js/observability/correctness/` | `tests/features/fiber-inspector.spec.js`, `tests/features/fiber-conformance.spec.js` | Internal or undecided |
 | Sprint registry | Internal planning UI | `sprint-registry.html`, sprint registry routes | `tests/features/sprint-registry.spec.js` | Internal or undecided |
 | Documentation index | Internal documentation UI | `pkc-docs-index.html` | Coverage to inventory | Internal or undecided |
@@ -83,11 +83,11 @@ This map separates the workbench from its target applications. GQC-00 confirms t
 | Browser and package core | Runtime and package implementation | `js/pkc-core.js`, `js/modules/`, `packages/*/src/` | Unit and package-consumer coverage to inventory | GQC-05 assigns source owners |
 | Server variants | Runtime and API implementations | Root `ws-server.js`, `server/`, `packages/server/src/` | Unit, smoke, and feature API coverage to inventory | Product Manager confirms one or two products |
 
-The map is an observed starting point, not an approved product catalog. The implementation owner records target type, Page and Place IDs, Functional Link and Transition IDs, callers, external imports, generated outputs, and file hashes in `evidence/GQC-00-consumer-map.md`. Do not copy LandingPage's `js/nav.js` graph into a second target registry.
+The map is an observed starting point, not an approved product catalog. The implementation owner records target type, Page and Place IDs, Functional Link and Transition IDs, callers, external imports, generated outputs, and file hashes in `evidence/GQC-00-consumer-map.md`. Do not copy PageSim's `js/nav.js` graph into a second target registry.
 
 ## Work sequence
 
-1. Inventory top-level HTML pages, generated LandingPage routes, Responsive Lab targets, test projects, server endpoints, and current MCard run records.
+1. Inventory top-level HTML pages, generated PageSim routes, Responsive Lab targets, test projects, server endpoints, and current MCard run records.
 2. Classify each row as workbench, SPA target, MPA candidate, MCard `webapp`, probe fixture, internal diagnostic, or undecided. The Product Manager approves support claims.
 3. Define the application-level mapping. A target Page or View is a Petri Place. A Functional Link is a Petri Transition. Keep the target's route handle separate from its CLM type URI. Apply the same mapping to the workbench: each workbench page is a candidate Place, and each link, redirect, `window.open`, and UI-reachable server call is a candidate Transition. Keep the workbench net and target nets separate.
 4. Verify the installed `clm-kernel@0.0.12` Layer 4 API with one valid route and one invalid link. Record the type URI, error Place, receipt, and unverified browser and persistence boundaries. Record the Layer 1 subpath exports and the planning probe results that GQC-02A reruns.
@@ -148,7 +148,7 @@ Do not claim support for undecided target apps. GQC-00 may finish with non-P0 ta
 
 ## Acceptance criteria
 
-- [x] The inventory lists every root-level HTML page, PenPot-generated LandingPage route, Responsive Lab target, and test fixture.
+- [x] The inventory lists every root-level HTML page, PenPot-generated PageSim route, Responsive Lab target, and test fixture.
 - [x] Every inventory row has a role, owner, target type, primary journey, and documentation pointer or an explicit undecided status.
 - [x] The map distinguishes the Responsive Lab workbench from the SPA, MPA, or MCard `webapp` loaded as its target.
 - [x] The P0 SPA journey names target selection, device and viewport choice, a functional link action, capture or replay, and an inspectable MCard result.
@@ -160,7 +160,7 @@ Do not claim support for undecided target apps. GQC-00 may finish with non-P0 ta
 - [x] The evidence file records the exact command, package version from the lockfile, output, and tested CLM type URIs so another owner can reproduce the probe after `npm ci`.
 - [x] No acceptance criterion claims that a CLM transition executes a real browser action. Playwright drives and verifies the browser.
 - [x] `responsive_test_run:v1` remains unchanged. Any navigation-net reference uses an approved linked MCard or versioned schema.
-- [x] The PenPot inventory records the current 3 frames and 4 interactions as LandingPage navigation, not as proof of external MPA support.
+- [x] The PenPot inventory records the current 3 frames and 4 interactions as PageSim navigation, not as proof of external MPA support.
 - [x] Every root and `public/` HTML page appears as a candidate workbench Place with a support status.
 - [x] Every observed internal link, script navigation, redirect, `window.open`, and UI-reachable `fetch` appears as a candidate Transition with its source file and line.
 - [x] The evidence records the Layer 1 subpath exports of the installed package and states that the package root imports Node `crypto`.

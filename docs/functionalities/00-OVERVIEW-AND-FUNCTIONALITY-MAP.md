@@ -7,7 +7,7 @@
 | Classification | Maintained Capability Reference (`DECISIONS.tsv` row 63), distinct from operational quickstarts |
 | Operational Guide | [../01-architecture/landing-page-architecture.md](../01-architecture/landing-page-architecture.md) |
 > **Location**: [`LandingPage/docs/functionalities/00-OVERVIEW-AND-FUNCTIONALITY-MAP.md`](./00-OVERVIEW-AND-FUNCTIONALITY-MAP.md)  
-> **Target Project**: [`LandingPage`](../../README.md) (`pkc-landing-page-monorepo`)  
+> **Target Project**: [`PageSim`](../../README.md) (`pkc-landing-page-monorepo`)\
 > **Status**: Comprehensive Functional Specification  
 > **Related Architecture**: [`docs/01-architecture/`](../01-architecture/README.md)
 
@@ -15,9 +15,9 @@
 
 ## 1. Executive Summary
 
-The **LandingPage** project (formally `pkc-landing-page-monorepo`) is a distributed, client-centric **Personal Knowledge Container (PKC)** and **GovTech OS** platform. It provides sovereign knowledge storage, fault-isolated component execution, mathematical and scientific hypermedia rendering, serverless and signaled peer-to-peer (WebRTC) collaboration, in-browser artificial intelligence (WebLLM), type-theoretic state verification (Cubical Logic Model / CLM), and GitOps-ready Kubernetes deployment.
+The **PageSim** project (formally `pkc-landing-page-monorepo`) is a distributed, client-centric **Personal Knowledge Container (PKC)** and **GovTech OS** platform. It provides sovereign knowledge storage, fault-isolated component execution, mathematical and scientific hypermedia rendering, serverless and signaled peer-to-peer (WebRTC) collaboration, in-browser artificial intelligence (WebLLM), type-theoretic state verification (Cubical Logic Model / CLM), and GitOps-ready Kubernetes deployment.
 
-Rather than a static promotional site, the LandingPage project is a rich, multi-tiered web operating environment that integrates local-first browser computing with distributed microservices and declarative design systems.
+Rather than a static promotional site, the PageSim project is a rich, multi-tiered web operating environment that integrates local-first browser computing with distributed microservices and declarative design systems.
 
 ```mermaid
 graph TD
@@ -72,7 +72,7 @@ The repository is structured as an npm workspaces monorepo containing modular li
 
 ```mermaid
 mindmap
-  root((LandingPage Platform))
+  root((PageSim Platform))
     Mission Control & MCard Management
       MCard Lifecycle & CRUD
       Local-First SQLite & IndexedDB Storage
@@ -141,7 +141,7 @@ mindmap
 
 ## 5. Functional Documentation Series Index
 
-The functionalities extracted from the LandingPage codebase are organized into the following series of dedicated specifications:
+The functionalities extracted from the PageSim codebase are organized into the following series of dedicated specifications:
 
 1. [`01-MISSION-CONTROL-AND-MCARD-MANAGEMENT.md`](./01-MISSION-CONTROL-AND-MCARD-MANAGEMENT.md)  
    *MCard lifecycle, storage backends (SQLite/WAL), PWA offline caching, and dynamic view management.*

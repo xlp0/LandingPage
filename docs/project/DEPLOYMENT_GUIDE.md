@@ -1,4 +1,4 @@
-# Deployment Guide - THK Mesh Landing Page
+# Deployment Guide - PageSim
 
 ## 🚀 Current Issue & Solution
 
@@ -121,7 +121,7 @@ kubectl exec -it deployment/landingpage-dev -- nslookup vpn.pkc.pub
 
 ### Option 2: Using GitHub Actions
 
-1. Go to: https://github.com/xlp0/LandingPage/actions
+1. Go to: https://github.com/xlp0/PageSim/actions
 2. Select "Deploy to Kubernetes"
 3. Click "Run workflow"
 4. Select branch: main
@@ -132,7 +132,7 @@ kubectl exec -it deployment/landingpage-dev -- nslookup vpn.pkc.pub
 ## 🧪 Verification Steps
 
 ### 1. Check GitHub Actions
-- Build workflow: https://github.com/xlp0/LandingPage/actions
+- Build workflow: https://github.com/xlp0/PageSim/actions
 - Should show: ✅ Build and Push Docker Image
 - Should show: ✅ Deploy to Kubernetes
 

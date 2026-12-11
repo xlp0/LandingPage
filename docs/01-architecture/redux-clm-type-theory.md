@@ -7,7 +7,7 @@ subject: Redux, CLM, Sum Types, Product Types, Type Theory, State Management, Co
 
 # Redux and CLM: A Type-Theoretic Architecture
 
-> **This document explains how the LandingPage project organizes information processing using Redux slices, Cubical Logic Models (CLM), and the compositional principles of Sum Types and Product Types.**
+> **This document explains how the PageSim project organizes information processing using Redux slices, Cubical Logic Models (CLM), and the compositional principles of Sum Types and Product Types.**
 
 ---
 
@@ -27,7 +27,7 @@ subject: Redux, CLM, Sum Types, Product Types, Type Theory, State Management, Co
 
 ## Executive Summary
 
-The LandingPage project implements a **compositional architecture** where:
+The PageSim project implements a **compositional architecture** where:
 
 - **Redux** provides the **Single Source of Truth (SSOT)** for application state
 - **Slices** are **Product Types** that compose state domains
@@ -532,7 +532,7 @@ The **三套東西** (Context × Goal × Success) maps directly to Redux:
 
 ## Conclusion
 
-The LandingPage project demonstrates how **Redux** and **CLM** implement a rigorous **type-theoretic architecture**:
+The PageSim project demonstrates how **Redux** and **CLM** implement a rigorous **type-theoretic architecture**:
 
 - **Sum Types** for choices (actions, content types, component states)
 - **Product Types** for composition (store, slice states, component data)

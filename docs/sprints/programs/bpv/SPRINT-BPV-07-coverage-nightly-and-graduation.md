@@ -16,7 +16,7 @@
 
 ## Outcome
 
-Bombadil's exploration becomes a number the team can read and a routine that runs without anyone remembering it. Traces feed the existing transition coverage report as explored but not asserted coverage. The local Docker nightly runner (`docker/bombadil/compose.yml`, `scripts/bombadil/nightly.sh`, and `scripts/bombadil/nightly-scheduler.sh`) explores every target and keeps its artifacts under `bombadil-output/`, while `bombadil-gate` in `docker/bombadil/compose.yml` runs the deterministic checks (`check:bombadil-nets`, `check:explorable-gui`, `check:net`, `docs:check`, `test:unit`). The adoption guide (`docs/08-testing/BOMBADIL_PROPERTY_TESTING.md`) changes from a proposal to a description of how LandingPage works.
+Bombadil's exploration becomes a number the team can read and a routine that runs without anyone remembering it. Traces feed the existing transition coverage report as explored but not asserted coverage. The local Docker nightly runner (`docker/bombadil/compose.yml`, `scripts/bombadil/nightly.sh`, and `scripts/bombadil/nightly-scheduler.sh`) explores every target and keeps its artifacts under `bombadil-output/`, while `bombadil-gate` in `docker/bombadil/compose.yml` runs the deterministic checks (`check:bombadil-nets`, `check:explorable-gui`, `check:net`, `docs:check`, `test:unit`). The adoption guide (`docs/08-testing/BOMBADIL_PROPERTY_TESTING.md`) changes from a proposal to a description of how PageSim works.
 
 ## Work sequence
 

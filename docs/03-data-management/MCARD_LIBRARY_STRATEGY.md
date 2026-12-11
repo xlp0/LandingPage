@@ -9,7 +9,7 @@
 
 ## Published Kernel Pin (`clm-kernel@0.0.31`)
 
-`LandingPage` consumes published `clm-kernel@0.0.31` across `package.json`, `package-lock.json`, `server/mcard-modality.mjs` (`KERNEL_PROVENANCE = 'clm-kernel@0.0.31'`), and `js/harness/recorder.js` (`DEFAULT_CLM_KERNEL_VERSION = '0.0.31'`). Historical `responsive_test_run:v1` records written under earlier `0.0.10` SMO milestones remain readable without rewriting.
+`PageSim` consumes published `clm-kernel@0.0.31` across `package.json`, `package-lock.json`, `server/mcard-modality.mjs` (`KERNEL_PROVENANCE = 'clm-kernel@0.0.31'`), and `js/harness/recorder.js` (`DEFAULT_CLM_KERNEL_VERSION = '0.0.31'`). Historical `responsive_test_run:v1` records written under earlier `0.0.10` SMO milestones remain readable without rewriting.
 
 ## Three Distinct Hash Domains
 
@@ -17,4 +17,4 @@
 2. **Browser Compatibility Hash (`public/js/mcard-kernel/compat.js`)** computes Web Crypto SHA-256 keys strictly for local IndexedDB entries inside `app.html` (`MCardManager`). It is never accepted as a server Triad Blake3 digest.
 3. **PenPot Navigation Graph Hash (`scripts/penpot-zip.mjs`)** computes build-time SHA-256 digests over `design/landing-navigation.penpot` to guard `js/nav.js` against design drift.
 
-See [LandingPage Architecture](../01-architecture/landing-page-architecture.md) and [MCard Modular Architecture](../01-architecture/MCARD_MODULAR_ARCHITECTURE.md) for package parity rules.
+See [PageSim Architecture](../01-architecture/landing-page-architecture.md) and [MCard Modular Architecture](../01-architecture/MCARD_MODULAR_ARCHITECTURE.md) for package parity rules.

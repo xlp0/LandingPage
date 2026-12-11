@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Audience | Frontend engineers and UX designers authoring styles in LandingPage |
+| Audience | Frontend engineers and UX designers authoring styles in PageSim |
 | BMAD Owner | UX Designer (`bmad-agent-ux-designer`) and Developer (`bmad-agent-dev`) |
 | Source of Truth | [`public/css/tokens.css`](../../public/css/tokens.css), [`public/css/semantic-tokens.css`](../../public/css/semantic-tokens.css), and [`docs/11-standards/rules/css.md`](../11-standards/rules/css.md) |
 | Drift Gate | `npm run docs:check` |

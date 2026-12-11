@@ -9,10 +9,10 @@
 
 ## 1. Context and Architectural Goal
 
-Two requirements govern how `LandingPage` consumes `clm-kernel`.
+Two requirements govern how `PageSim` consumes `clm-kernel`.
 
 1. **Consensus Must Use the Published Latest `clm-kernel` (`0.0.10`) All the Time (`INV-SMO-02`)**.
-   The latest published version of `clm-kernel` across npm, PyPI, and crates.io is `0.0.10` (while in-tree `clm` manifests advance on `workspace_version: "0.0.11"`). Both consumer submodules (`mcard-studio` and `LandingPage`) and the consensus guard ([`mcard-studio/scripts/check-kernel-version-consensus.mjs`](../../../../mcard-studio/scripts/check-kernel-version-consensus.mjs)) must track and enforce the published latest version (`0.0.10`) across:
+   The latest published version of `clm-kernel` across npm, PyPI, and crates.io is `0.0.10` (while in-tree `clm` manifests advance on `workspace_version: "0.0.11"`). Both consumer submodules (`mcard-studio` and `PageSim`) and the consensus guard ([`mcard-studio/scripts/check-kernel-version-consensus.mjs`](../../../../mcard-studio/scripts/check-kernel-version-consensus.mjs)) must track and enforce the published latest version (`0.0.10`) across:
    - `mcard-studio/scripts/config/kernel-version-consensus.json` (later relocated to root `config/kernel-version-consensus.json` in `FRO-01`) (`consensus_version: "0.0.10"`, `lockfile_pin: "0.0.10"`, `manifest_pin: "0.0.10"`, `nested_peer_range: ">=0.0.10 <0.1.0"`)
    - [`mcard-studio/package.json`](../../../../mcard-studio/package.json) and [`mcard-studio/package-lock.json`](../../../../mcard-studio/package-lock.json) (`"clm-kernel": "0.0.10"`)
    - [`mcard-studio/src/packages/mcard-studio/package.json`](../../../../mcard-studio/src/packages/mcard-studio/package.json) (`"clm-kernel": ">=0.0.10 <0.1.0"`)
@@ -32,7 +32,7 @@ Two requirements govern how `LandingPage` consumes `clm-kernel`.
 - Update `mcard-studio/scripts/config/kernel-version-consensus.json` (relocated to root `config/kernel-version-consensus.json` in `FRO-01`), [`mcard-studio/package.json`](../../../../mcard-studio/package.json), [`mcard-studio/package-lock.json`](../../../../mcard-studio/package-lock.json), [`mcard-studio/src/packages/mcard-studio/package.json`](../../../../mcard-studio/src/packages/mcard-studio/package.json), [`LandingPage/package.json`](../../../package.json), [`LandingPage/package-lock.json`](../../../package-lock.json), and [`LandingPage/js/harness/recorder.js`](../../../js/harness/recorder.js) to `"0.0.10"`.
 - Enhance [`mcard-studio/scripts/check-kernel-version-consensus.mjs`](../../../../mcard-studio/scripts/check-kernel-version-consensus.mjs) so that it:
   1. Verifies `node_modules/clm-kernel/package.json` on disk matches `consensus_version` (`0.0.10`).
-  2. Verifies `LandingPage/package.json` and `LandingPage/package-lock.json` match `consensus_version` (`0.0.10`) when `LandingPage` is present in the parent workspace.
+  2. Verifies `LandingPage/package.json` and `LandingPage/package-lock.json` match `consensus_version` (`0.0.10`) when `PageSim` is present in the parent workspace.
   3. Queries `https://registry.npmjs.org/clm-kernel/latest` by default (with graceful offline fallback only when network is unreachable in non-`--online` mode) and fails immediately if the published latest version on npm differs from `consensus_version`.
 
 ### 2.2 Universal 4-Modality Content Classification in [`LandingPage/server/mcard-api.mjs`](../../../server/mcard-api.mjs)
@@ -50,7 +50,7 @@ Two requirements govern how `LandingPage` consumes `clm-kernel`.
 ## 3. Definition of Done (DoD) and Verification Commands
 
 - [x] **DoD-SMO-02-01 (Published Latest `clm-kernel@0.0.10` Consensus Gate)**:
-  `check-kernel-version-consensus.mjs` verifies `0.0.10` across `mcard-studio`, `LandingPage`, `node_modules/clm-kernel`, and the live npm registry:
+  `check-kernel-version-consensus.mjs` verifies `0.0.10` across `mcard-studio`, `PageSim`, `node_modules/clm-kernel`, and the live npm registry:
   ```bash
   node ../mcard-studio/scripts/check-kernel-version-consensus.mjs
   ```
@@ -59,8 +59,8 @@ Two requirements govern how `LandingPage` consumes `clm-kernel`.
   ```bash
   npm --prefix ../mcard-studio run release:check && npx --prefix ../mcard-studio vitest run tests/mcard-studio/unit/package-cli/release_upgrade_and_rollback.test.ts
   ```
-- [x] **DoD-SMO-02-03 (4-Modality `TypeInterpreter` Judgment in `LandingPage`)**:
-  `LandingPage` unit and single-page MCard tests verify deterministic classification across Static Media, Text/Documents, Source Code, and Executable Web Pages:
+- [x] **DoD-SMO-02-03 (4-Modality `TypeInterpreter` Judgment in `PageSim`)**:
+  `PageSim` unit and single-page MCard tests verify deterministic classification across Static Media, Text/Documents, Source Code, and Executable Web Pages:
   ```bash
   node --test tests/single-page-mcard.test.mjs && npm run test:unit
   ```

@@ -1,19 +1,19 @@
-# Landing Page and Responsive Test Workbench Architecture
+# PageSim and Responsive Test Workbench Architecture
 
 | Field | Value |
 | --- | --- |
-| Audience | Architects, developers, product managers, and QA engineers working on the LandingPage workbench and MCard browser |
+| Audience | Architects, developers, product managers, and QA engineers working on the PageSim workbench and MCard browser |
 | BMAD Owner | Architect (`bmad-agent-architect`) and Product Manager (`bmad-agent-pm`) |
 | Source of Truth | [`ws-server.js`](../../ws-server.js), [`src/net/workbench-net.yaml`](../../src/net/workbench-net.yaml), [`server/mcard-api.mjs`](../../server/mcard-api.mjs), [`server/test-run-api.mjs`](../../server/test-run-api.mjs), and [`js/harness/`](../../js/harness/) |
 | Drift Gate | `npm run check:net`, `node scripts/check-package-source-parity.mjs`, `npm run docs:check`, and `npm run build` |
 
-This document describes the verified architectural contracts of the **LandingPage** repository (`LandingPage/`) within the **MCard_TDD** workspace.
+This document describes the verified architectural contracts of the **PageSim** repository (`LandingPage/`) within the **MCard_TDD** workspace.
 
 ---
 
 ## 1. System Mission and Surface Boundaries
 
-`LandingPage` operates as **Estate 4 (Submodule 3)** in the `MCard_TDD` Four-Estate Architecture (`ULR-01`). Rather than acting as an unconstrained portal, `LandingPage` separates the **workbench** from **targets under test** and **MCard viewer modes**.
+`PageSim` operates as **Estate 4 (Submodule 3)** in the `MCard_TDD` Four-Estate Architecture (`ULR-01`). Rather than acting as an unconstrained portal, `PageSim` separates the **workbench** from **targets under test** and **MCard viewer modes**.
 
 | Surface Category | Route or Fixture | Workbench Place / Role | Contract |
 | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ This document describes the verified architectural contracts of the **LandingPag
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
-│                        LandingPage Submodule                           │
+│                        PageSim Submodule                               │
 │                                                                        │
 │   ┌────────────────────────────────────────────────────────────────┐   │
 │   │       Responsive UI Lab Workbench (`responsive-lab.html`)      │   │
@@ -90,11 +90,11 @@ This document describes the verified architectural contracts of the **LandingPag
 
 ### 4.1 Published Kernel Consensus (`clm-kernel@0.0.31`)
 
-`LandingPage` pins published `clm-kernel@0.0.31` in [`package.json`](../../package.json) and `package-lock.json`. [`server/mcard-modality.mjs`](../../server/mcard-modality.mjs) exports `KERNEL_PROVENANCE = 'clm-kernel@0.0.31'`, and [`js/harness/recorder.js`](../../js/harness/recorder.js) exports `DEFAULT_CLM_KERNEL_VERSION = '0.0.31'` (with injectable `clmKernelVersion` option and optional `<meta name="lab-kernel-version">` lookup) so newly recorded `urn:mcard:schema:responsive_test_run:v1` payloads stamp `lab.clmKernel: '0.0.31'`. Historical `responsive_test_run:v1` records stamped during earlier SMO sprints with `lab.clmKernel: '0.0.10'` remain valid and readable without rewriting (`DECISIONS.tsv` row 63).
+`PageSim` pins published `clm-kernel@0.0.31` in [`package.json`](../../package.json) and `package-lock.json`. [`server/mcard-modality.mjs`](../../server/mcard-modality.mjs) exports `KERNEL_PROVENANCE = 'clm-kernel@0.0.31'`, and [`js/harness/recorder.js`](../../js/harness/recorder.js) exports `DEFAULT_CLM_KERNEL_VERSION = '0.0.31'` (with injectable `clmKernelVersion` option and optional `<meta name="lab-kernel-version">` lookup) so newly recorded `urn:mcard:schema:responsive_test_run:v1` payloads stamp `lab.clmKernel: '0.0.31'`. Historical `responsive_test_run:v1` records stamped during earlier SMO sprints with `lab.clmKernel: '0.0.10'` remain valid and readable without rewriting (`DECISIONS.tsv` row 63).
 
 ### 4.2 Three Distinct Hash Domains
 
-`LandingPage` never conflates server Triad content addressing with client IndexedDB IDs or design-file drift digests.
+`PageSim` never conflates server Triad content addressing with client IndexedDB IDs or design-file drift digests.
 
 | Hash Domain | Module | Algorithm and Scope | Authority Rule |
 | --- | --- | --- | --- |
@@ -104,13 +104,13 @@ This document describes the verified architectural contracts of the **LandingPag
 
 ### 4.3 PenPot Navigation SSOT vs Deferred MPA Target Assessment
 
-[`design/landing-navigation.penpot`](../../design/landing-navigation.penpot) is the visual navigation source of truth for **LandingPage's own navigation bar** (`INV-CDO-11`), compiled into [`js/nav.js`](../../js/nav.js) via `scripts/penpot-nav.mjs` and checked by `scripts/penpot-drift.mjs`. Assessing an external **PenPot-exported MPA target** inside Responsive UI Lab is **Optional / Deferred** and requires explicit Product Manager approval, a real multi-page target fixture, and live Playwright verification before adoption.
+[`design/landing-navigation.penpot`](../../design/landing-navigation.penpot) is the visual navigation source of truth for **PageSim's own navigation bar** (`INV-CDO-11`), compiled into [`js/nav.js`](../../js/nav.js) via `scripts/penpot-nav.mjs` and checked by `scripts/penpot-drift.mjs`. Assessing an external **PenPot-exported MPA target** inside Responsive UI Lab is **Optional / Deferred** and requires explicit Product Manager approval, a real multi-page target fixture, and live Playwright verification before adoption.
 
 ---
 
 ## 5. Astro Host Composition, Ports, and Store Ownership
 
-Earlier phase notes stating that `LandingPage` did not adopt Astro or Vitest are **superseded for Astro** (`astro@7.4.2`, `@astrojs/node@11.1.9` in middleware mode, `@astrojs/preact@6.1.1`, and `preact@11.1.0` are active), while **Vitest remains un-adopted** (`node:test` and Playwright are the canonical test runners). Full host, port (`3000` app server, `3001` Playwright `TEST_PORT`, `4322` `astro dev` avoiding external target port `4321`), and island details live in [Astro Host and Preact Islands](./astro-host-and-islands.md) and [Workbench Navigation Net Reference](./workbench-net.md).
+Earlier phase notes stating that `PageSim` did not adopt Astro or Vitest are **superseded for Astro** (`astro@7.4.2`, `@astrojs/node@11.1.9` in middleware mode, `@astrojs/preact@6.1.1`, and `preact@11.1.0` are active), while **Vitest remains un-adopted** (`node:test` and Playwright are the canonical test runners). Full host, port (`3000` app server, `3001` Playwright `TEST_PORT`, `4322` `astro dev` avoiding external target port `4321`), and island details live in [Astro Host and Preact Islands](./astro-host-and-islands.md) and [Workbench Navigation Net Reference](./workbench-net.md).
 
 | Page Entry | Astro Source | Workbench Place | Host Mode | Runtime Owner and Store |
 | :--- | :--- | :--- | :--- | :--- |

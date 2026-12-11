@@ -2,7 +2,7 @@
 
 **Date:** November 7, 2025  
 **Architect:** Winston  
-**Project:** PKC Landing Page - Serverless P2P Communication System
+**Project:** PageSim - Serverless P2P Communication System
 
 ---
 

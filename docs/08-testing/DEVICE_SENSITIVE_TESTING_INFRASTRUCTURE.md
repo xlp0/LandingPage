@@ -9,7 +9,7 @@
 
 ## 1. Overview
 
-`LandingPage` provides an automated, browser-observable **Responsive Test Workbench** (`/responsive-lab.html`, Place `p_page_responsive_lab`) that certifies a chosen target URL (distinct from the workbench itself) across five device-sensitive dimensions plus CLM Petri net navigation verification:
+`PageSim` provides an automated, browser-observable **Responsive Test Workbench** (`/responsive-lab.html`, Place `p_page_responsive_lab`) that certifies a chosen target URL (distinct from the workbench itself) across five device-sensitive dimensions plus CLM Petri net navigation verification:
 
 1. **Dynamic Geometry and Orientation Reflow (`INV-RVP-01`)** swaps viewport width and height ($W \leftrightarrow H$) without clipping or outer window scrollbars (`INV-RVP-02`).
 2. **Horizontal Viewport Bleed (`INV-DEV-01`)** verifies `document.documentElement.scrollWidth <= window.innerWidth` across all viewports.

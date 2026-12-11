@@ -54,7 +54,7 @@ git push origin main
 git push origin main
 → Enumerating objects...
 → Writing objects...
-→ To github.com:xlp0/LandingPage.git ✅
+→ To github.com:xlp0/PageSim.git ✅
 → (No passphrase prompt!)
 ```
 

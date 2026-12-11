@@ -1,4 +1,4 @@
-# 🧭 LandingPage Functional Specifications Library
+# 🧭 PageSim Functional Specifications Library
 
 | Field | Value |
 | --- | --- |
@@ -17,7 +17,7 @@
 
 ## 📖 Introduction
 
-This directory contains the **authoritative, exhaustive functional documentation series** for the **LandingPage** project. Each document extracts and specifies a major functional domain of the platform, detailing its architecture, data models, runtime engines, API endpoints, wire protocols, UI interactions, and underlying source files.
+This directory contains the **authoritative, exhaustive functional documentation series** for the **PageSim** project. Each document extracts and specifies a major functional domain of the platform, detailing its architecture, data models, runtime engines, API endpoints, wire protocols, UI interactions, and underlying source files.
 
 ---
 

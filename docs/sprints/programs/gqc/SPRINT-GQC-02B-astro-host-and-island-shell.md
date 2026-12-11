@@ -13,7 +13,7 @@
 
 ## Outcome
 
-Run LandingPage on Astro. Every approved GQC-02B workbench `page` Place (`6` Astro pages; `p_page_docs_index` `/pkc-docs-index.html`, added later in `SPRINT-BPV-01`, remains an explicit `legacy-static` boundary Place) is served by an Astro page. Pages ship static HTML by default, and interactive parts hydrate as declared Preact islands. The existing Express server keeps WebSockets, the current APIs, and the CORS and CSP middleware, and it mounts the Astro request handler for pages. A build-time check proves that the Astro routes and the links in the built HTML match the net.
+Run PageSim on Astro. Every approved GQC-02B workbench `page` Place (`6` Astro pages; `p_page_docs_index` `/pkc-docs-index.html`, added later in `SPRINT-BPV-01`, remains an explicit `legacy-static` boundary Place) is served by an Astro page. Pages ship static HTML by default, and interactive parts hydrate as declared Preact islands. The existing Express server keeps WebSockets, the current APIs, and the CORS and CSP middleware, and it mounts the Astro request handler for pages. A build-time check proves that the Astro routes and the links in the built HTML match the net.
 
 This is a host migration, not a redesign. The user-visible behavior that GQC-02 characterized must stay the same. The guided SPA workflow is GQC-04 work.
 

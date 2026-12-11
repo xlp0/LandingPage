@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Audience | All contributors authoring code, styles, tests, or documentation in LandingPage |
+| Audience | All contributors authoring code, styles, tests, or documentation in PageSim |
 | BMAD Owner | Architect (`bmad-agent-architect`), UX Designer (`bmad-agent-ux-designer`), and Tech Writer (`bmad-agent-tech-writer`) |
 | Source of Truth | [`public/css/tokens.css`](../../public/css/tokens.css), [`public/css/semantic-tokens.css`](../../public/css/semantic-tokens.css), [`scripts/check-docs.mjs`](../../scripts/check-docs.mjs), and [`scripts/check-package-source-parity.mjs`](../../scripts/check-package-source-parity.mjs) |
 | Consensus Kernel | `clm-kernel@0.0.31` |
@@ -20,7 +20,7 @@
    - Retired legacy surfaces stay tombstoned in [`retired-islands.yaml`](../../retired-islands.yaml).
    - `node scripts/check-package-source-parity.mjs` enforces workspace SHA-256 parity and verifies that every client network call is declared in [`src/net/workbench-net.yaml`](../../src/net/workbench-net.yaml).
 4. **PenPot Navigation SSOT (`INV-CDO-11`)**
-   - [`design/landing-navigation.penpot`](../../design/landing-navigation.penpot) compiles LandingPage's own navigation into [`js/nav.js`](../../js/nav.js), verified by `node scripts/penpot-drift.mjs`. External PenPot MPA target assessment in Responsive UI Lab remains Optional / Deferred pending Product Manager approval.
+   - [`design/landing-navigation.penpot`](../../design/landing-navigation.penpot) compiles PageSim's own navigation into [`js/nav.js`](../../js/nav.js), verified by `node scripts/penpot-drift.mjs`. External PenPot MPA target assessment in Responsive UI Lab remains Optional / Deferred pending Product Manager approval.
 5. **Living Documentation Gate (`GQC-07`)**
    - `npm run docs:check` enforces valid repo-relative links, verified `npm run` scripts and Playwright `--project` flags, `clm-kernel@0.0.31` and port (`3000`, `3001`, `4322`) consensus, valid Petri net IDs (`p_*`, `t_*`), and byte-identical `docs/01-architecture/workbench-net.md` output from `npm run docs:gen-net`.
 

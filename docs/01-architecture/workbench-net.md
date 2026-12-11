@@ -22,7 +22,7 @@
 | Total Transitions | 96 |
 | Non-UI Programmatic Endpoints | 20 |
 
-Related architecture guides include [LandingPage Architecture](./landing-page-architecture.md) and [Astro Host and Preact Islands](./astro-host-and-islands.md).
+Related architecture guides include [PageSim Architecture](./landing-page-architecture.md) and [Astro Host and Preact Islands](./astro-host-and-islands.md).
 
 ### Place Counts by Kind
 

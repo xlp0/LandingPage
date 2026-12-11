@@ -5,7 +5,7 @@
 | Audience | Developers, operators, and release reviewers inspecting historical release milestones |
 | BMAD Owner | Tech Writer (`bmad-agent-tech-writer`) and Scrum Master |
 | Status / Scope | Historical release log; earlier SMO/ERB entries record historical `0.0.9` and `0.0.10` milestones superseded by `clm-kernel@0.0.31` |
-All notable changes to the PKC Landing Page are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
+All notable changes to the PageSim are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
@@ -39,7 +39,7 @@ Starts the official `package.json` (`0.0.1`) versioned release line, superseding
   - Added config regression assertion in `tests/unit/target-policy-and-config.test.mjs`.
 
 - **Estate 3 Reorganization and Hygiene (`EPIC-FRO`, `fro-01..07`, 2026-11-19 to 2026-11-20)**:
-  - Aligned `LandingPage` as Estate 3 (`Submodule 3`) across `README.md` and `docs/`, migrated `server/mcard-modality.mjs` imports to `clm-kernel/primitives` and `clm-kernel/browser` subpaths, aligned remaining `ssg-plan.md` kernel references to `0.0.24`, and removed legacy `docs/03-data-management/mcard/CLM_Language_Specification_v2.md` (`fro-06`, `fro-07`).
+  - Aligned `PageSim` as Estate 3 (`Submodule 3`) across `README.md` and `docs/`, migrated `server/mcard-modality.mjs` imports to `clm-kernel/primitives` and `clm-kernel/browser` subpaths, aligned remaining `ssg-plan.md` kernel references to `0.0.24`, and removed legacy `docs/03-data-management/mcard/CLM_Language_Specification_v2.md` (`fro-06`, `fro-07`).
   - Added `schemas/crd_landing_viewport.schema.json` and `scripts/pull-registry-projection.mjs`, relocated private `tools/ui-verify/` with its own `package-lock.json` and scoped Vitest exception, removed legacy `routes/clm-api.js`, `js/observability/lagrangian.js`, and unused package bin entries, pruned relocated links from `scripts/docs-link-allowlist.json`, anchored `mcard.yaml`, aligned `retired-islands.yaml`, and tracked post-SSG local cleanup in `docs/sprints/programs/ssg/ssg-local-backlog.md` (`fro-01..05`).
 
 - **Program SSG Graduated (`SPRINT-SSG-00..08`, 2026-11-19 to 2026-11-20)**:
@@ -110,12 +110,12 @@ Starts the official `package.json` (`0.0.1`) versioned release line, superseding
 ### Completed & Graduated - Program SMO (Submodule Modularity, Universal MCard Content Browser, and Organizational Alignment)
 Successfully implemented, verified, and graduated all 6 sprints of **Program SMO** (`SMO-00` through `SMO-05`) from `docs/sprints/_active/` to permanent architectural home `docs/sprints/01-architecture/`.
 
-- **SMO-00 (Program Charter & Invariants)**: Defined Program Charter, established invariants `INV-SMO-01..05`, standardized the Universal 4-Modality MCard Content Browser architecture (Static Media, Text/Documents, Inert Source Code, Sandboxed Executable Web Pages), and aligned four-estate positioning across `MCard_TDD`, `clm`, `mcard-studio`, and `LandingPage`.
+- **SMO-00 (Program Charter & Invariants)**: Defined Program Charter, established invariants `INV-SMO-01..05`, standardized the Universal 4-Modality MCard Content Browser architecture (Static Media, Text/Documents, Inert Source Code, Sandboxed Executable Web Pages), and aligned four-estate positioning across `MCard_TDD`, `clm`, `mcard-studio`, and `PageSim`.
 - **SMO-01 (Submodule Topology, Monorepo Duality & Binary-Safe Triad API)**: Enforced submodule sovereignty (`INV-SMO-01`, zero cross-submodule imports) and monorepo duality. Upgraded `CanonicalTriadBackend` in `server/mcard-api.mjs` to verify digests over raw `Buffer` / `Uint8Array` bytes before UTF-8 decoding (`INV-SMO-03`), preventing binary corruption for media files, and implemented raw byte streaming via `GET /api/mcard/:hash/raw` with `X-Content-Type-Options: nosniff`.
 - **SMO-02 (Published Latest `clm-kernel@0.0.10` Consensus & Universal Type Judgment)**: Enforced exact-pin parity on published `clm-kernel@0.0.10` across `package.json`, `package-lock.json`, and `recorder.js` (`INV-SMO-02`), passing live npm registry consensus checks. Integrated `clm-kernel`'s 48-type `TypeInterpreter`, `detectMime`, and `isBinary` into `server/mcard-modality.mjs` to classify all content into the four universal modalities.
 - **SMO-03 (Four-Estate Cross-Boundary Contracts & 4-Modality Browser Membrane)**: Unified `js/landing-page-mcard.js`, `js/renderers/RendererRegistry.js`, and `js/external-portal-membrane.js` into an execution-isolated 4-modality browser dispatcher (`INV-SMO-03`, `INV-SMO-04`). Hardened `EmbedRenderer.js` with `sandbox="allow-scripts allow-forms" referrerpolicy="no-referrer"`. Seeded deterministic 4-modality sample corpus in `scripts/seed-portal-samples.mjs` and permitted `:5320` workbench target.
 - **SMO-04 (Documentation Hygiene, Universal MCard Canon & Tier Reorganization)**: Eliminated loose root documentation sprawl in `docs/` by relocating files to numbered tiers (`02-authentication/`, `03-data-management/`, `06-components/games/`, `archive/`). Authored canonical architecture specification `docs/01-architecture/UNIVERSAL_MCARD_BROWSER_ARCHITECTURE.md` and synchronized `docs/INDEX.md` and `docs/README.md`.
-- **SMO-05 (Master README Alignment & Full-Program Verification)**: Overhauled root `README.md` to document the Universal 4-Modality MCard Content Browser and testing workbench, cross-estate positioning, and verified the complete test battery across `LandingPage`.
+- **SMO-05 (Master README Alignment & Full-Program Verification)**: Overhauled root `README.md` to document the Universal 4-Modality MCard Content Browser and testing workbench, cross-estate positioning, and verified the complete test battery across `PageSim`.
 
 ### Verification Battery
 - **Kernel Version Consensus**: 100% green against live npm registry `clm-kernel@0.0.10` (`check-kernel-version-consensus.mjs`).
@@ -146,7 +146,7 @@ Successfully implemented, verified, and graduated all 7 sprints of the **Event C
 - **Systematic Device Sweeps**: 16/16 passing across 8 device profiles × portrait/landscape (`npm run test:responsive`).
 - **Device Conformance & Certification**: 16/16 passing checks with minted MCard certificate (`npm run test:conformance`).
 ### Documentation Architecture & 12-Tier Monorepo Alignment
-- **Four-Estate Alignment (`ULR-01`)**: Realigned all 12 architectural documentation tiers (`docs/00-getting-started` through `docs/11-standards`) to reflect LandingPage's role as Submodule 3 (Estate 4) within the `MCard_TDD` monorepo (Responsive Test Workbench, single-page distillation `SMR-09`, and SSRF-guarded portal membrane).
+- **Four-Estate Alignment (`ULR-01`)**: Realigned all 12 architectural documentation tiers (`docs/00-getting-started` through `docs/11-standards`) to reflect PageSim's role as Submodule 3 (Estate 4) within the `MCard_TDD` monorepo (Responsive Test Workbench, single-page distillation `SMR-09`, and SSRF-guarded portal membrane).
 - **Onboarding Overhaul (`docs/00-getting-started/`)**: Modernized `START_HERE.md`, `QUICKSTART.md`, and `OPEN_AND_USE.md` to document the Responsive UI Lab (`responsive-lab.html`), server startup on port 3001, target URL ingestion (`?target=<URL>`), and test suites. Populated `STATUS.md` with 100% certified status and Program ERB graduation records.
 - **Architectural Specification (`docs/01-architecture/`)**: Rewrote `landing-page-architecture.md` detailing the 14 core system invariants (`INV-STU-*`, `INV-RVP-*`, `INV-ERB-*`, `INV-DSF-*`, `INV-PRV-*`, `INV-DEV-*`), stage containment, and clean-room unit contracts.
 - **Data Management & Kernel Consensus (`docs/03-data-management/`)**: Populated authoritative specifications for `CONTENT_RENDERING_SYSTEM.md` (Markdown, KaTeX/MathJax dual engine, Three.js 3D, Mermaid), `MCARD_LIBRARY_STRATEGY.md` (`clm-kernel@0.0.9` consensus, zero duplicate hash providers, canonical SQLite Triad schema), `MCARD_LIBRARY_USAGE.md`, and `MCARD_LIBRARY_ISSUE.md`.

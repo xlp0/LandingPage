@@ -15,7 +15,7 @@
 
 ## 1. Pipeline Architecture & Registry Pattern
 
-The LandingPage platform implements a **Polymorphic Content Rendering Pipeline** based on the Strategy and Registry design patterns. The central [`RendererRegistry`](../../js/renderers/RendererRegistry.js) decouples content representation from UI presentation, dynamically delegating rendering tasks to specialized handlers based on MIME types or schema headers.
+The PageSim platform implements a **Polymorphic Content Rendering Pipeline** based on the Strategy and Registry design patterns. The central [`RendererRegistry`](../../js/renderers/RendererRegistry.js) decouples content representation from UI presentation, dynamically delegating rendering tasks to specialized handlers based on MIME types or schema headers.
 
 ```mermaid
 graph TD

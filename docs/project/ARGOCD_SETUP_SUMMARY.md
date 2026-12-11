@@ -1,8 +1,8 @@
-# ArgoCD Setup Summary - THK Mesh Landing Page
+# ArgoCD Setup Summary - PageSim
 
 ## ✅ What Was Created
 
-I've created a complete ArgoCD deployment configuration for your THK Mesh Landing Page application. Here's what's available:
+I've created a complete ArgoCD deployment configuration for your PageSim application. Here's what's available:
 
 ### 📁 New Files Created
 
@@ -36,7 +36,7 @@ spec:
     server: https://kubernetes.default.svc
   source:
     path: k8s
-    repoURL: https://github.com/xlp0/LandingPage.git
+    repoURL: https://github.com/xlp0/PageSim.git
     targetRevision: HEAD
   project: default
   syncPolicy:
@@ -48,7 +48,7 @@ spec:
 ### Or Use This Pre-filled URL
 
 ```
-https://argocd.pkc.pub/applications?new=%7B%22apiVersion%22%3A%22argoproj.io%2Fv1alpha1%22%2C%22kind%22%3A%22Application%22%2C%22metadata%22%3A%7B%22name%22%3A%22thkmesh-landingpage%22%7D%2C%22spec%22%3A%7B%22destination%22%3A%7B%22namespace%22%3A%22default%22%2C%22server%22%3A%22https%3A%2F%2Fkubernetes.default.svc%22%7D%2C%22source%22%3A%7B%22path%22%3A%22k8s%22%2C%22repoURL%22%3A%22https%3A%2F%2Fgithub.com%2Fxlp0%2FLandingPage.git%22%2C%22targetRevision%22%3A%22HEAD%22%7D%2C%22project%22%3A%22default%22%2C%22syncPolicy%22%3A%7B%22automated%22%3A%7B%22prune%22%3Atrue%2C%22selfHeal%22%3Atrue%7D%7D%7D%7D
+https://argocd.pkc.pub/applications?new=%7B%22apiVersion%22%3A%22argoproj.io%2Fv1alpha1%22%2C%22kind%22%3A%22Application%22%2C%22metadata%22%3A%7B%22name%22%3A%22thkmesh-landingpage%22%7D%2C%22spec%22%3A%7B%22destination%22%3A%7B%22namespace%22%3A%22default%22%2C%22server%22%3A%22https%3A%2F%2Fkubernetes.default.svc%22%7D%2C%22source%22%3A%7B%22path%22%3A%22k8s%22%2C%22repoURL%22%3A%22https%3A%2F%2Fgithub.com%2Fxlp0%2FPageSim.git%22%2C%22targetRevision%22%3A%22HEAD%22%7D%2C%22project%22%3A%22default%22%2C%22syncPolicy%22%3A%7B%22automated%22%3A%7B%22prune%22%3Atrue%2C%22selfHeal%22%3Atrue%7D%7D%7D%7D
 ```
 
 ---

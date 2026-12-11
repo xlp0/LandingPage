@@ -9,7 +9,7 @@ This directory contains interactive music notation libraries and synchronized au
 To view these examples, you need to run the MCard HTTP service:
 
 ```bash
-# From the LandingPage root directory
+# From the PageSim root directory
 ./start-mcard-server.sh
 ```
 

@@ -7,7 +7,7 @@
 | Source of Truth | [`playwright.config.js`](../playwright.config.js), [`.github/workflows/playwright-quality.yml`](../.github/workflows/playwright-quality.yml), and [`tests/gui-coverage.json`](./gui-coverage.json) |
 | Drift Gate | `npm run check:playwright-discovery` and `npm run docs:check` |
 
-This reference describes the Playwright project layout, unit test runner, fixtures, and CI stages for the LandingPage repository.
+This reference describes the Playwright project layout, unit test runner, fixtures, and CI stages for the PageSim repository.
 
 ## Project Partitioning
 

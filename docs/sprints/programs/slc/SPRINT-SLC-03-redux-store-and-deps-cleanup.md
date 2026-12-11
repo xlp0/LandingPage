@@ -35,7 +35,7 @@ Remove residual legacy Redux store trees (`js/redux/`, `js/store/`), vendored br
 
 ## Acceptance criteria
 
-- Zero `redux` or `@reduxjs/toolkit` packages or `js/redux/` / `js/store/` directories remain in `LandingPage`.
+- Zero `redux` or `@reduxjs/toolkit` packages or `js/redux/` / `js/store/` directories remain in `PageSim`.
 - `npm run docs:check`, `npm run build`, `npm run test:unit`, `npm run test:smoke`, and `npm run stageshow:sweep --strict` pass with `ws-server.js` and protected files untouched.
 
 ## Non-goals

@@ -1,4 +1,4 @@
-# THK Mesh Landing Page - Implementation Guide
+# PageSim - Implementation Guide
 
 ## Overview
 

@@ -19,7 +19,7 @@ The test suite must distinguish product support from file presence. A file under
 
 Use the [MCard_TDD design contract](./INDEX.md#mcard_tdd-design-contract). The coverage registry is a test index, not a second route graph. It references Page and Place identities and Functional Link and Transition identities from an approved MCard or generated navigation source.
 
-This sprint also fixes the shape that the rest of the program uses for nets. The fixture graph uses the LandingPage envelope defined in [GQC-02A](./SPRINT-GQC-02A-layer1-site-net-and-transition-census.md#file-format) with a `topology` section that `clm-kernel/petri` (historically `clm-kernel/layer1` prior to `clm-kernel@0.0.23`) `parsePetriNetYaml` accepts, and a `bindings` section for kinds, routes, and owners. Each journey is written as a firing sequence of Transition IDs, so GQC-02A can replay it through `ColoredPetriVM`.
+This sprint also fixes the shape that the rest of the program uses for nets. The fixture graph uses the PageSim envelope defined in [GQC-02A](./SPRINT-GQC-02A-layer1-site-net-and-transition-census.md#file-format) with a `topology` section that `clm-kernel/petri` (historically `clm-kernel/layer1` prior to `clm-kernel@0.0.23`) `parsePetriNetYaml` accepts, and a `bindings` section for kinds, routes, and owners. Each journey is written as a firing sequence of Transition IDs, so GQC-02A can replay it through `ColoredPetriVM`.
 
 Journeys are written against URLs, roles, labels, and network contracts only. They must pass unchanged when GQC-02B moves pages to Astro. A journey that needs a rewrite after the Astro switch is a defect in the journey or in the migration.
 
@@ -30,7 +30,7 @@ Journeys are written against URLs, roles, labels, and network contracts only. Th
 - `tests/conformance/catalog.js` and `tests/conformance/runner.js` own reusable device checks and fidelity handling.
 - `js/harness/lab-api.js` exposes the Responsive Lab test interface.
 - `tests/fixtures/clm-helpers.js` contains dashboard setup behavior that must be validated before reuse or replacement.
-- `js/nav.js` is generated from LandingPage's PenPot navigation. It is not the route graph for an arbitrary SPA target.
+- `js/nav.js` is generated from PageSim's PenPot navigation. It is not the route graph for an arbitrary SPA target.
 - `server/test-run-api.mjs` stores test runs in the canonical MCard Triad. The current `responsive_test_run:v1` schema has no navigation-net reference.
 
 The new test interface should hide repeated setup decisions. It should not wrap Playwright methods one-for-one or make test failures harder to trace.
@@ -60,10 +60,10 @@ The P0 SPA test journey follows the user's stated product direction. The Product
 | --- | --- | --- | --- |
 | Guided SPA test | P0 | Responsive Lab target, device, capture, and replay controls. Add a deterministic local SPA fixture. | Select the target, load it, choose a device, follow a functional link, record or replay the path, and inspect its MCard result. |
 | SPA failure recovery | P0 | Target membrane, preflight, blocked-target state, and capture-source lifecycle. | Reject an unsafe or unavailable target, explain why, and allow recovery without recording an unapproved origin. |
-| LandingPage navigation | Regression | `js/nav.js` generated from PenPot and `tests/features/penpot-navigation.spec.js` | Verify the approved LandingPage routes. Do not count them as target-SPA coverage. |
+| PageSim navigation | Regression | `js/nav.js` generated from PenPot and `tests/features/penpot-navigation.spec.js` | Verify the approved PageSim routes. Do not count them as target-SPA coverage. |
 | Single-page MCard viewer | Regression | `tests/smoke/single-page-mcard.spec.js` | Load, bind, switch, and reject unsafe URL inputs under the SMO contract. |
 | MCard rendering | Regression | `js/landing-page-mcard.js` and `js/renderers/` | Render media, documents, inert code, and sandboxed web content. |
-| PenPot MPA assessment | Optional | Current PenPot route graph covers LandingPage only. | Add an MPA mapping test only after the Product Manager approves a separate target design and GQC-05 proves the adapter contract. |
+| PenPot MPA assessment | Optional | Current PenPot route graph covers PageSim only. | Add an MPA mapping test only after the Product Manager approves a separate target design and GQC-05 proves the adapter contract. |
 | Authentication, collaboration, AI, and offline | Undecided | `routes/auth.js`, P2P/WebRTC, WebLLM, and service worker files | Keep outside P0 until the Product Manager approves each journey and deterministic provider. |
 | Accessible operation | Cross-cutting | Existing keyboard, reduced-motion, and tap-target checks | Verify keyboard use of target selection, device controls, capture/replay, blocked-state recovery, and result inspection. |
 
@@ -117,7 +117,7 @@ The P0 SPA test journey follows the user's stated product direction. The Product
 - [x] Each supported journey has a unique ID and one accountable owner.
 - [x] Each registry row names the target type, target handle, test file, test level, priority, command, and observable outcome.
 - [x] SPA coverage rows identify the target Page, its Place, the Functional Link, its Transition, and the source reference.
-- [x] A source reference identifies a fixture graph manifest, a generated LandingPage graph, or an existing MCard. It does not require a persisted `NetMCard` before GQC-05.
+- [x] A source reference identifies a fixture graph manifest, a generated PageSim graph, or an existing MCard. It does not require a persisted `NetMCard` before GQC-05.
 - [x] GQC-02 may reference a fixture graph manifest or generated graph. GQC-05 owns persisted `NetMCard` references.
 - [x] The registry is a test index over its declared source. It does not define a second canonical application graph.
 - [x] Place and Transition IDs are unique within their target and graph scope. The registry rejects duplicate IDs within that scope.
@@ -145,7 +145,7 @@ The P0 SPA test journey follows the user's stated product direction. The Product
 
 - [x] P0 covers target selection, device setup, a real SPA link action, capture or replay, and visible MCard result inspection.
 - [x] Tests distinguish workbench controls from target-app Places and Transitions.
-- [x] LandingPage's PenPot navigation tests remain a separate regression journey.
+- [x] PageSim's PenPot navigation tests remain a separate regression journey.
 - [x] Authentication, collaboration, WebLLM, and offline journeys stay undecided until the Product Manager approves them.
 - [x] External targets use the existing preflight or an intercepted local fixture.
 - [x] Tests assert visible user results, server responses, or persisted MCard outcomes.

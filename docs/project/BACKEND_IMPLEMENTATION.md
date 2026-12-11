@@ -7,7 +7,7 @@
 | Source of Truth | [`ws-server.js`](../../ws-server.js), [`server/mcard-api.mjs`](../../server/mcard-api.mjs), and [`server/test-run-api.mjs`](../../server/test-run-api.mjs) |
 | Drift Gate | `npm run docs:check` |
 
-Root [`ws-server.js`](../../ws-server.js) is the sole supported LandingPage server entry point (`packages/server/src/ws-server.js` is an unused dormant legacy copy locked by `scripts/check-package-source-parity.mjs`).
+Root [`ws-server.js`](../../ws-server.js) is the sole supported PageSim server entry point (`packages/server/src/ws-server.js` is an unused dormant legacy copy locked by `scripts/check-package-source-parity.mjs`).
 
 ## Port and Middleware Summary
 

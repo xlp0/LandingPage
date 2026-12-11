@@ -2,18 +2,18 @@
 
 | Field | Value |
 | --- | --- |
-| Audience | Architects, developers, and QA engineers navigating the LandingPage architecture tier |
+| Audience | Architects, developers, and QA engineers navigating the PageSim architecture tier |
 | BMAD Owner | Architect (`bmad-agent-architect`) |
 | Source of Truth | [`ws-server.js`](../../ws-server.js), [`astro.config.mjs`](../../astro.config.mjs), [`src/net/workbench-net.yaml`](../../src/net/workbench-net.yaml), and [`package.json`](../../package.json) |
 | Consensus Kernel | `clm-kernel@0.0.31` |
 
-This directory documents the verified architecture, Petri net topology, Astro island boundaries, and MCard storage contracts of the **LandingPage** repository.
+This directory documents the verified architecture, Petri net topology, Astro island boundaries, and MCard storage contracts of the **PageSim** repository.
 
 ---
 
 ## Monorepo Context and Estate Boundaries (`ULR-01`)
 
-Within the `MCard_TDD` workspace, `LandingPage` serves as **Estate 4 (Submodule 3)** consuming published `clm-kernel@0.0.31`.
+Within the `MCard_TDD` workspace, `PageSim` serves as **Estate 4 (Submodule 3)** consuming published `clm-kernel@0.0.31`.
 
 ```
 ┌────────────────────────────────────────────────────────┐

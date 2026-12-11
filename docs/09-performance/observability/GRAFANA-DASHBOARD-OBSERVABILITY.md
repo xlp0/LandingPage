@@ -1,6 +1,6 @@
 # Grafana Dashboard Observability
 
-**Project:** PKC Landing Page  
+**Project:** PageSim\
 **Version:** 1.0.0  
 **Last Updated:** 2026-02-04  
 **Status:** Production  
@@ -27,7 +27,7 @@
 
 ### Purpose
 
-The PKC Landing Page project implements a comprehensive observability stack using **Grafana** for visualization and monitoring. This system provides real-time insights into:
+The PageSim project implements a comprehensive observability stack using **Grafana** for visualization and monitoring. This system provides real-time insights into:
 
 - **Kubernetes cluster health** and resource utilization
 - **Application performance** metrics and user behavior
@@ -65,7 +65,7 @@ The PKC Landing Page project implements a comprehensive observability stack usin
 ┌─────────────────────────────────────────────────────────────────┐
 │                        User Browser                             │
 │  ┌──────────────────────────────────────────────────────────┐  │
-│  │  PKC Landing Page Application                            │  │
+│  │  PageSim Application                                     │  │
 │  │  - Component interactions                                 │  │
 │  │  - User sessions                                          │  │
 │  │  - Performance metrics                                    │  │
@@ -1054,5 +1054,5 @@ Add observability metadata to components:
 
 **Document Version:** 1.0.0  
 **Last Updated:** 2026-02-04  
-**Maintained By:** PKC Landing Page Team  
+**Maintained By:** PageSim Team\
 **Status:** ✅ Production Ready

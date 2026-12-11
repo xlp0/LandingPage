@@ -33,7 +33,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/xlp0/LandingPage.git
+    repoURL: https://github.com/xlp0/PageSim.git
     targetRevision: main
     path: k8s
   destination:
@@ -382,4 +382,4 @@ Refer to:
 - `k8s/ARGOCD_TEST_DEPLOYMENT_SETUP.md` - Detailed setup guide
 - `k8s/ARGOCD_EXPLAINED.md` - GitOps concepts
 - ArgoCD UI: https://argocd.pkc.pub
-- GitHub Actions: https://github.com/xlp0/LandingPage/actions
+- GitHub Actions: https://github.com/xlp0/PageSim/actions

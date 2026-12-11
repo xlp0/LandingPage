@@ -2,12 +2,12 @@
 
 | Field | Value |
 | --- | --- |
-| Audience | New contributors, operators, and QA engineers setting up and running LandingPage |
+| Audience | New contributors, operators, and QA engineers setting up and running PageSim |
 | BMAD Owner | Developer (`bmad-agent-dev`) and Tech Writer (`bmad-agent-tech-writer`) |
 | Source of Truth | [`package.json`](../../package.json), [`ws-server.js`](../../ws-server.js), and [`astro.config.mjs`](../../astro.config.mjs) |
 | Drift Gate | `npm run docs:check` |
 
-Welcome to the **PKC Landing Page, Universal 4-Modality MCard Browser, and Responsive Test Workbench** (`LandingPage/`).
+Welcome to the **PageSim, Universal 4-Modality MCard Browser, and Responsive Test Workbench** (`LandingPage/`).
 
 ## Quick Run (60 Seconds)
 
@@ -27,7 +27,7 @@ Open `http://localhost:3000/responsive-lab.html` in your browser.
 
 ## Role in the MCard_TDD Workspace
 
-`LandingPage` operates as **Estate 4 (Submodule 3)** consuming published `clm-kernel@0.0.31`.
+`PageSim` operates as **Estate 4 (Submodule 3)** consuming published `clm-kernel@0.0.31`.
 
 1. **Responsive UI Lab Workbench (`/responsive-lab.html`)** certifies chosen web targets (such as `/tests/fixtures/spa-test-target.html`, `/index.html`, or external `http://localhost:4321/`) across 12 device presets, orientation swap, Petri net Places/Transitions, Triad persistence, and Playwright replay.
 2. **Single-Page 4-Modality MCard Viewer (`/?noredirect=1`)** renders `urn:mcard:content:landing_page` and the 6-sample Triad corpus (`data/samples/portal_samples.mcard.db`) across `media`, `document`, `code`, and `webapp` modalities.

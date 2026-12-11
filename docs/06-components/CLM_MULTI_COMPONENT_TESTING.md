@@ -167,7 +167,7 @@ strategy:
   "timestamp": "2025-12-03T05:00:00Z",
   "test_run": 5,
   "status": "success",
-  "github_actions_url": "https://github.com/xlp0/LandingPage/actions/runs/123456",
+  "github_actions_url": "https://github.com/xlp0/PageSim/actions/runs/123456",
   "commit_sha": "abc123def456",
   "branch": "main",
   "actor": "username"

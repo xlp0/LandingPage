@@ -1,6 +1,6 @@
 # Zitadel OAuth2 Setup Guide
 
-This guide explains how to configure Zitadel (zit.pkc.pub) for authentication with THK Mesh landing page.
+This guide explains how to configure Zitadel (zit.pkc.pub) for authentication with PageSim.
 
 ## Prerequisites
 

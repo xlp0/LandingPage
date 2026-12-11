@@ -8,7 +8,7 @@
 | Craft References | [`craft.md`](../../tools/stageshow/references/craft.md), [`framing.md`](../../tools/stageshow/references/framing.md), [`looks.md`](../../tools/stageshow/references/looks.md), [`kit.md`](../../tools/stageshow/references/kit.md), [`motion.md`](../../tools/stageshow/references/motion.md) |
 | Verification Runner | [`scripts/stageshow/run.mjs`](../../scripts/stageshow/run.mjs) |
 
-This contract codifies how `LandingPage` applies StageShow `1.1.1` layout craft across the Responsive UI Lab workbench and host pages while isolating StageShow marketing-illustration patterns inside compiled `public/stageshow/` portal scenes.
+This contract codifies how `PageSim` applies StageShow `1.1.1` layout craft across the Responsive UI Lab workbench and host pages while isolating StageShow marketing-illustration patterns inside compiled `public/stageshow/` portal scenes.
 
 ## Workbench anatomy modeled on viewer.tsx
 

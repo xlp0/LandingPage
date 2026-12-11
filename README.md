@@ -1,8 +1,10 @@
-# PKC Landing Page, Universal 4-Modality MCard Browser, and Responsive Test Workbench
+# PageSim
+
+PageSim is the PKC responsive test workbench and four-modality MCard browser. Clone [xlp0/PageSim](https://github.com/xlp0/PageSim) for standalone development. In the `MCard_TDD` workspace, its checkout directory is `LandingPage/`.
 
 | Field | Value |
 | --- | --- |
-| Audience | Developers, architects, QA engineers, and operators working on LandingPage in standalone or `MCard_TDD` monorepo mode |
+| Audience | Developers, architects, QA engineers, and operators working on PageSim in standalone or `MCard_TDD` monorepo mode |
 | BMAD Owner | Product Manager (`bmad-agent-pm`), Architect (`bmad-agent-architect`), and Tech Writer (`bmad-agent-tech-writer`) |
 | Source of Truth | [`package.json`](./package.json), [`ws-server.js`](./ws-server.js), [`astro.config.mjs`](./astro.config.mjs), and [`src/net/workbench-net.yaml`](./src/net/workbench-net.yaml) |
 | Consensus Kernel | `clm-kernel@0.0.31` (`KERNEL_PROVENANCE = 'clm-kernel@0.0.31'`, `DEFAULT_CLM_KERNEL_VERSION = '0.0.31'`; tracking active `clm/` workspace `0.0.32`) |
@@ -10,7 +12,7 @@
 
 ## Quick Start and Port Map
 
-Run these commands from the repository root (`LandingPage/`).
+Run these commands from the PageSim repository root.
 
 ```bash
 npm install
@@ -32,7 +34,7 @@ Open `http://localhost:3000/responsive-lab.html` in Chromium, Firefox, or WebKit
 
 ## Core Roles and Surface Boundaries
 
-`LandingPage` operates as **Estate 3 (Submodule 3)** of the `MCard_TDD` four-estate workspace (`ULR-01`). It maintains a strict boundary between the **workbench** and **targets under test**.
+`PageSim` operates as **Estate 3 (Submodule 3)** of the `MCard_TDD` four-estate workspace (`ULR-01`). It maintains a strict boundary between the **workbench** and **targets under test**.
 
 1. **Responsive UI Lab Workbench (`/responsive-lab.html`, Place `p_page_responsive_lab`)**
    Hosted by [`src/pages/responsive-lab.astro`](src/pages/responsive-lab.astro) (`astro@7.4.2`, `@astrojs/node@11.1.9` middleware, `@astrojs/preact@6.1.1`, `preact@11.1.0`) with 8 Preact islands (`BombadilDashboardIsland` deferred with `client:visible`). Certifies a chosen target URL across 12 built-in device presets (`js/device-registry.js`), 2D orientation swap (`INV-RVP-01`), parametric `data-frame-style` bezels (`INV-SSG-GEOM`), scale-free interaction capture (`[0.0, 1.0]`, `INV-ERB-02`), 5-step guided SPA Petri net verification, Bombadil runner handles, Triad persistence, and deterministic Playwright replay.
@@ -53,8 +55,8 @@ Open `http://localhost:3000/responsive-lab.html` in Chromium, Firefox, or WebKit
   1. **Triad Blake3** in [`server/mcard-api.mjs`](server/mcard-api.mjs) via `clm-kernel@0.0.31` (`clm-kernel/primitives` `computeHash`, sole server MCard and receipt authority).
   2. **Browser Compatibility Hash** in [`public/js/mcard-kernel/compat.js`](public/js/mcard-kernel/compat.js) (Web Crypto SHA-256 used by `/fiber-inspector.html` and `/fiber-conformance.html`).
   3. **PenPot Graph Hash** in [`scripts/penpot-zip.mjs`](scripts/penpot-zip.mjs) (build-time SHA-256 over `design/landing-navigation.penpot` for `js/nav.js` drift checks).
-- **PenPot Scope.** [`design/landing-navigation.penpot`](design/landing-navigation.penpot) compiles LandingPage's own navigation bar into [`js/nav.js`](js/nav.js). Assessing an external PenPot MPA target in Responsive UI Lab is **Optional / Deferred** pending Product Manager approval and live Playwright verification.
-- **Stack Note.** Earlier statements saying `LandingPage` did not adopt Astro or Vitest are **superseded for Astro** (`astro@7.4.2` + Preact `11.1.0` islands are active), while **Vitest remains un-adopted** for `LandingPage` itself (with a single private tool-local Vitest exception scoped strictly to `tools/ui-verify/`). `node:test` and Playwright remain canonical.
+- **PenPot Scope.** [`design/landing-navigation.penpot`](design/landing-navigation.penpot) compiles PageSim's own navigation bar into [`js/nav.js`](js/nav.js). Assessing an external PenPot MPA target in Responsive UI Lab is **Optional / Deferred** pending Product Manager approval and live Playwright verification.
+- **Stack Note.** Earlier statements saying `PageSim` did not adopt Astro or Vitest are **superseded for Astro** (`astro@7.4.2` + Preact `11.1.0` islands are active), while **Vitest remains un-adopted** for `PageSim` itself (with a single private tool-local Vitest exception scoped strictly to `tools/ui-verify/`). `node:test` and Playwright remain canonical.
 
 ---
 
@@ -107,7 +109,7 @@ See **[`docs/INDEX.md`](docs/INDEX.md)** and **[`docs/README.md`](docs/README.md
 | Tier | Category | Key Guides | Entry Point |
 | :---: | :--- | :--- | :--- |
 | **00** | **Getting Started** | Onboarding, 5-minute setup, port map, interactive lab controls | [docs/00-getting-started/](docs/00-getting-started/README.md) |
-| **01** | **Architecture** | [LandingPage Architecture](docs/01-architecture/landing-page-architecture.md), [Astro Host and Islands](docs/01-architecture/astro-host-and-islands.md), [Workbench Net](docs/01-architecture/workbench-net.md), [Universal 4-Modality MCard Browser](docs/01-architecture/UNIVERSAL_MCARD_BROWSER_ARCHITECTURE.md) | [docs/01-architecture/](docs/01-architecture/README.md) |
+| **01** | **Architecture** | [PageSim Architecture](docs/01-architecture/landing-page-architecture.md), [Astro Host and Islands](docs/01-architecture/astro-host-and-islands.md), [Workbench Net](docs/01-architecture/workbench-net.md), [Universal 4-Modality MCard Browser](docs/01-architecture/UNIVERSAL_MCARD_BROWSER_ARCHITECTURE.md) | [docs/01-architecture/](docs/01-architecture/README.md) |
 | **02** | **Authentication** | Unified CSP without `unsafe-eval`, privacy redaction (`INV-PRV-01`); legacy `/api/auth` retired in `SLC-04` | [docs/02-authentication/](docs/02-authentication/README.md) |
 | **03** | **Data Management** | Canonical SQLite Triad (`card`, `handle_registry`, `handle_history`), `clm-kernel@0.0.31`, 6-sample corpus | [docs/03-data-management/](docs/03-data-management/README.md) |
 | **04** | **Networking** | WebRTC P2P mesh, WebSocket `/ws/` signaling on port `3000`, SSRF membrane guards | [docs/04-networking/](docs/04-networking/README.md) |

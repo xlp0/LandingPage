@@ -13,7 +13,7 @@
 
 ## Program summary
 
-Program SSG installed StageShow `1.1.1` (`tools/stageshow/` and `.agents/skills/stageshow/`), modeled Responsive UI Lab and all LandingPage host pages after StageShow device/workbench craft, and turned LandingPage into an interactive Bombadil property-testing dashboard:
+Program SSG installed StageShow `1.1.1` (`tools/stageshow/` and `.agents/skills/stageshow/`), modeled Responsive UI Lab and all PageSim host pages after StageShow device/workbench craft, and turned PageSim into an interactive Bombadil property-testing dashboard:
 
 - Installed StageShow `1.1.1` with `postcss`, excluded `public/stageshow/` from npm tarballs, wired `UPSTREAM.json` SHA-256 verification and `--no-sandbox` container forwarding, built `tools/stageshow/build-scenes.mjs` (`preact/compat`) + the `lucide-react` SVG shim, hardened `scripts/stageshow/run.mjs` (`check-css`, `layout --strict`, `sweep --strict`, `film --gate`, `jumps --strict`), and codified [`STAGESHOW_DESIGN_CONTRACT.md`](../../../06-components/STAGESHOW_DESIGN_CONTRACT.md).
 - Subtracted duplicate CSS tokens/rules and duplicate conformance listeners across `tokens.css`, `semantic-tokens.css`, `responsive-lab.css`, `mcard-manager.css`, and non-Lab host routes (`index.astro`, `sprint-registry.astro`, `fiber-inspector.astro`, `app.astro`), eliminating narrow/mobile clip and overflow while keeping `fiber-conformance.astro` untouched.

@@ -1,4 +1,4 @@
-# PKC-LandingPage — Brainstorming Session Results
+# PageSim — Brainstorming Session Results
 
 Date: 2025-11-07
 Session: Modular Architecture (Static → Server Networking → P2P libP2P)
@@ -19,7 +19,7 @@ Facilitator: BMM Analyst (Mary)
 
 ## 2) Mind Map (Outline)
 
-Center: PKC-LandingPage
+Center: PageSim
 
 - Rendering
   - Markdown viewer (Marked + KaTeX + Mermaid)
@@ -121,4 +121,4 @@ PKC.capabilities = { webrtc: boolean, websocket: boolean, storage: { idb: boolea
 - Write `MODULES.md` (authoring + lifecycle contract)
 
 ---
-Generated for PKC-LandingPage. This document is a living artifact; update as design evolves.
+Generated for PageSim. This document is a living artifact; update as design evolves.

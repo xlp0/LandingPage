@@ -8,7 +8,7 @@
 
 ## Executive Summary
 
-This series turns LandingPage into **infrastructure for testing device-sensitive functionality** of one chosen web target (for example `http://localhost:4321/`, `app.html`, or a staging URL).
+This series turns PageSim into **infrastructure for testing device-sensitive functionality** of one chosen web target (for example `http://localhost:4321/`, `app.html`, or a staging URL).
 
 "Device-sensitive" means behaviour that changes with the device: viewport geometry, orientation, pixel density, input modality (touch, coarse pointer, no hover), user-agent and mobile flags, user-preference media features, safe-area insets, sensors and permissions, and network or CPU limits.
 

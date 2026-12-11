@@ -72,7 +72,7 @@ export function renderWorkbenchNetDocs(envelope) {
   lines.push(`| Total Transitions | ${transitions.length} |`);
   lines.push(`| Non-UI Programmatic Endpoints | ${nonUiEndpoints.length} |`);
   lines.push('');
-  lines.push('Related architecture guides include [LandingPage Architecture](./landing-page-architecture.md) and [Astro Host and Preact Islands](./astro-host-and-islands.md).');
+  lines.push('Related architecture guides include [PageSim Architecture](./landing-page-architecture.md) and [Astro Host and Preact Islands](./astro-host-and-islands.md).');
   lines.push('');
   lines.push('### Place Counts by Kind');
   lines.push('');

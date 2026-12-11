@@ -278,4 +278,4 @@ For issues related to:
 
 ## License
 
-This integration follows the same license as the PKC Landing Page project.
+This integration follows the same license as the PageSim project.

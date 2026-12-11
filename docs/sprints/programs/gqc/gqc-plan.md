@@ -2,9 +2,9 @@
 
 Program GQC makes the Responsive UI Lab a guided, SPA-first test workbench. Users select a target SPA, choose a device and viewport, test functional links, record or replay a journey, and inspect its MCard result. GQC builds on the graduated SMO and ERB programs without rebuilding their MCard, device, capture, replay, or conformance work. PenPot-assisted MPA assessment is optional and gated by the Product Manager. *(Graduated on 2026-11-18: all ten slices `PR-GQC-00` through `PR-GQC-07` executed, verified against durable gates, and archived at `docs/sprints/programs/gqc/` with operator approval.)*
 
-The product model uses a target Page or View as a Place and a Functional Link as a Transition. The same model covers the workbench itself: every LandingPage page is a Place, and every hyperlink, redirect, `window.open`, page switch, and UI-reachable server call is a Transition. Both nets are `clm-kernel/petri` (historically `clm-kernel/layer1` prior to `clm-kernel@0.0.23`) `PetriNetTopology` values paired with `MCardCollection` / `MemoryBackend` from `clm-kernel/store`; the Layer 4 navigation net is an optional facade over the same card types. The workbench and the target app remain separate. Playwright proves live browser behavior. MCard records hold process and run evidence. A design edge does not prove a live transition.
+The product model uses a target Page or View as a Place and a Functional Link as a Transition. The same model covers the workbench itself: every PageSim page is a Place, and every hyperlink, redirect, `window.open`, page switch, and UI-reachable server call is a Transition. Both nets are `clm-kernel/petri` (historically `clm-kernel/layer1` prior to `clm-kernel@0.0.23`) `PetriNetTopology` values paired with `MCardCollection` / `MemoryBackend` from `clm-kernel/store`; the Layer 4 navigation net is an optional facade over the same card types. The workbench and the target app remain separate. Playwright proves live browser behavior. MCard records hold process and run evidence. A design edge does not prove a live transition.
 
-LandingPage moves to Astro in this program. Pages ship static HTML by default, and interactive regions hydrate as Preact islands that mount the existing vanilla modules. Astro runs in Node middleware mode inside the existing Express server. Express keeps WebSockets, the current APIs, and the CORS and CSP middleware. Public URLs do not change.
+PageSim moves to Astro in this program. Pages ship static HTML by default, and interactive regions hydrate as Preact islands that mount the existing vanilla modules. Astro runs in Node middleware mode inside the existing Express server. Express keeps WebSockets, the current APIs, and the CORS and CSP middleware. Public URLs do not change.
 
 ## How to read this
 
@@ -72,7 +72,7 @@ The boxes below are ceremony for the arming sequence (operator go, `origin/main`
 - [x] Open each PR ready, not draft. A stack child targets its parent branch.
 - [x] Before verification, record the base SHA, head SHA, and output of `git diff "$BASE_SHA...$HEAD_SHA" | git patch-id --stable`. Record the source, fixture, configuration, and baseline paths each lane reads.
 - [x] Run the selected lint, test, and build commands before the PR-facing push. Do not add a new runtime or test framework without a measured need.
-- [x] Run GitNexus impact and change checks if a current LandingPage index is available. The parent workspace index was stale during planning. If it remains stale, record the limitation and trace imports and callers from source instead.
+- [x] Run GitNexus impact and change checks if a current PageSim index is available. The parent workspace index was stale during planning. If it remains stale, record the limitation and trace imports and callers from source instead.
 - [x] Treat `DECISIONS.tsv` as append-only. The coordinator is its single writer and appends an approved decision with owner, target sprint, evidence, and result.
 - [x] The Scrum Master coordinates decision-log writes and active-index status. A backup writer must be named before taking over; never sort or rewrite earlier rows.
 - [x] Keep writes to shared files sequential. A later PR edits only its named region and records all lane input files, including unchanged files from the parent base.
@@ -156,7 +156,7 @@ Each live lane uses an isolated checkout at the PR head. Drive the actual web UI
 - [x] Lane 2. Open `responsive-lab.html`. Save `/tmp/swarm-PR-GQC-00/worker-1/lane-2.png`. Pass when the user can identify the workbench and its target selector.
 - [x] Lane 3. Load the current `app.html` default target. Save `/tmp/swarm-PR-GQC-00/worker-1/lane-3.png`. Pass when the app loads and its target type remains unclassified unless approved.
 - [x] Lane 4. Open `index.html?noredirect`. Save `/tmp/swarm-PR-GQC-00/worker-1/lane-4.png`. Pass when the single-page MCard viewer is recorded separately from SPA-target support.
-- [x] Lane 5. Open the PenPot navigation on LandingPage. Save `/tmp/swarm-PR-GQC-00/worker-1/lane-5.png`. Pass when the generated graph hash and 3 LandingPage frames are visible.
+- [x] Lane 5. Open the PenPot navigation on PageSim. Save `/tmp/swarm-PR-GQC-00/worker-1/lane-5.png`. Pass when the generated graph hash and 3 PageSim frames are visible.
 - [x] Lane 6. Open the fiber inspector. Save `/tmp/swarm-PR-GQC-00/worker-1/lane-6.png`. Pass when it is classified as an internal diagnostic or its approved role is recorded.
 - [x] Lane 7. Open `pkc-docs-index.html`. Save `/tmp/swarm-PR-GQC-00/worker-1/lane-7.png`. Pass when it is included in the inventory with an explicit support status.
 - [x] Lane 8. Load each Product Manager-approved workbench route in a fresh context. Save `/tmp/swarm-PR-GQC-00/worker-1/lane-8.png`. Pass when each route reaches its declared visible state.
@@ -227,7 +227,7 @@ Each live lane uses an isolated checkout at the PR head. Drive the actual web UI
 - [x] Lane 4. Run the smoke project. Save `/tmp/swarm-PR-GQC-01/worker-1/lane-4.png`. Pass when it discovers all approved smoke specs, including the resolved `clm-dashboard.spec.cjs` owner.
 - [x] Lane 5. Submit a deliberately failing temporary test in a disposable CI run or worktree, never in the PR diff. Save `/tmp/swarm-PR-GQC-01/worker-1/lane-5.png`. Pass when the job fails and uploads artifacts.
 - [x] Lane 6. Run the suite with no pre-existing server on the configured port. Save `/tmp/swarm-PR-GQC-01/worker-1/lane-6.png`. Pass when Playwright starts its own server and reaches the landing page.
-- [x] Lane 7. Hold the configured test port with a foreign or stale LandingPage server. Save `/tmp/swarm-PR-GQC-01/worker-1/lane-7.png`. Pass when CI fails before tests can pass against the wrong build.
+- [x] Lane 7. Hold the configured test port with a foreign or stale PageSim server. Save `/tmp/swarm-PR-GQC-01/worker-1/lane-7.png`. Pass when CI fails before tests can pass against the wrong build.
 - [x] Lane 8. Run one component test twice with separate test data. Save `/tmp/swarm-PR-GQC-01/worker-1/lane-8.png`. Pass when the second run does not reuse state from the first.
 - [x] Lane 9. Run the smoke subset in each approved browser project. Save `/tmp/swarm-PR-GQC-01/worker-1/lane-9.png`. Pass when each browser reaches the same primary page state.
 - [x] Lane 10. Run the documented local test commands from a clean checkout. Save `/tmp/swarm-PR-GQC-01/worker-1/lane-10.png`. Pass when every command starts the documented server and runs the named project.
@@ -269,12 +269,12 @@ Each live lane uses an isolated checkout at the PR head. Drive the actual web UI
 - [x] Use one coverage row per supported journey. Include the workbench or target surface, target type, target handle, Page ID, Place ID, Functional Link ID, Transition ID, source kind and source reference, priority, test owner, test layer, command, and evidence.
 - [x] Let GQC-02 rows reference the fixture graph manifest or an existing generated graph. GQC-05 owns persisted `NetMCard` references.
 - [x] Scope Page and Transition ID uniqueness to the target handle and source graph. Reject duplicate IDs within that scope.
-- [x] Treat the registry as a test index over its declared source. Do not copy the generated LandingPage navigation graph into another canonical registry.
+- [x] Treat the registry as a test index over its declared source. Do not copy the generated PageSim navigation graph into another canonical registry.
 - [x] Keep PenPot MPA rows optional and outside the P0 SPA coverage denominator.
 - [x] Add shared fixtures only for repeated setup or cleanup. Add a page object only when multiple journeys share meaningful behavior.
 - [x] Add Playwright journeys for selecting an approved local SPA, applying a device profile, following a functional link, recording or replaying the path, and inspecting the MCard result.
 - [x] Assert that the SPA fixture changes its visible view without replacing the browser document.
-- [x] Keep LandingPage PenPot navigation and MCard rendering as separate regression journeys, not as proof of target-SPA coverage.
+- [x] Keep PageSim PenPot navigation and MCard rendering as separate regression journeys, not as proof of target-SPA coverage.
 - [x] Keep unit tests for pure logic, API tests for route contracts, and Playwright for behavior users observe.
 - [x] Stub external identity, model, and third-party services. Do not require production credentials or public network availability.
 - [x] Record each approved journey as a `firing_sequence` of Transition IDs. A server call is a request and result pair.
@@ -390,7 +390,7 @@ Each live lane uses an isolated checkout at the PR head. Drive the actual web UI
 - [x] Rebase onto current trunk after the verdict. Confirm the patch-id is unchanged.
 - [x] Append `PR-GQC-02A` to the stack after `PR-GQC-02`. Wait for operator landing.
 
-## Run LandingPage on Astro inside Express (PR-GQC-02B.1)
+## Run PageSim on Astro inside Express (PR-GQC-02B.1)
 
 **Depends on.** `PR-GQC-02A`.
 
@@ -711,7 +711,7 @@ Each live lane uses an isolated checkout at the PR head. Drive the actual web UI
 - [x] Create `scripts/net-to-netmcard.mjs` and Layer 1 workbench-net persistence and trace-replay tests under `tests/unit/`.
 - [x] Edit `server/test-run-api.mjs` and `js/harness/test-run-schema.js` only for the approved graph-to-run link. Keep `responsive_test_run:v1` readable and unchanged.
 - [x] Extend `src/pages/responsive-lab.astro`, `src/islands/SpaTestWorkflow.jsx`, `js/harness/spa-test-workflow.js`, and `tests/features/spa-test-workbench.spec.js` only to show and verify the stored net and firing receipt from GQC-04.
-- [x] If GQC-00 approves the optional MPA track and target route set, add `js/harness/penpot-mpa-navigation-adapter.js`, `tests/fixtures/penpot/sample-mpa.penpot`, `tests/unit/penpot-mpa-navigation-adapter.test.mjs`, and `tests/features/penpot-mpa-assessment.spec.js`. Treat `design/landing-navigation.penpot` as a LandingPage parser fixture, not as the target MPA.
+- [x] If GQC-00 approves the optional MPA track and target route set, add `js/harness/penpot-mpa-navigation-adapter.js`, `tests/fixtures/penpot/sample-mpa.penpot`, `tests/unit/penpot-mpa-navigation-adapter.test.mjs`, and `tests/features/penpot-mpa-assessment.spec.js`. Treat `design/landing-navigation.penpot` as a PageSim parser fixture, not as the target MPA.
 - [x] Edit at most one exact source pair, and only after `evidence/GQC-00-consumer-map.md` records both paths and consumers.
 - [x] Do not change `ws-server.js` or `packages/server/src/ws-server.js` behavior. Limit any `server/test-run-api.mjs` change to the approved versioned graph-to-run link.
 - [x] Add renderer and server contract tests without merging distinct implementations.
@@ -892,7 +892,7 @@ Each live lane uses an isolated checkout at the PR head. Drive the actual web UI
 - [x] Reconcile the README, architecture docs, functionality specs, and test guides. Give each document one owner and one task.
 - [x] Document the P0 SPA test workflow and the distinction between the Lab, the target application, and the single-page MCard viewer.
 - [x] Document the CLM mapping from target Pages to Places and Functional Links to Transitions, the separate route-handle and type-URI fields, and the error Place.
-- [x] Document PenPot as LandingPage navigation source today and MPA target assessment as optional unless approved.
+- [x] Document PenPot as PageSim navigation source today and MPA target assessment as optional unless approved.
 - [x] Document the approved MCard graph-to-run link without rewriting historical `responsive_test_run:v1` records.
 - [x] Replace absolute `file:///Users/...` links with repository-relative links. Add a CI check for broken local links and stale package-script names.
 - [x] Keep historical-link exceptions in a checked-in allowlist with a named owner and path. Do not exempt an entire documentation directory.
@@ -955,9 +955,9 @@ The product direction is explicit. GQC makes SPA testing the primary workbench j
 
 A read-only runtime probe checked the historical planning pin `clm-kernel@0.0.12` Layer 4 API on branch `main`, HEAD `843cf652650746501d7ea270ecdd1a0f493ec559` (superseded in current code by `clm-kernel@0.0.23`). With `clm://type/view/home` and `clm://type/view/dashboard`, `Layer4TrellisNavigationNet` moved a session to the destination Place and returned a committed `FiringReceiptMCard`. An invalid link reached `p_error_modal`. Using `mcard://route/home` as the CLM type did not navigate. The route handle and CLM type URI must stay separate.
 
-Historically at planning time, the LandingPage lockfile pinned `clm-kernel@0.0.12` while the sibling CLM workspace source was `0.0.13` (superseded by published `clm-kernel@0.0.23` in `package.json`). GQC-05 re-verified against the installed package artifact and current gates run on `clm-kernel@0.0.23`.
+Historically at planning time, the PageSim lockfile pinned `clm-kernel@0.0.12` while the sibling CLM workspace source was `0.0.13` (superseded by published `clm-kernel@0.0.23` in `package.json`). GQC-05 re-verified against the installed package artifact and current gates run on `clm-kernel@0.0.23`.
 
-That probe did not test browser imports, external SPA instrumentation, Triad persistence, or a versioned graph-to-run link. GQC-04 and GQC-05 own those checks. The PenPot extractor currently reports 3 LandingPage frames, 1 flow, and 4 navigation interactions. It does not prove support for an external MPA.
+That probe did not test browser imports, external SPA instrumentation, Triad persistence, or a versioned graph-to-run link. GQC-04 and GQC-05 own those checks. The PenPot extractor currently reports 3 PageSim frames, 1 flow, and 4 navigation interactions. It does not prove support for an external MPA.
 
 The Playwright discovery probe remains the planning baseline. The component project listed zero tests and exited 1. Smoke listed 16 tests in 3 files. Features listed 557 tests in 17 files. The unfiltered configuration listed 1,158 test executions across overlapping projects.
 
@@ -987,7 +987,7 @@ The Layer 4 `ViewPlaceMCard` and `NavigationTransitionPCard` names are type alia
 - **Security.** An empty target-origin allowlist currently permits cross-origin capture. The static config file also shadows the later endpoint, blocked target origins enter the CORS list, and the root CSP permits broad sources. GQC-03 owns policy evidence and approved corrections.
 - **Domain mapping.** A PenPot route handle is not a CLM view type URI. GQC-05 must test the mapping before storing or firing a net.
 - **Run compatibility.** `responsive_test_run:v1` rejects unknown top-level fields. GQC-05 must preserve historical reads when it links a graph or receipt.
-- **Scope.** The current PenPot graph covers LandingPage routes, not a target MPA. MPA support remains optional until a target and product owner are approved.
+- **Scope.** The current PenPot graph covers PageSim routes, not a target MPA. MPA support remains optional until a target and product owner are approved.
 - **Compatibility.** Exact browser and package copies and different server implementations may serve different consumers. GQC-05 must not delete a copy until every consumer is migrated and tested.
 - **Performance.** Current frame guidance conflicts at 16.6 ms, 20 ms, and 25 ms. GQC-00 owns the definition and GQC-06 owns measured limits.
 - **Documentation.** Living docs disagree on ports and kernel versions. Historical sprint results must stay intact while current guides change.
@@ -998,7 +998,7 @@ The Layer 4 `ViewPlaceMCard` and `NavigationTransitionPCard` names are type alia
 - **Stale caches.** Three service workers can serve old pages or chunks after the switch. GQC-02B unregisters them in development and sends `no-store`; GQC-03 covers configuration responses.
 - **Kernel in the browser.** The `clm-kernel` root entry imports Node `crypto`. An island that imports it breaks the client build. INV-GQC-17 and the import check guard this.
 - **Astro version churn.** Middleware, CSP, and integration hook APIs change between Astro releases. GQC-02B pins exact versions and records them; an upgrade is its own decision.
-- **Second executor drift.** A LandingPage-written reachability or replay routine could diverge from the kernel. `check-net.mjs` and replay call `parsePetriNetYaml`, `IncidenceMatrix`, and `ColoredPetriVM`; LandingPage adds only the checks the kernel lacks.
+- **Second executor drift.** A PageSim-written reachability or replay routine could diverge from the kernel. `check-net.mjs` and replay call `parsePetriNetYaml`, `IncidenceMatrix`, and `ColoredPetriVM`; PageSim adds only the checks the kernel lacks.
 
 ## Appendix D. Links and reading list
 

@@ -13,7 +13,7 @@
 
 ## Outcome
 
-Model the LandingPage workbench as one Place-Transition Network on the CLM Layer 1 substrate. Every workbench page is a Place. Every hyperlink, redirect, page switch, `window.open`, and UI-reachable server call is a Transition. The net is checked-in data that the pinned `clm-kernel` parses, analyzes, and replays. GQC-02B then builds the Astro host against this net, so the net is the contract and Astro is its implementation.
+Model the PageSim workbench as one Place-Transition Network on the CLM Layer 1 substrate. Every workbench page is a Place. Every hyperlink, redirect, page switch, `window.open`, and UI-reachable server call is a Transition. The net is checked-in data that the pinned `clm-kernel` parses, analyzes, and replays. GQC-02B then builds the Astro host against this net, so the net is the contract and Astro is its implementation.
 
 This sprint adds the model, its validator, and a Transition trace check. It does not migrate any page to Astro, change a route, or change a server response.
 
@@ -36,8 +36,8 @@ A read-only Node probe ran against the installed `clm-kernel@0.0.12` on 2026-10-
 | `IncidenceMatrix.fromTopology().findPInvariants()` | Returned the all-ones vector over the five Places. `verifyPInvariant(final, ones, 1)` returned `true`. | "One session is in exactly one Place" is a checkable invariant. |
 | Fire a Transition from the wrong Place | `ColoredPetriVM` threw `Transition 't_link_lab_to_app' is not enabled in current marking`. | Replay can reject an undeclared or out-of-order browser action. |
 | Same-page call modeled as a self-loop | The incidence column was `[0]`. | Self-loops vanish from `D`. Model every server call as a request and result pair through a pending Place. |
-| Unknown fields such as `route`, `kind`, or `meta` | The parser dropped them. `binding` survived. | Keep route and kind metadata in a LandingPage envelope, not inside the topology. |
-| Duplicate Place IDs | The parser accepted them. | The LandingPage checker rejects duplicates itself. |
+| Unknown fields such as `route`, `kind`, or `meta` | The parser dropped them. `binding` survived. | Keep route and kind metadata in a PageSim envelope, not inside the topology. |
+| Duplicate Place IDs | The parser accepted them. | The PageSim checker rejects duplicates itself. |
 | Dangling arc to a missing Place | The parser rejected it with a validation error. | Reuse the kernel check. Do not reimplement it. |
 | `PlaceMCard`, `TransitionMCard`, `NetMCard` at the package root | All present as constructors. | GQC-05 can persist the net as MCard content. |
 
@@ -70,7 +70,7 @@ Static asset loads such as CSS, images, and fonts are not Transitions. A static 
 
 ### File format
 
-The canonical workbench net is `src/net/workbench-net.yaml`. It is a LandingPage envelope with two sections:
+The canonical workbench net is `src/net/workbench-net.yaml`. It is a PageSim envelope with two sections:
 
 - `topology` is a pure Layer 1 `PetriNetTopology`. The checker passes it unchanged to `parsePetriNetYaml`.
 - `bindings` maps each Place ID to its kind, surface, route path, owning page file, and optional CLM view type URI. It maps each Transition ID to its kind, trigger, HTTP method and path for server calls, and owning page or island.

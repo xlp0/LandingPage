@@ -27,13 +27,13 @@
     "license": "ISC",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/xlp0/LandingPage.git",
+        "url": "git+https://github.com/xlp0/PageSim.git",
         "directory": "packages/server"
     },
     "bugs": {
-        "url": "https://github.com/xlp0/LandingPage/issues"
+        "url": "https://github.com/xlp0/PageSim/issues"
     },
-    "homepage": "https://github.com/xlp0/LandingPage/tree/main/packages/server#readme",
+    "homepage": "https://github.com/xlp0/PageSim/tree/main/packages/server#readme",
     "scripts": {
         "build": "node build.js",
         "prepublishOnly": "npm run build"

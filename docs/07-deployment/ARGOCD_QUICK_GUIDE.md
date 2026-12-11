@@ -1,4 +1,4 @@
-# THK Mesh Landing Page - Quick Guide
+# PageSim - Quick Guide
 
 **GitOps Deployment with ArgoCD**
 
@@ -11,7 +11,7 @@
 | **Application** | https://argocd-test.pkc.pub |
 | **Health Check** | https://argocd-test.pkc.pub/health |
 | **ArgoCD Dashboard** | https://argocd.pkc.pub |
-| **GitHub Repo** | https://github.com/xlp0/LandingPage |
+| **GitHub Repo** | https://github.com/xlp0/PageSim |
 
 ---
 
@@ -243,7 +243,7 @@ git add . && git commit -m "Demo" && git push
 
 **Step 2:** Watch GitHub Actions
 ```
-https://github.com/xlp0/LandingPage/actions
+https://github.com/xlp0/PageSim/actions
 → See build in progress
 ```
 
@@ -335,7 +335,7 @@ A: Auto-healing + easy rollback to previous version
 
 - **Full Documentation:** `docs/ARGOCD_DEPLOYMENT.md`
 - **ArgoCD Docs:** https://argo-cd.readthedocs.io/
-- **Source Code:** https://github.com/xlp0/LandingPage
+- **Source Code:** https://github.com/xlp0/PageSim
 
 ---
 

@@ -9,7 +9,7 @@
 
 ## Executive Summary
 
-This document describes the **robust, reusable WebRTC P2P communication channel** design used in the THKMesh Landing Page project. The design implements the **W3C Perfect Negotiation Pattern** to ensure reliable, bidirectional communication between peers without manual intervention.
+This document describes the **robust, reusable WebRTC P2P communication channel** design used in the PageSim project. The design implements the **W3C Perfect Negotiation Pattern** to ensure reliable, bidirectional communication between peers without manual intervention.
 
 ### Key Features
 - ✅ **Automatic Connection** - No manual reconnect needed

@@ -9,14 +9,14 @@
 
 ## Stack Adoption Status and Historical Reconciliation
 
-`LandingPage` adopts Astro and Preact for its workbench host layer while keeping `node:test` and Playwright as its sole automated test runners.
+`PageSim` adopts Astro and Preact for its workbench host layer while keeping `node:test` and Playwright as its sole automated test runners.
 
 | Stack Layer | Package and Version | Current Status | Notes |
 | --- | --- | --- | --- |
 | Page Host and SSR Middleware | `astro@7.4.2`, `@astrojs/node@11.1.9` (`mode: 'middleware'`) | Active in production and development | Mounted inside `ws-server.js` after Express API and security middleware |
 | Interactive Client Islands | `@astrojs/preact@6.1.1`, `preact@11.1.0` | Active on `responsive-lab.html` (`9` islands) | Zero island JS is emitted on `astro-wrapped` pages |
 | Petri Net and MCard Kernel | `clm-kernel@0.0.31` | Server and build-time Node only | Never imported inside browser islands or client bundles |
-| Unit and Integration Runner | `node:test` (`npm run test:unit`) | Canonical | Earlier statements saying `LandingPage` did not adopt Astro or Vitest are superseded for Astro, while **Vitest remains un-adopted** for `LandingPage` itself (with a single private tool-local Vitest exception scoped strictly to `tools/ui-verify/`) |
+| Unit and Integration Runner | `node:test` (`npm run test:unit`) | Canonical | Earlier statements saying `PageSim` did not adopt Astro or Vitest are superseded for Astro, while **Vitest remains un-adopted** for `PageSim` itself (with a single private tool-local Vitest exception scoped strictly to `tools/ui-verify/`) |
 | Browser E2E and Replay Runner | `@playwright/test@^1.57.0` (`1.64.1` locked) (`npm test`) | Canonical | Runs against `ws-server.js` on isolated `TEST_PORT=3001` |
 
 ## Commands and Port Ownership
@@ -105,4 +105,4 @@ Under the `SPRINT-GQC-05` server-call placement policy (`DECISIONS.tsv` row 51),
 3. Every browser `fetch`, `navigator.sendBeacon`, or `XMLHttpRequest` inside `src/` or `js/harness/` must map to a declared `server-call-request`, `server-call-ok`, and `server-call-fail` Transition triple (plus pending and error/recovery Places) in [`src/net/workbench-net.yaml`](../../src/net/workbench-net.yaml).
 4. [`scripts/check-package-source-parity.mjs`](../../scripts/check-package-source-parity.mjs) statically scans client sources in CI and rejects any undeclared network endpoint.
 
-See [LandingPage Architecture](./landing-page-architecture.md) and [Workbench Navigation Net Reference](./workbench-net.md) for the complete Petri net and MCard persistence contracts.
+See [PageSim Architecture](./landing-page-architecture.md) and [Workbench Navigation Net Reference](./workbench-net.md) for the complete Petri net and MCard persistence contracts.

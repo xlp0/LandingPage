@@ -6,7 +6,7 @@
 | BMAD Owner | Architect (`bmad-agent-architect`) and Developer (`bmad-agent-dev`) |
 | Source of Truth | [`js/harness/lab-runtime.js`](../../js/harness/lab-runtime.js) and [`js/harness/recording-state-machine.js`](../../js/harness/recording-state-machine.js) |
 
-This directory documents active state management in `LandingPage`, centered on the `lab-runtime.js` coordinator, Astro Preact islands, the deterministic 20-pair `RecordingStateMachine`, and schema-validated `DeviceRegistry` persistence. Legacy Redux stores (`js/redux/` and `js/store/`) and Redux npm packages were retired in `SPRINT-SLC-03`.
+This directory documents active state management in `PageSim`, centered on the `lab-runtime.js` coordinator, Astro Preact islands, the deterministic 20-pair `RecordingStateMachine`, and schema-validated `DeviceRegistry` persistence. Legacy Redux stores (`js/redux/` and `js/store/`) and Redux npm packages were retired in `SPRINT-SLC-03`.
 
 ---
 
@@ -14,7 +14,7 @@ This directory documents active state management in `LandingPage`, centered on t
 
 ```text
 +-------------------------------------------------------------------+
-|                     LandingPage State Model                       |
+|                     PageSim State Model                           |
 |                                                                   |
 |  +---------------------------+  +------------------------------+  |
 |  |   Lab Runtime Coordinator |  |     Recording FSM & Store    |  |

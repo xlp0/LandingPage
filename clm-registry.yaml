@@ -1948,145 +1948,451 @@ sprints:
         - vcard:sprint-407:update_docs_architecture_code_migration_to_clm_md
         - vcard:sprint-407:graduate_sprints_403_407_into_the_12_aspect_deployment_architect
       state: sealed
-  - handle: urn:pcard:sprint:00-PROGRAM-CHARTER-EPIC-PKC-PORTABLE-KNOWLEDGE-CONTAINER-COMPOSABLE-OS
+  - handle: urn:pcard:sprint:00-PROGRAM-CHARTER-EPIC-TKN-TAURI-KNOWLEDGE-NODE-AND-POLYGLOT-CLM-EXAMINER
     card_type: mcard
     archetype: specification_mcard
-    code: 00-PROGRAM-CHARTER-EPIC-PKC-PORTABLE-KNOWLEDGE-CONTAINER-COMPOSABLE-OS
-    title: Program charter for EPIC-PKC portable knowledge container and composable OS
+    code: 00-PROGRAM-CHARTER-EPIC-TKN-TAURI-KNOWLEDGE-NODE-AND-POLYGLOT-CLM-EXAMINER
+    title: Program charter for EPIC-TKN sovereign Tauri seed node, Reticulum node, and polyglot CLM examiner
     dod:
       total: 0
       vcard_refs: []
       state: specification
-  - handle: urn:pcard:sprint:PKC-00
+  - handle: urn:pcard:sprint:TKN-00
     card_type: pcard
     archetype: ClmTriadManifest
-    code: PKC-00
-    title: Sprint PKC-00 kernel lifecycle defects and regression guards
-    dod:
-      total: 4
-      vcard_refs:
-        - vcard:pkc-00:dod_pkc_00_01_paused_teardown_proves_one_cleanup_shared_completi
-        - vcard:pkc-00:dod_pkc_00_02_lifo_cleanup_combined_error_ordering_repeated_call
-        - vcard:pkc-00:dod_pkc_00_03_detached_failure_opens_zero_savepoints_and_seals_z
-        - vcard:pkc-00:dod_pkc_00_04_shared_vectors_execute_in_all_three_real_runtimes_
-      state: sealed
-  - handle: urn:pcard:sprint:PKC-01
-    card_type: pcard
-    archetype: ClmTriadManifest
-    code: PKC-01
-    title: Sprint PKC-01 subtraction census, DEC-30, and handle taxonomy
-    dod:
-      total: 4
-      vcard_refs:
-        - vcard:pkc-01:dod_pkc_01_01_clm_types_lattice_literal_ledger_json_is_absent_fr
-        - vcard:pkc-01:dod_pkc_01_02_registry_handle_taxonomy_yaml_routes_sector_teleme
-        - vcard:pkc-01:dod_pkc_01_03_clm_docs_spec_30_interfaces_external_resource_netw
-        - vcard:pkc-01:dod_pkc_01_04_docs_decisions_dec_30_sqlite_tape_classes_hash_ver
-      state: sealed
-  - handle: urn:pcard:sprint:PKC-02
-    card_type: pcard
-    archetype: ClmTriadManifest
-    code: PKC-02
-    title: Sprint PKC-02 tri-runtime INV-TAPE-01 purge and storage classes
-    dod:
-      total: 4
-      vcard_refs:
-        - vcard:pkc-02:dod_pkc_02_01_typescript_drivers_syncsqldriver_ts_sqlepochmonito
-        - vcard:pkc-02:dod_pkc_02_02_rust_drivers_record_sqlite_guard_rs_db_connection_
-        - vcard:pkc-02:dod_pkc_02_03_python_drivers_clm_kernel_clm_py_core_clm_layer2_p
-        - vcard:pkc-02:dod_pkc_02_04_live_clm_db_execution_log_db_passes_three_table_tr
-      state: sealed
-  - handle: urn:pcard:sprint:PKC-03
-    card_type: pcard
-    archetype: ClmTriadManifest
-    code: PKC-03
-    title: Sprint PKC-03 universal tape parity, storage claims, and PyO3 safety
-    dod:
-      total: 4
-      vcard_refs:
-        - vcard:pkc-03:dod_pkc_03_01_cargo_tree_manifest_path_clm_kernel_clm_rust_core_
-        - vcard:pkc-03:dod_pkc_03_02_all_12_clm_tests_conformance_vectors_handle_cas_v1
-        - vcard:pkc-03:dod_pkc_03_03_clm_types_lattice_storage_claims_json_and_layer_1_
-        - vcard:pkc-03:dod_pkc_03_04_clm_pyproject_toml_excludes_sqlalchemy_across_core
-      state: sealed
-  - handle: urn:pcard:sprint:PKC-04
-    card_type: pcard
-    archetype: ClmTriadManifest
-    code: PKC-04
-    title: Sprint PKC-04 browser purity, three-scheme URIs, and accountability
-    dod:
-      total: 4
-      vcard_refs:
-        - vcard:pkc-04:dod_pkc_04_01_concrete_sqlite_drivers_leave_l0_source_layer_boun
-        - vcard:pkc-04:dod_pkc_04_02_all_three_runtimes_preserve_schemes_and_agree_on_c
-        - vcard:pkc-04:dod_pkc_04_03_cross_runtime_byte_vectors_and_receipt_signatures_
-        - vcard:pkc-04:dod_pkc_04_04_root_cross_estate_tests_strict_browser_probe_host_
-      state: sealed
-  - handle: urn:pcard:sprint:PKC-05
-    card_type: pcard
-    archetype: ClmTriadManifest
-    code: PKC-05
-    title: Sprint PKC-05 token claims, three-phase isolation, and kernel publish
-    dod:
-      total: 4
-      vcard_refs:
-        - vcard:pkc-05:dod_pkc_05_01_unified_tokeninstance_claim_win_pending_obligation
-        - vcard:pkc-05:dod_pkc_05_02_three_phase_isolation_across_clm_kernel_clm_js_cor
-        - vcard:pkc-05:dod_pkc_05_03_fail_closed_tla_verification_passes_on_both_clm_to
-        - vcard:pkc-05:dod_pkc_05_04_pkc_d01_pkc_d03_and_pkc_d04_resolve_out_of_open_in
-      state: sealed
-  - handle: urn:pcard:sprint:PKC-06
-    card_type: pcard
-    archetype: ClmTriadManifest
-    code: PKC-06
-    title: Sprint PKC-06 dragology algebra, MPA-SPA unification, and TFZ LLM
-    dod:
-      total: 4
-      vcard_refs:
-        - vcard:pkc-06:dod_pkc_06_01_mcard_studio_poly_and_mcard_studio_ports_mcard_stu
-        - vcard:pkc-06:dod_pkc_06_02_studio_host_integration_dragexecutionadapter_ts_tf
-        - vcard:pkc-06:dod_pkc_06_03_landingpage_consumes_published_mcard_studio_and_cl
-        - vcard:pkc-06:dod_pkc_06_04_four_estate_version_consensus_updated_scripts_ci_c
-      state: sealed
-  - handle: urn:pcard:sprint:PKC-07
-    card_type: pcard
-    archetype: ClmTriadManifest
-    code: PKC-07
-    title: Sprint PKC-07 willow mesh sync, lineage-anchor-v2, and CKR libraries
-    dod:
-      total: 4
-      vcard_refs:
-        - vcard:pkc-07:dod_pkc_07_01_five_node_deltabundlev1_partition_tests_converge_o
-        - vcard:pkc-07:dod_pkc_07_02_epoch_rollover_emits_lineage_anchor_v2_and_signed_
-        - vcard:pkc-07:dod_pkc_07_03_mock_map_and_std_fs_s3_code_is_removed_from_s3_ts_
-        - vcard:pkc-07:dod_pkc_07_04_clm_types_lattice_network_protocol_contract_json_d
-      state: sealed
-  - handle: urn:pcard:sprint:PKC-08
-    card_type: pcard
-    archetype: ClmTriadManifest
-    code: PKC-08
-    title: Sprint PKC-08 acyclic Rust layers, dead-code purge, and pure adaptation
-    dod:
-      total: 4
-      vcard_refs:
-        - vcard:pkc-08:dod_pkc_08_01_clm_kernel_clm_rust_core_src_contains_zero_directo
-        - vcard:pkc-08:dod_pkc_08_02_every_candidate_marked_for_deletion_in_clm_types_l
-        - vcard:pkc-08:dod_pkc_08_03_positional_port_keyed_pure_memoization_clm_kernel_
-        - vcard:pkc-08:dod_pkc_08_04_clm_tools_guards_check_500_line_ceiling_py_clm_too
-      state: sealed
-  - handle: urn:pcard:sprint:PKC-09
-    card_type: pcard
-    archetype: ClmTriadManifest
-    code: PKC-09
-    title: Sprint PKC-09 cross-estate certification, clones, and PKC graduation
+    code: TKN-00
+    title: Sprint TKN-00 Governance, DEC-32, estate activation, and route audit
     dod:
       total: 5
       vcard_refs:
-        - vcard:pkc-09:dod_pkc_09_01_standalone_clean_clones_of_clm_mcard_studio_and_la
-        - vcard:pkc-09:dod_pkc_09_02_scripts_ci_verify_pkc_graduation_py_passes_self_te
-        - vcard:pkc-09:dod_pkc_09_03_docs_sprints_active_pkc_is_removed_docs_sprints_pr
-        - vcard:pkc-09:dod_pkc_09_04_documentation_hubs_docs_index_md_docs_sprints_acti
-        - vcard:pkc-09:dod_pkc_09_05_scripts_ci_verify_pkc_graduation_py_verify_certifi
+        - vcard:tkn-00:dod_tkn_00_01_docs_decisions_dec_32_tkn_desktop_composition_arch
+        - vcard:tkn-00:dod_tkn_00_02_registry_estate_ownership_yaml_grants_composition_
+        - vcard:tkn-00:dod_tkn_00_03_scripts_ci_check_root_directory_hygiene_py_allowli
+        - vcard:tkn-00:dod_tkn_00_04_docs_sprints_active_tkn_evidence_tkn_00_studio_rou
+        - vcard:tkn-00:dod_tkn_00_05_stage_pins_of_scripts_ci_check_tkn_boundaries_py_p
+      state: sealed
+  - handle: urn:pcard:sprint:TKN-01
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: TKN-01
+    title: Sprint TKN-01 Submodule reuse contract, narrow-waist parity, and estate pins
+    dod:
+      total: 8
+      vcard_refs:
+        - vcard:tkn-01:dod_tkn_01_01_the_one_primitive_descriptor_source_projects_into_
+        - vcard:tkn-01:dod_tkn_01_02_the_finite_primitive_case_matrix_reproduces_equal_
+        - vcard:tkn-01:dod_tkn_01_03_clm_types_lattice_vectors_parity_claims_json_resol
+        - vcard:tkn-01:dod_tkn_01_04_config_kernel_version_consensus_json_agrees_with_e
+        - vcard:tkn-01:dod_tkn_01_05_registry_refuted_claims_yaml_holds_the_five_claims
+        - vcard:tkn-01:dod_tkn_01_06_the_clone_lane_runs_on_the_commit_that_holds_the_w
+        - vcard:tkn-01:dod_tkn_01_07_clm_kernel_clm_rust_core_tests_hash_algorithm_vect
+        - vcard:tkn-01:dod_tkn_01_08_the_case_non_ascii_utf8_carries_edge_classes_non_a
+      state: sealed
+  - handle: urn:pcard:sprint:TKN-02
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: TKN-02
+    title: Sprint TKN-02 Sovereign identity core, DID custody, delegation, and recovery
+    dod:
+      total: 6
+      vcard_refs:
+        - vcard:tkn-02:dod_tkn_02_01_clm_kernel_clm_rust_core_src_layer3_identity_chain
+        - vcard:tkn-02:dod_tkn_02_02_clm_kernel_clm_rust_core_tests_identity_custody_ne
+        - vcard:tkn-02:dod_tkn_02_03_a_recovery_bundle_exported_by_clm_kernel_clm_rust_
+        - vcard:tkn-02:dod_tkn_02_04_clm_types_lattice_handle_taxonomy_json_gains_kind_
+        - vcard:tkn-02:dod_tkn_02_05_clm_stays_standalone_clone_certified_with_zero_upw
+        - vcard:tkn-02:dod_tkn_02_06_clm_kernel_clm_rust_core_tests_identity_keychain_r
+      state: sealed
+  - handle: urn:pcard:sprint:TKN-03
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: TKN-03
+    title: Sprint TKN-03 kernel node gateway, writer lease, and thin transports
+    dod:
+      total: 9
+      vcard_refs:
+        - vcard:tkn-03:dod_tkn_03_01_clm_kernel_clm_rust_core_src_layer4_node_gateway_r
+        - vcard:tkn-03:dod_tkn_03_02_clm_kernel_clm_rust_core_src_layer2_writer_lease_r
+        - vcard:tkn-03:dod_tkn_03_03_the_host_in_layer4_commands_serve_stdio_rs_serves_
+        - vcard:tkn-03:dod_tkn_03_04_clm_bindings_tauri_plugin_clm_src_lib_rs_exposes_o
+        - vcard:tkn-03:dod_tkn_03_05_clm_stays_standalone_clone_certified_at_the_pinned
+        - vcard:tkn-03:dod_tkn_03_06_clm_docs_spec_30_interfaces_gateway_schema_json_de
+        - vcard:tkn-03:dod_tkn_03_07_clm_kernel_clm_rust_core_src_layer2_write_origin_r
+        - vcard:tkn-03:dod_tkn_03_08_card_describe_returns_carddescription_carrying_the
+        - vcard:tkn-03:dod_tkn_03_09_clm_kernel_clm_rust_core_src_layer4_node_methods_m
+      state: sealed
+  - handle: urn:pcard:sprint:TKN-04
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: TKN-04
+    title: Sprint TKN-04 root Tauri shell, first-run identity, and offline first boot
+    dod:
+      total: 8
+      vcard_refs:
+        - vcard:tkn-04:dod_tkn_04_01_app_src_tauri_src_main_rs_compiles_with_zero_tauri
+        - vcard:tkn-04:dod_tkn_04_02_clm_kernel_clm_rust_core_tests_first_run_and_corpu
+        - vcard:tkn-04:dod_tkn_04_03_app_src_tauri_resources_seed_manifest_json_resolve
+        - vcard:tkn-04:dod_tkn_04_04_mcard_studio_src_edge_tauri_kernelgatewayclient_ts
+        - vcard:tkn-04:dod_tkn_04_05_repository_root_tracked_top_level_entries_stay_wit
+        - vcard:tkn-04:dod_tkn_04_06_tests_ci_test_app_build_scripts_py_proves_that_eac
+        - vcard:tkn-04:dod_tkn_04_07_clm_kernel_clm_rust_core_src_layer4_ready_record_r
+        - vcard:tkn-04:dod_tkn_04_08_mcard_studio_src_core_intents_togatewaycall_ts_hol
+      state: sealed
+  - handle: urn:pcard:sprint:TKN-05
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: TKN-05
+    title: Sprint TKN-05 PageSim node lab, contract properties, and native device lane
+    dod:
+      total: 6
+      vcard_refs:
+        - vcard:tkn-05:dod_tkn_05_01_landingpage_tests_unit_node_lab_preflight_test_mjs
+        - vcard:tkn-05:dod_tkn_05_02_landingpage_tools_node_lab_suites_gateway_contract
+        - vcard:tkn-05:dod_tkn_05_03_landingpage_tools_node_lab_native_first_run_native
+        - vcard:tkn-05:dod_tkn_05_04_landingpage_tools_node_lab_verify_receipt_mjs_reje
+        - vcard:tkn-05:dod_tkn_05_05_the_same_native_suite_proves_that_the_tray_keeps_t
+        - vcard:tkn-05:dod_tkn_05_06_stage_tkn_05_asserts_that_landingpage_tools_node_l
+      state: sealed
+  - handle: urn:pcard:sprint:TKN-06
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: TKN-06
+    title: Sprint TKN-06 Seed-node storage vault budget pins and folder mount
+    dod:
+      total: 7
+      vcard_refs:
+        - vcard:tkn-06:dod_tkn_06_01_clm_kernel_clm_rust_core_src_layer2_seed_vault_rs_
+        - vcard:tkn-06:dod_tkn_06_02_clm_kernel_clm_rust_core_tests_workspace_mount_neg
+        - vcard:tkn-06:dod_tkn_06_03_landingpage_tools_node_lab_suites_storage_budget_p
+        - vcard:tkn-06:dod_tkn_06_04_mcard_studio_src_ui_renderers_storagebudgetpresent
+        - vcard:tkn-06:dod_tkn_06_05_landingpage_tools_node_lab_native_storage_native_m
+        - vcard:tkn-06:dod_tkn_06_06_all_three_submodules_stay_standalone_clone_certifi
+        - vcard:tkn-06:dod_tkn_06_07_clm_kernel_clm_rust_core_tests_seed_vault_disk_res
+      state: sealed
+  - handle: urn:pcard:sprint:TKN-07
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: TKN-07
+    title: Sprint TKN-07 Reticulum reference conformance spike and stack route gate
+    dod:
+      total: 4
+      vcard_refs:
+        - vcard:tkn-07:dod_tkn_07_01_clm_pyproject_toml_pins_rns_to_one_exact_version_u
+        - vcard:tkn-07:dod_tkn_07_02_clm_tests_python_layer3_test_reticulum_sidecar_neg
+        - vcard:tkn-07:dod_tkn_07_03_docs_sprints_active_tkn_evidence_tkn_07_reticulum_
+        - vcard:tkn-07:dod_tkn_07_04_clm_stays_standalone_clone_certified_and_its_layer
+      state: sealed
+  - handle: urn:pcard:sprint:TKN-08
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: TKN-08
+    title: Sprint TKN-08 CLM examiner core, streaming, cancel, and witness UI
+    dod:
+      total: 9
+      vcard_refs:
+        - vcard:tkn-08:dod_tkn_08_01_clm_kernel_clm_rust_core_src_layer4_formal_oracle_
+        - vcard:tkn-08:dod_tkn_08_02_mcard_studio_src_ui_renderers_clmexaminerpresenter
+        - vcard:tkn-08:dod_tkn_08_03_landingpage_tools_node_lab_native_examiner_native_
+        - vcard:tkn-08:dod_tkn_08_04_all_three_submodules_stay_standalone_clone_certifi
+        - vcard:tkn-08:dod_tkn_08_05_clm_tools_formal_toolchains_lock_json_holds_python
+        - vcard:tkn-08:dod_tkn_08_06_clm_kernel_clm_rust_core_src_layer4_polyglot_runti
+        - vcard:tkn-08:dod_tkn_08_07_each_sealed_witness_carries_one_scopedjudgment_car
+        - vcard:tkn-08:dod_tkn_08_08_each_lean_tlaplus_and_julia_run_under_clm_formal_s
+        - vcard:tkn-08:dod_tkn_08_09_the_four_exam_rows_reach_the_wire_schema_clm_docs_
+      state: sealed
+  - handle: urn:pcard:sprint:TKN-09
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: TKN-09
+    title: Sprint TKN-09 Tape-native property-based testing, corpus, and shrinking
+    dod:
+      total: 9
+      vcard_refs:
+        - vcard:tkn-09:dod_tkn_09_01_the_authoritative_table_count_stays_at_three_after
+        - vcard:tkn-09:dod_tkn_09_02_an_injected_settlement_fault_during_a_case_run_lea
+        - vcard:tkn-09:dod_tkn_09_03_two_runs_of_one_case_under_two_implementation_labe
+        - vcard:tkn-09:dod_tkn_09_04_a_shrink_relation_whose_minimal_case_keeps_the_par
+        - vcard:tkn-09:dod_tkn_09_05_clm_docs_spec_30_interfaces_gateway_schema_json_de
+        - vcard:tkn-09:dod_tkn_09_06_landingpage_tools_node_lab_suites_pbt_corpus_props
+        - vcard:tkn-09:dod_tkn_09_07_stage_tkn_09_runs_the_stage_tkn_04_and_stage_tkn_0
+        - vcard:tkn-09:dod_tkn_09_08_a_recorded_failure_replayed_from_its_stored_seed_a
+        - vcard:tkn-09:dod_tkn_09_09_pagesim_still_clones_on_its_own_with_the_lab_readi
+      state: sealed
+  - handle: urn:pcard:sprint:TKN-10
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: TKN-10
+    title: Sprint TKN-10 Declarative UI as polynomial views and a passive speculative preview
+    dod:
+      total: 10
+      vcard_refs:
+        - vcard:tkn-10:dod_tkn_10_01_stage_tkn_10_reports_0_hook_imports_0_timer_calls_
+        - vcard:tkn-10:dod_tkn_10_02_the_determinism_property_holds_for_500_generated_p
+        - vcard:tkn-10:dod_tkn_10_03_the_immutability_property_holds_for_500_generated_
+        - vcard:tkn-10:dod_tkn_10_04_the_composition_property_holds_over_three_generate
+        - vcard:tkn-10:dod_tkn_10_05_mcard_studio_src_core_view_speculativepreview_ts_r
+        - vcard:tkn-10:dod_tkn_10_06_every_direction_whose_gesture_is_drag_has_a_twin_w
+        - vcard:tkn-10:dod_tkn_10_07_mcard_studio_src_core_view_directions_ts_returns_e
+        - vcard:tkn-10:dod_tkn_10_08_stage_tkn_10_fails_and_names_the_file_when_a_modul
+        - vcard:tkn-10:dod_tkn_10_09_mcard_studio_src_ui_view_carddescriptionmodule_ts_
+        - vcard:tkn-10:dod_tkn_10_10_mcard_studio_src_membrane_workbench_rendererplugin
+      state: sealed
+  - handle: urn:pcard:sprint:TKN-11
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: TKN-11
+    title: Sprint TKN-11 Conversational turn algebra over MVP cards
+    dod:
+      total: 11
+      vcard_refs:
+        - vcard:tkn-11:dod_tkn_11_01_a_two_turn_sequence_whose_intermediate_digest_diff
+        - vcard:tkn-11:dod_tkn_11_02_every_three_turn_vector_folds_equal_at_both_split_
+        - vcard:tkn-11:dod_tkn_11_03_ok_returns_accept_ok_a_b_equals_combine_ok_a_ok_b_
+        - vcard:tkn-11:dod_tkn_11_04_a_refused_turn_stores_one_refusal_record_naming_th
+        - vcard:tkn-11:dod_tkn_11_05_both_engines_mark_equally_for_every_refusal_vector
+        - vcard:tkn-11:dod_tkn_11_06_a_verdict_recorded_for_one_candidate_does_not_sati
+        - vcard:tkn-11:dod_tkn_11_07_landingpage_tools_node_lab_suites_turn_sequences_p
+        - vcard:tkn-11:dod_tkn_11_08_the_seven_rows_with_their_capability_streaming_fla
+        - vcard:tkn-11:dod_tkn_11_09_each_clm_method_with_dry_run_true_returns_the_hash
+        - vcard:tkn-11:dod_tkn_11_10_tlc_checks_clm_tools_formal_tlaplus_turnnet_tla_un
+        - vcard:tkn-11:dod_tkn_11_11_stage_tkn_11_fails_when_a_shape_in_clm_docs_spec_3
+      state: sealed
+  - handle: urn:pcard:sprint:TKN-12
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: TKN-12
+    title: Sprint TKN-12 compiled Rust and C, and consent-gated binary examination
+    dod:
+      total: 6
+      vcard_refs:
+        - vcard:tkn-12:dod_tkn_12_01_clm_schema_runtime_registry_c_json_clm_schema_runt
+        - vcard:tkn-12:dod_tkn_12_02_clm_kernel_clm_rust_core_tests_sandbox_negative_co
+        - vcard:tkn-12:dod_tkn_12_03_mcard_studio_src_ui_renderers_binaryconsentpresent
+        - vcard:tkn-12:dod_tkn_12_04_all_three_submodules_stay_standalone_clone_certifi
+        - vcard:tkn-12:dod_tkn_12_05_clm_kernel_clm_rust_core_tests_sandbox_positive_co
+        - vcard:tkn-12:dod_tkn_12_06_clm_kernel_clm_rust_core_src_layer4_polyglot_sandb
+      state: sealed
+  - handle: urn:pcard:sprint:TKN-13
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: TKN-13
+    title: Sprint TKN-13 Local and provisioned LLM through the kernel
+    dod:
+      total: 6
+      vcard_refs:
+        - vcard:tkn-13:dod_tkn_13_01_clm_kernel_clm_rust_core_src_layer1_llm_provider_r
+        - vcard:tkn-13:dod_tkn_13_02_landingpage_tools_node_lab_suites_llm_stream_props
+        - vcard:tkn-13:dod_tkn_13_03_mcard_studio_src_edge_tauri_taurillmprovider_ts_ro
+        - vcard:tkn-13:dod_tkn_13_04_landingpage_tools_node_lab_native_llm_console_nati
+        - vcard:tkn-13:dod_tkn_13_05_docs_sprints_active_tkn_evidence_tkn_00_studio_rou
+        - vcard:tkn-13:dod_tkn_13_06_all_three_submodules_stay_standalone_clone_certifi
+      state: sealed
+  - handle: urn:pcard:sprint:TKN-14
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: TKN-14
+    title: Sprint TKN-14 agent governance, Laya write gate and Jev continuation
+    dod:
+      total: 8
+      vcard_refs:
+        - vcard:tkn-14:dod_tkn_14_01_clm_kernel_clm_rust_core_src_layer1_laya_gate_rs_d
+        - vcard:tkn-14:dod_tkn_14_02_clm_kernel_clm_rust_core_src_layer1_system_one_rs_
+        - vcard:tkn-14:dod_tkn_14_03_the_laya_gate_decides_within_a_p95_of_5_ms_over_10
+        - vcard:tkn-14:dod_tkn_14_04_landingpage_tools_node_lab_suites_laya_gate_props_
+        - vcard:tkn-14:dod_tkn_14_05_clm_kernel_clm_rust_core_src_layer5_trace_audit_rs
+        - vcard:tkn-14:dod_tkn_14_06_mcard_studio_src_ui_renderers_agentgatepresenter_t
+        - vcard:tkn-14:dod_tkn_14_07_all_three_submodules_stay_standalone_clone_certifi
+        - vcard:tkn-14:dod_tkn_14_08_agent_turn_run_emits_stream_event_notifications_wh
+      state: sealed
+  - handle: urn:pcard:sprint:TKN-15
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: TKN-15
+    title: Sprint TKN-15 Composed verification UI, islands, examination packs, and Bombadil `L4`
+    dod:
+      total: 7
+      vcard_refs:
+        - vcard:tkn-15:dod_tkn_15_01_landingpage_packages_islands_index_js_registers_fo
+        - vcard:tkn-15:dod_tkn_15_02_landingpage_package_json_pins_bombadil_0_8_0_match
+        - vcard:tkn-15:dod_tkn_15_03_the_packaged_app_contains_zero_bombadil_packages_l
+        - vcard:tkn-15:dod_tkn_15_04_landingpage_tools_node_lab_native_packs_native_mjs
+        - vcard:tkn-15:dod_tkn_15_05_all_three_submodules_stay_standalone_clone_certifi
+        - vcard:tkn-15:dod_tkn_15_06_mcard_studio_src_ui_renderers_examinationpackspres
+        - vcard:tkn-15:dod_tkn_15_07_landingpage_scripts_check_pkc_client_contract_mjs_
+      state: sealed
+  - handle: urn:pcard:sprint:TKN-16
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: TKN-16
+    title: Sprint TKN-16 Studio desktop edge route cutover and identity console
+    dod:
+      total: 7
+      vcard_refs:
+        - vcard:tkn-16:dod_tkn_16_01_mcard_studio_src_edge_tauri_c1routeadapter_ts_disp
+        - vcard:tkn-16:dod_tkn_16_02_mcard_studio_src_ui_renderers_identitychainpresent
+        - vcard:tkn-16:dod_tkn_16_03_landingpage_tools_node_lab_suites_identity_console
+        - vcard:tkn-16:dod_tkn_16_04_landingpage_tools_node_lab_native_identity_console
+        - vcard:tkn-16:dod_tkn_16_05_all_three_submodules_stay_standalone_clone_certifi
+        - vcard:tkn-16:dod_tkn_16_06_stage_tkn_16_holds_the_studio_route_table_to_one_c
+        - vcard:tkn-16:dod_tkn_16_07_mcard_studio_tests_mcard_studio_unit_studiofeature
+      state: sealed
+  - handle: urn:pcard:sprint:TKN-17
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: TKN-17
+    title: Sprint TKN-17 Lean verification bridge, typed elaboration, and oracle witness
+    dod:
+      total: 7
+      vcard_refs:
+        - vcard:tkn-17:dod_tkn_17_01_a_strict_run_of_clm_tools_formal_card_algebra_clm_
+        - vcard:tkn-17:dod_tkn_17_02_the_sorry_fixture_is_refused_through_the_message_s
+        - vcard:tkn-17:dod_tkn_17_03_a_parsed_probe_version_different_from_4_35_0_leave
+        - vcard:tkn-17:dod_tkn_17_04_exam_library_import_writes_and_pins_every_file_of_
+        - vcard:tkn-17:dod_tkn_17_05_stage_tkn_17_fails_on_a_formal_source_with_no_link
+        - vcard:tkn-17:dod_tkn_17_06_clm_tools_formal_run_card_algebra_model_py_drives_
+        - vcard:tkn-17:dod_tkn_17_07_landingpage_tools_node_lab_suites_library_sets_pro
+      state: sealed
+  - handle: urn:pcard:sprint:TKN-18
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: TKN-18
+    title: Sprint TKN-18 Lean-driven polyglot generation and fidelity parity
+    dod:
+      total: 10
+      vcard_refs:
+        - vcard:tkn-18:dod_tkn_18_01_a_judgment_whose_verdict_is_not_an_accept_and_a_ju
+        - vcard:tkn-18:dod_tkn_18_02_two_write_runs_on_one_signature_source_and_one_jud
+        - vcard:tkn-18:dod_tkn_18_03_the_model_header_carries_the_signature_digest_alon
+        - vcard:tkn-18:dod_tkn_18_04_every_one_of_the_512_cases_in_clm_types_lattice_ca
+        - vcard:tkn-18:dod_tkn_18_05_the_emitted_python_module_decodes_every_one_of_the
+        - vcard:tkn-18:dod_tkn_18_06_the_card_algebra_job_reports_no_drift_for_any_regi
+        - vcard:tkn-18:dod_tkn_18_07_stage_tkn_18_fails_on_an_emitted_file_with_no_head
+        - vcard:tkn-18:dod_tkn_18_08_the_emitted_typescript_module_decodes_every_one_of
+        - vcard:tkn-18:dod_tkn_18_09_a_nat_field_with_no_bound_is_refused_with_unbounde
+        - vcard:tkn-18:dod_tkn_18_10_clm_tools_formal_lean_cardalgebramodel_lean_typech
+      state: sealed
+  - handle: urn:pcard:sprint:TKN-19
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: TKN-19
+    title: Sprint TKN-19 Desktop Studio workbench, card operations, and the scoped evidence panel
+    dod:
+      total: 10
+      vcard_refs:
+        - vcard:tkn-19:dod_tkn_19_01_a_card_carrying_a_script_tag_renders_inside_the_fr
+        - vcard:tkn-19:dod_tkn_19_02_a_card_frame_fixture_carrying_allow_scripts_a_fixt
+        - vcard:tkn-19:dod_tkn_19_03_stage_tkn_19_fails_and_names_the_file_when_the_wor
+        - vcard:tkn-19:dod_tkn_19_04_mcard_studio_src_core_node_evidenceprojection_ts_r
+        - vcard:tkn-19:dod_tkn_19_05_a_drag_over_the_card_stage_changes_the_preview_fie
+        - vcard:tkn-19:dod_tkn_19_06_the_emitted_targets_of_the_emission_record_card_ar
+        - vcard:tkn-19:dod_tkn_19_07_landingpage_tools_node_lab_native_workbench_native
+        - vcard:tkn-19:dod_tkn_19_08_mcard_studio_src_core_node_carddetailprojection_ts
+        - vcard:tkn-19:dod_tkn_19_09_mcard_studio_src_core_node_sessionpaneprojection_t
+        - vcard:tkn-19:dod_tkn_19_10_mcard_studio_src_components_studio_dockview_dockvi
+      state: sealed
+  - handle: urn:pcard:sprint:TKN-20
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: TKN-20
+    title: Sprint TKN-20 Reticulum node lifecycle binding and honest link state
+    dod:
+      total: 7
+      vcard_refs:
+        - vcard:tkn-20:dod_tkn_20_01_clm_kernel_clm_rust_core_src_layer3_mesh_reticulum
+        - vcard:tkn-20:dod_tkn_20_02_clm_kernel_clm_rust_core_tests_binding_card_negati
+        - vcard:tkn-20:dod_tkn_20_03_clm_kernel_clm_py_core_clm_layer3_reticulum_sideca
+        - vcard:tkn-20:dod_tkn_20_04_landingpage_tools_node_lab_suites_reticulum_lifecy
+        - vcard:tkn-20:dod_tkn_20_05_no_call_path_leads_from_a_node_gateway_method_hand
+        - vcard:tkn-20:dod_tkn_20_06_clm_kernel_clm_rust_core_src_layer3_mesh_routing_p
+        - vcard:tkn-20:dod_tkn_20_07_clm_kernel_clm_rust_core_tests_binding_rotation_an
+      state: sealed
+  - handle: urn:pcard:sprint:TKN-21
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: TKN-21
+    title: 'Sprint TKN-21 Operator routing control: policy cards and routing console'
+    dod:
+      total: 9
+      vcard_refs:
+        - vcard:tkn-21:dod_tkn_21_01_clm_kernel_clm_rust_core_src_layer3_mesh_routing_p
+        - vcard:tkn-21:dod_tkn_21_02_landingpage_tools_node_lab_suites_routing_policy_p
+        - vcard:tkn-21:dod_tkn_21_03_landingpage_tools_node_lab_suites_routing_control_
+        - vcard:tkn-21:dod_tkn_21_04_mcard_studio_src_ui_renderers_routingconsolepresen
+        - vcard:tkn-21:dod_tkn_21_05_landingpage_tools_node_lab_native_routing_console_
+        - vcard:tkn-21:dod_tkn_21_06_docs_sprints_active_tkn_evidence_tkn_00_studio_rou
+        - vcard:tkn-21:dod_tkn_21_07_all_three_submodules_stay_standalone_clone_certifi
+        - vcard:tkn-21:dod_tkn_21_08_mcard_studio_src_ui_renderers_routingconsolepresen
+        - vcard:tkn-21:dod_tkn_21_09_mcard_studio_tests_mcard_studio_unit_desktopadapte
+      state: sealed
+  - handle: urn:pcard:sprint:TKN-22
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: TKN-22
+    title: 'Sprint TKN-22 Mesh content seeding: grants, multi-hop, and failover'
+    dod:
+      total: 8
+      vcard_refs:
+        - vcard:tkn-22:dod_tkn_22_01_clm_kernel_clm_rust_core_src_layer3_mesh_seed_serv
+        - vcard:tkn-22:dod_tkn_22_02_landingpage_tools_node_lab_suites_mesh_fetch_props
+        - vcard:tkn-22:dod_tkn_22_03_landingpage_tools_node_lab_suites_mesh_resilience_
+        - vcard:tkn-22:dod_tkn_22_04_mcard_studio_src_ui_renderers_seedcatalogpresenter
+        - vcard:tkn-22:dod_tkn_22_05_landingpage_tools_node_lab_native_seed_catalog_nat
+        - vcard:tkn-22:dod_tkn_22_06_all_three_submodules_stay_standalone_clone_certifi
+        - vcard:tkn-22:dod_tkn_22_07_clm_kernel_clm_rust_core_src_layer3_mesh_service_a
+        - vcard:tkn-22:dod_tkn_22_08_clm_tests_python_guards_test_vault_provenance_reac
+      state: sealed
+  - handle: urn:pcard:sprint:TKN-23
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: TKN-23
+    title: Sprint TKN-23 Reticulum and Petri alignment, place-transition link model
+    dod:
+      total: 7
+      vcard_refs:
+        - vcard:tkn-23:dod_tkn_23_01_the_shared_transition_fires_only_when_a_binding_ca
+        - vcard:tkn-23:dod_tkn_23_02_the_per_transition_residual_stays_inside_1e_9_and_
+        - vcard:tkn-23:dod_tkn_23_03_net_marking_returns_the_marking_the_residual_and_t
+        - vcard:tkn-23:dod_tkn_23_04_clm_tools_formal_tlaplus_planenets_tla_passes_tlc_
+        - vcard:tkn-23:dod_tkn_23_05_stage_tkn_23_fails_on_a_transition_with_no_trigger
+        - vcard:tkn-23:dod_tkn_23_06_clm_tools_formal_julia_plane_gluing_oracle_jl_repo
+        - vcard:tkn-23:dod_tkn_23_07_clm_types_lattice_formal_linkage_json_holds_the_pl
+      state: sealed
+  - handle: urn:pcard:sprint:TKN-24
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: TKN-24
+    title: Sprint TKN-24 Local node namespace, mount management, and peer discovery
+    dod:
+      total: 9
+      vcard_refs:
+        - vcard:tkn-24:dod_tkn_24_01_a_handle_segment_resolves_to_its_current_hash_that
+        - vcard:tkn-24:dod_tkn_24_02_an_absolute_tape_path_and_a_symlink_escaping_a_mou
+        - vcard:tkn-24:dod_tkn_24_03_a_revoked_mount_loses_its_segment_within_one_ns_li
+        - vcard:tkn-24:dod_tkn_24_04_a_projection_older_than_its_source_checkpoint_is_l
+        - vcard:tkn-24:dod_tkn_24_05_mcard_studio_src_core_node_discoveryprojection_ts_
+        - vcard:tkn-24:dod_tkn_24_06_no_row_that_mcard_studio_src_core_node_namespacepr
+        - vcard:tkn-24:dod_tkn_24_07_landingpage_tools_node_lab_native_namespace_native
+        - vcard:tkn-24:dod_tkn_24_08_clm_docs_spec_30_interfaces_gateway_schema_json_de
+        - vcard:tkn-24:dod_tkn_24_09_stage_tkn_24_fails_and_names_the_file_when_a_plant
+      state: sealed
+  - handle: urn:pcard:sprint:TKN-25
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: TKN-25
+    title: Sprint TKN-25 Device matrix certification, standalone clones, and graduation
+    dod:
+      total: 10
+      vcard_refs:
+        - vcard:tkn-25:dod_tkn_25_01_docs_sprints_active_tkn_evidence_receipts_desktop_
+        - vcard:tkn-25:dod_tkn_25_02_docs_sprints_active_tkn_evidence_receipts_desktop_
+        - vcard:tkn-25:dod_tkn_25_03_docs_sprints_active_tkn_evidence_receipts_desktop_
+        - vcard:tkn-25:dod_tkn_25_04_docs_sprints_active_tkn_evidence_receipts_lan_two_
+        - vcard:tkn-25:dod_tkn_25_05_the_release_flavour_of_the_packaged_app_starts_on_
+        - vcard:tkn-25:dod_tkn_25_06_landingpage_tools_node_lab_native_upgrade_rehearsa
+        - vcard:tkn-25:dod_tkn_25_07_standalone_clone_verification_passes_across_clm_mc
+        - vcard:tkn-25:dod_tkn_25_08_scripts_ci_verify_tkn_graduation_py_and_tests_ci_t
+        - vcard:tkn-25:dod_tkn_25_09_the_documentation_estate_sprint_estate_dod_testabi
+        - vcard:tkn-25:dod_tkn_25_10_stage_tkn_25_rejects_a_receipt_set_missing_a_requi
       state: sealed
   - handle: urn:pcard:sprint:00-PROGRAM-CHARTER-EPIC-BMB-PROGRAMMABLE-UI-VERIFICATION
     card_type: mcard
@@ -2201,7 +2507,7 @@ sprints:
         - vcard:bmb-06:dod_bmb_06_02_two_sessions_sharing_one_key_yield_model_defect_wi
         - vcard:bmb-06:dod_bmb_06_03_a_tampered_multiset_move_yields_nonconformant_and_
         - vcard:bmb-06:dod_bmb_06_04_the_recorder_lifecycle_model_is_admitted_with_zero
-        - vcard:bmb-06:dod_bmb_06_05_a_real_two_session_run_against_the_hermetic_landin
+        - vcard:bmb-06:dod_bmb_06_05_a_real_two_session_run_against_the_hermetic_pagesi
       state: sealed
   - handle: urn:pcard:sprint:BMB-07
     card_type: pcard
@@ -2579,7 +2885,7 @@ sprints:
         - vcard:cdo-09:genesis_capture_completes_with_secret_exclusions_env_provably_ab
         - vcard:cdo-09:single_directory_packaged_into_a_growth_only_set_sqlite_db_file_
         - vcard:cdo-09:unified_artifact_mcard_db_examined_for_uncompressed_payload_byte
-        - vcard:cdo-09:interactive_meta_portal_deployment_unit_inspector_mounted_in_lan
+        - vcard:cdo-09:interactive_meta_portal_deployment_unit_inspector_mounted_in_pag
         - vcard:cdo-09:playwright_test_suite_tests_features_presentation_lattice_spec_j
         - vcard:cdo-09:clm_unit_evolution_reports_changes_correctly_ledger_holds_one_mc
         - vcard:cdo-09:clm_unit_surfaces_reports_the_argocd_compose_k8s_facts_dangling_
@@ -2652,7 +2958,7 @@ sprints:
         - vcard:cdo-13:d3_js_bundle_map_parallel_coordinates_treemap_and_admissibility_
         - vcard:cdo-13:chart_js_radar_web_vitals_series_and_budget_bars_render
         - vcard:cdo-13:per_unit_assessment_table_sorts_by_mathcal_l_and_exports_a_schem
-        - vcard:cdo-13:two_units_landingpage_mcard_studio_render_over_the_shared_base_a
+        - vcard:cdo-13:two_units_pagesim_mcard_studio_render_over_the_shared_base_and_a
         - vcard:cdo-13:lazy_loading_assertion_passes_no_static_d3_chart_js_reference
         - vcard:cdo-13:assessment_artifact_captured_by_the_cdo_08_inventory
         - vcard:cdo-13:triad_card_clm_clm_cdo_13_fibration_observability_yaml_clm_clm_c
@@ -2790,7 +3096,7 @@ sprints:
     card_type: pcard
     archetype: ClmTriadManifest
     code: CLA-05
-    title: Sprint CLA-05 LandingPage kernel delegation and shim subtraction
+    title: Sprint CLA-05 PageSim kernel delegation and shim subtraction
     dod:
       total: 8
       vcard_refs:
@@ -2801,7 +3107,7 @@ sprints:
         - vcard:cla-05:dod_cla_05_05_landingpage_server_mcard_api_mjs_and_landingpage_s
         - vcard:cla-05:dod_cla_05_06_npm_prefix_landingpage_run_build_mcard_regenerates
         - vcard:cla-05:dod_cla_05_07_venv_bin_python_scripts_ci_check_landingpage_retir
-        - vcard:cla-05:dod_cla_05_08_the_full_landingpage_unit_test_suite_npm_prefix_la
+        - vcard:cla-05:dod_cla_05_08_the_full_pagesim_unit_test_suite_npm_prefix_landin
       state: sealed
   - handle: urn:pcard:sprint:CLA-06
     card_type: pcard
@@ -3098,7 +3404,7 @@ sprints:
     card_type: pcard
     archetype: ClmTriadManifest
     code: COL-05
-    title: 'Sprint Specification: COL-05 — Studio-to-LandingPage Projection and Browser Evidence'
+    title: 'Sprint Specification: COL-05 — Studio-to-PageSim Projection and Browser Evidence'
     dod:
       total: 5
       vcard_refs:
@@ -3293,6 +3599,129 @@ sprints:
         - vcard:crd-08:dod_crd_08_07_the_graduation_certificate_docs_sprints_active_evi
         - vcard:crd-08:dod_crd_08_08_the_program_staging_graduation_protocol_is_complet
       state: sealed
+  - handle: urn:pcard:sprint:00-PROGRAM-CHARTER-EPIC-DCM-DOCUMENTATION-CONTENT-MODERNIZATION
+    card_type: mcard
+    archetype: specification_mcard
+    code: 00-PROGRAM-CHARTER-EPIC-DCM-DOCUMENTATION-CONTENT-MODERNIZATION
+    title: Program charter for EPIC-DCM documentation content modernization
+    dod:
+      total: 0
+      vcard_refs: []
+      state: specification
+  - handle: urn:pcard:sprint:DCM-00
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: DCM-00
+    title: Sprint DCM-00 drift audit, broken-path baseline, and truth verifier
+    dod:
+      total: 3
+      vcard_refs:
+        - vcard:dcm-00:dod_dcm_00_01_the_baseline_evidence_dcm_00_drift_baseline_json_u
+        - vcard:dcm-00:dod_dcm_00_02_the_verifier_scripts_ci_check_dcm_doc_truth_py_pas
+        - vcard:dcm-00:dod_dcm_00_03_documentation_layout_pkd_index_hub_certification_a
+      state: sealed
+  - handle: urn:pcard:sprint:DCM-01
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: DCM-01
+    title: Sprint DCM-01 master-module thesis, DEC-31, and estate-role re-anchoring
+    dod:
+      total: 4
+      vcard_refs:
+        - vcard:dcm-01:dod_dcm_01_01_every_section_of_the_thesis_page_docs_architecture
+        - vcard:dcm-01:dod_dcm_01_02_each_of_the_six_files_in_this_sprint_s_verifier_to
+        - vcard:dcm-01:dod_dcm_01_03_the_decision_sequence_runs_from_dec_18_to_dec_31_w
+        - vcard:dcm-01:dod_dcm_01_04_documentation_layout_pkd_index_hub_certification_a
+      state: sealed
+  - handle: urn:pcard:sprint:DCM-02
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: DCM-02
+    title: Sprint DCM-02 broken-path repair, gate repair, and post-fold symbol alignment
+    dod:
+      total: 4
+      vcard_refs:
+        - vcard:dcm-02:dod_dcm_02_01_living_docs_contain_0_broken_backticked_paths_and_
+        - vcard:dcm-02:dod_dcm_02_02_living_docs_cite_the_census_in_evidence_cas_writer
+        - vcard:dcm-02:dod_dcm_02_03_the_taxonomy_gate_classifies_weekly_changelogs_kee
+        - vcard:dcm-02:dod_dcm_02_04_documentation_layout_pkd_index_hub_certification_a
+      state: sealed
+  - handle: urn:pcard:sprint:DCM-03
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: DCM-03
+    title: Sprint DCM-03 Pillar One tape, storage classes, and the All-MCard carrier
+    dod:
+      total: 4
+      vcard_refs:
+        - vcard:dcm-03:dod_dcm_03_01_the_four_target_files_carry_their_required_facts_a
+        - vcard:dcm-03:dod_dcm_03_02_the_mount_guide_keeps_its_diataxis_mode_including_
+        - vcard:dcm-03:dod_dcm_03_03_the_specifications_pass_their_gate_verified_by_uv_
+        - vcard:dcm-03:dod_dcm_03_04_documentation_layout_pkd_index_hub_certification_a
+      state: sealed
+  - handle: urn:pcard:sprint:DCM-04
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: DCM-04
+    title: Sprint DCM-04 Pillar Two CPN ontology, fiber profiles, and Open Petri gluing
+    dod:
+      total: 3
+      vcard_refs:
+        - vcard:dcm-04:dod_dcm_04_01_the_six_target_files_carry_their_required_facts_an
+        - vcard:dcm-04:dod_dcm_04_02_the_two_cordis_guides_keep_their_diataxis_modes_an
+        - vcard:dcm-04:dod_dcm_04_03_documentation_layout_pkd_index_hub_certification_a
+      state: sealed
+  - handle: urn:pcard:sprint:DCM-05
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: DCM-05
+    title: Sprint DCM-05 Pillar Three Layer 3 comm net, six lanes, and Reticulum
+    dod:
+      total: 3
+      vcard_refs:
+        - vcard:dcm-05:dod_dcm_05_01_the_three_target_files_carry_their_required_facts_
+        - vcard:dcm-05:dod_dcm_05_02_the_dispatch_guide_keeps_its_diataxis_mode_includi
+        - vcard:dcm-05:dod_dcm_05_03_documentation_layout_pkd_index_hub_certification_a
+      state: sealed
+  - handle: urn:pcard:sprint:DCM-06
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: DCM-06
+    title: Sprint DCM-06 security, sovereign identity, and trust-boundary docs
+    dod:
+      total: 3
+      vcard_refs:
+        - vcard:dcm-06:dod_dcm_06_01_the_security_page_carries_every_required_fact_with
+        - vcard:dcm-06:dod_dcm_06_02_the_new_page_is_reachable_and_the_docs_layout_stay
+        - vcard:dcm-06:dod_dcm_06_03_documentation_layout_pkd_index_hub_certification_a
+      state: sealed
+  - handle: urn:pcard:sprint:DCM-07
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: DCM-07
+    title: Sprint DCM-07 Diataxis guides, export reference, and theory calibration
+    dod:
+      total: 5
+      vcard_refs:
+        - vcard:dcm-07:dod_dcm_07_01_the_subpath_map_lists_all_27_export_keys_and_its_d
+        - vcard:dcm-07:dod_dcm_07_02_all_guides_keep_their_diataxis_modes_label_kernel_
+        - vcard:dcm-07:dod_dcm_07_03_the_seven_files_in_this_sprint_s_verifier_tokens_c
+        - vcard:dcm-07:dod_dcm_07_04_kernel_version_consensus_holds_verified_by_node_sc
+        - vcard:dcm-07:dod_dcm_07_05_documentation_layout_pkd_index_hub_certification_a
+      state: sealed
+  - handle: urn:pcard:sprint:DCM-08
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: DCM-08
+    title: Sprint DCM-08 hubs, ADR index, changelog, and EPIC-DCM graduation
+    dod:
+      total: 4
+      vcard_refs:
+        - vcard:dcm-08:dod_dcm_08_01_all_living_docs_and_all_hubs_pass_every_truth_chec
+        - vcard:dcm-08:dod_dcm_08_02_docs_sprints_programs_dcm_holds_all_9_sprint_files
+        - vcard:dcm-08:dod_dcm_08_03_the_graduation_verifier_scripts_ci_verify_dcm_grad
+        - vcard:dcm-08:dod_dcm_08_04_the_committed_receipt_evidence_dcm_graduation_json
+      state: sealed
   - handle: urn:pcard:sprint:00-PROGRAM-CHARTER-EPIC-DCO-DOCUMENTATION-AND-COORDINATION-ALIGNMENT
     card_type: mcard
     archetype: specification_mcard
@@ -3334,7 +3763,7 @@ sprints:
         - vcard:dco-02:dod_dco_02_05_the_pointer_verifier_proves_each_root_gitlink_equa
         - vcard:dco-02:dod_dco_02_06_the_pinning_matrix_records_workspace_consumer_vers
         - vcard:dco-02:dod_dco_02_07_the_pointer_proposal_specification_defines_witness
-        - vcard:dco-02:dod_dco_02_08_the_landingpage_retirement_audit_passes_confirming
+        - vcard:dco-02:dod_dco_02_08_the_pagesim_retirement_audit_passes_confirming_the
       state: sealed
   - handle: urn:pcard:sprint:DCO-03
     card_type: pcard
@@ -3975,7 +4404,7 @@ sprints:
         - vcard:kx-02:dod_kx_02_05_existing_kernel_syncfilesystems_lineage_and_merkle_
         - vcard:kx-02:dod_kx_02_06_js_ts_python_and_rust_all_match_the_language_neutra
         - vcard:kx-02:dod_kx_02_07_the_sync_browser_import_adds_no_node_only_dependenc
-        - vcard:kx-02:dod_kx_02_08_studio_and_landingpage_remain_on_exact_published_0_
+        - vcard:kx-02:dod_kx_02_08_studio_and_pagesim_remain_on_exact_published_0_0_10
       state: sealed
   - handle: urn:pcard:sprint:KX-03
     card_type: pcard
@@ -4026,7 +4455,7 @@ sprints:
         - vcard:kx-05:dod_kx_05_05_petri_state_receipt_hashes_error_categories_and_fai
         - vcard:kx-05:dod_kx_05_06_existing_storage_schemas_and_root_subpath_and_ffi_e
         - vcard:kx-05:dod_kx_05_07_sync_benchmark_report_compares_raw_samples_framed_b
-        - vcard:kx-05:dod_kx_05_08_studio_and_landingpage_remain_exact_pinned_to_publi
+        - vcard:kx-05:dod_kx_05_08_studio_and_pagesim_remain_exact_pinned_to_published
       state: sealed
   - handle: urn:pcard:sprint:KX-06
     card_type: pcard
@@ -4442,7 +4871,7 @@ sprints:
         - vcard:00-program-charter-epic-orc:every_sprint_under_docs_sprints_has_a_clmtriadmanifest_in_regist
         - vcard:00-program-charter-epic-orc:the_coordination_loop_runs_a_submodule_update_end_to_end_and_sea
         - vcard:00-program-charter-epic-orc:no_submodule_is_mutated_outside_a_sandwich_no_sandwich_spans_two
-        - vcard:00-program-charter-epic-orc:landingpage_renders_the_sprint_registry_and_mcard_studio_display
+        - vcard:00-program-charter-epic-orc:pagesim_renders_the_sprint_registry_and_mcard_studio_displays_th
         - vcard:00-program-charter-epic-orc:knowledge_continuity_every_graduated_program_asset_class_is_regi
         - vcard:00-program-charter-epic-orc:the_estate_is_axis_clean_docs_sprints_top_level_holds_only_nn_as
         - vcard:00-program-charter-epic-orc:the_gate_passes_with_every_negative_control_detecting_its_inject
@@ -4522,13 +4951,13 @@ sprints:
     card_type: pcard
     archetype: ClmTriadManifest
     code: ORC-05
-    title: 'Sprint ORC-05: Display Parity — studio Membrane & LandingPage Registry'
+    title: 'Sprint ORC-05: Display Parity — studio Membrane & PageSim Registry'
     dod:
       total: 10
       vcard_refs:
         - vcard:orc-05:one_shape_every_registry_entry_canonical_and_legacy_validates_ag
         - vcard:orc-05:studio_displays_a_sprint_the_membrane_renders_a_sprint_entry_fro
-        - vcard:orc-05:landingpage_renders_the_registry_the_portal_renders_the_same_ent
+        - vcard:orc-05:pagesim_renders_the_registry_the_portal_renders_the_same_entries
         - vcard:orc-05:no_second_encoding_a_check_asserts_no_triad_field_is_authored_in
         - vcard:orc-05:dod_state_is_observable_a_sealed_postcondition_and_an_unsealed_o
         - vcard:orc-05:two_sandwiches_two_witnesses_the_studio_and_portal_changes_each_
@@ -5086,6 +5515,159 @@ sprints:
         - vcard:pfd-04:dod_pfd_04_07_docs_sprints_active_certification_report_md_record
         - vcard:pfd-04:dod_pfd_04_08_the_program_is_graduated_all_changes_committed_the
       state: sealed
+  - handle: urn:pcard:sprint:00-PROGRAM-CHARTER-EPIC-PKC-PORTABLE-KNOWLEDGE-CONTAINER-COMPOSABLE-OS
+    card_type: mcard
+    archetype: specification_mcard
+    code: 00-PROGRAM-CHARTER-EPIC-PKC-PORTABLE-KNOWLEDGE-CONTAINER-COMPOSABLE-OS
+    title: Program charter for EPIC-PKC portable knowledge container and composable OS
+    dod:
+      total: 0
+      vcard_refs: []
+      state: specification
+  - handle: urn:pcard:sprint:PKC-00
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: PKC-00
+    title: Sprint PKC-00 kernel lifecycle defects and regression guards
+    dod:
+      total: 5
+      vcard_refs:
+        - vcard:pkc-00:dod_pkc_00_01_paused_teardown_proves_one_cleanup_shared_completi
+        - vcard:pkc-00:dod_pkc_00_02_lifo_cleanup_combined_error_ordering_repeated_call
+        - vcard:pkc-00:dod_pkc_00_03_detached_failure_opens_zero_savepoints_and_seals_z
+        - vcard:pkc-00:dod_pkc_00_04_shared_vectors_execute_in_all_three_real_runtimes_
+        - vcard:pkc-00:dod_pkc_00_05_the_local_positive_violated_entry_violated_exit_an
+      state: sealed
+  - handle: urn:pcard:sprint:PKC-01
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: PKC-01
+    title: Sprint PKC-01 subtraction census, DEC-30, and handle taxonomy
+    dod:
+      total: 5
+      vcard_refs:
+        - vcard:pkc-01:dod_pkc_01_01_clean_regeneration_matches_the_ledger_digest_and_p
+        - vcard:pkc-01:dod_pkc_01_02_telemetry_readback_proves_committed_persistence_in
+        - vcard:pkc-01:dod_pkc_01_03_clm_docs_spec_30_interfaces_external_resource_netw
+        - vcard:pkc-01:dod_pkc_01_04_docs_decisions_dec_30_sqlite_tape_classes_hash_ver
+        - vcard:pkc-01:dod_pkc_01_05_the_local_positive_violated_entry_violated_exit_an
+      state: sealed
+  - handle: urn:pcard:sprint:PKC-02
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: PKC-02
+    title: Sprint PKC-02 tri-runtime INV-TAPE-01 purge and storage classes
+    dod:
+      total: 5
+      vcard_refs:
+        - vcard:pkc-02:dod_pkc_02_01_typescript_schemas_have_no_extra_tables_and_trigge
+        - vcard:pkc-02:dod_pkc_02_02_rust_tests_execute_all_seven_table_mappings_equiva
+        - vcard:pkc-02:dod_pkc_02_03_python_and_real_tri_runtime_artifacts_preserve_ret
+        - vcard:pkc-02:dod_pkc_02_04_the_design_gate_resolves_every_table_and_legacy_co
+        - vcard:pkc-02:dod_pkc_02_05_the_local_positive_violated_entry_violated_exit_an
+      state: sealed
+  - handle: urn:pcard:sprint:PKC-03
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: PKC-03
+    title: Sprint PKC-03 universal tape parity, storage claims, and PyO3 safety
+    dod:
+      total: 6
+      vcard_refs:
+        - vcard:pkc-03:dod_pkc_03_01_the_actual_no_default_feature_maturin_wheel_import
+        - vcard:pkc-03:dod_pkc_03_02_all_twelve_versioned_vectors_execute_through_actua
+        - vcard:pkc-03:dod_pkc_03_03_storage_claims_reject_incompatible_writer_classes_
+        - vcard:pkc-03:dod_pkc_03_04_public_storage_imports_and_supported_operations_wo
+        - vcard:pkc-03:dod_pkc_03_05_the_local_positive_violated_entry_violated_exit_an
+        - vcard:pkc-03:dod_pkc_03_06_the_versioned_manifest_and_both_portable_profiles_
+      state: sealed
+  - handle: urn:pcard:sprint:PKC-04
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: PKC-04
+    title: Sprint PKC-04 browser purity, three-scheme URIs, and accountability
+    dod:
+      total: 5
+      vcard_refs:
+        - vcard:pkc-04:dod_pkc_04_01_concrete_sqlite_drivers_leave_l0_source_layer_boun
+        - vcard:pkc-04:dod_pkc_04_02_all_three_runtimes_preserve_schemes_and_agree_on_c
+        - vcard:pkc-04:dod_pkc_04_03_cross_runtime_byte_vectors_and_receipt_signatures_
+        - vcard:pkc-04:dod_pkc_04_04_root_cross_estate_tests_strict_browser_probe_host_
+        - vcard:pkc-04:dod_pkc_04_05_the_behavioral_hoare_suite_exercises_the_local_tri
+      state: sealed
+  - handle: urn:pcard:sprint:PKC-05
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: PKC-05
+    title: Sprint PKC-05 token claims, three-phase isolation, and kernel publish
+    dod:
+      total: 5
+      vcard_refs:
+        - vcard:pkc-05:dod_pkc_05_01_local_durable_authority_atomically_acquires_claims
+        - vcard:pkc-05:dod_pkc_05_02_staging_journal_and_content_connections_verify_wal
+        - vcard:pkc-05:dod_pkc_05_03_real_pinned_tlc_checks_both_named_tla_specs_and_co
+        - vcard:pkc-05:dod_pkc_05_04_the_latest_exact_d01_d03_and_d04_states_have_authe
+        - vcard:pkc-05:dod_pkc_05_05_the_behavioral_hoare_tests_call_actual_apis_and_ex
+      state: sealed
+  - handle: urn:pcard:sprint:PKC-06
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: PKC-06
+    title: Sprint PKC-06 dragology algebra, MPA-SPA unification, and TFZ LLM
+    dod:
+      total: 5
+      vcard_refs:
+        - vcard:pkc-06:dod_pkc_06_01_the_finite_ir_design_gate_records_executable_seman
+        - vcard:pkc-06:dod_pkc_06_02_all_named_legacy_llm_routes_and_studio_host_integr
+        - vcard:pkc-06:dod_pkc_06_03_pagesim_consumes_integrity_verified_published_pack
+        - vcard:pkc-06:dod_pkc_06_04_four_estate_version_consensus_updated_scripts_ci_c
+        - vcard:pkc-06:dod_pkc_06_05_the_local_hoare_suite_executes_positive_stale_entr
+      state: sealed
+  - handle: urn:pcard:sprint:PKC-07
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: PKC-07
+    title: Sprint PKC-07 willow mesh sync, lineage-anchor-v2, and CKR libraries
+    dod:
+      total: 5
+      vcard_refs:
+        - vcard:pkc-07:dod_pkc_07_01_five_node_deltabundlev1_partition_tests_converge_o
+        - vcard:pkc-07:dod_pkc_07_02_immutable_archived_tapes_and_a_new_active_tape_pas
+        - vcard:pkc-07:dod_pkc_07_03_mock_map_and_std_fs_s3_code_is_removed_from_s3_ts_
+        - vcard:pkc-07:dod_pkc_07_04_canonical_discovery_and_the_five_module_mesh_accep
+        - vcard:pkc-07:dod_pkc_07_05_the_local_hoare_suite_checks_valid_convergence_swi
+      state: sealed
+  - handle: urn:pcard:sprint:PKC-08
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: PKC-08
+    title: Sprint PKC-08 acyclic Rust layers, dead-code purge, and pure adaptation
+    dod:
+      total: 5
+      vcard_refs:
+        - vcard:pkc-08:dod_pkc_08_01_the_reviewed_symbol_map_effective_feature_graph_an
+        - vcard:pkc-08:dod_pkc_08_02_only_current_explicitly_approved_census_deletions_
+        - vcard:pkc-08:dod_pkc_08_03_memo_keys_bind_executable_closure_and_evaluation_s
+        - vcard:pkc-08:dod_pkc_08_04_clm_tools_guards_check_500_line_ceiling_py_clm_too
+        - vcard:pkc-08:dod_pkc_08_05_the_hoare_suite_executes_a_valid_warm_hit_unapprov
+      state: sealed
+  - handle: urn:pcard:sprint:PKC-09
+    card_type: pcard
+    archetype: ClmTriadManifest
+    code: PKC-09
+    title: Sprint PKC-09 cross-estate certification, clones, and PKC graduation
+    dod:
+      total: 8
+      vcard_refs:
+        - vcard:pkc-09:dod_pkc_09_01_independent_replicas_have_zero_alternates_zero_har
+        - vcard:pkc-09:dod_pkc_09_02_scripts_ci_verify_pkc_graduation_py_passes_self_te
+        - vcard:pkc-09:dod_pkc_09_03_the_active_pkc_directory_is_absent_the_graduated_t
+        - vcard:pkc-09:dod_pkc_09_04_documentation_hubs_docs_index_md_docs_sprints_acti
+        - vcard:pkc-09:dod_pkc_09_05_unguarded_verification_certifies_all_epic_pkc_crit
+        - vcard:pkc-09:dod_pkc_09_06_new_immutable_post_pkc_07_08_versions_pass_candida
+        - vcard:pkc-09:dod_pkc_09_07_both_portable_profiles_reopen_with_real_cross_runt
+        - vcard:pkc-09:dod_pkc_09_08_behavioral_hoare_self_tests_pass_a_complete_fixtur
+      state: sealed
   - handle: urn:pcard:sprint:00-PROGRAM-CHARTER-EPIC-PKD-PERVASIVE-KERNEL-DOCUMENTATION-REORGANIZATION
     card_type: mcard
     archetype: specification_mcard
@@ -5253,9 +5835,9 @@ sprints:
         - vcard:pkg-01:docs_index_md_and_docs_readme_md_cross_links_verified
         - vcard:pkg-01:boundary_invariants_inv_top_01_inv_top_02_inv_top_03_inv_pkg_05_
         - vcard:pkg-01:the_three_product_submodules_are_identified_by_role_clm_engine_p
-        - vcard:pkg-01:the_one_way_data_flow_landingpage_runtime_engine_information_con
+        - vcard:pkg-01:the_one_way_data_flow_pagesim_runtime_engine_information_content
         - vcard:pkg-01:mcard_tdd_is_documented_as_the_ssot_coordinator_raw_source_test_
-        - vcard:pkg-01:landingpage_independence_inv_pkg_10_and_the_neutral_dataset_cont
+        - vcard:pkg-01:pagesim_independence_inv_pkg_10_and_the_neutral_dataset_contract
         - vcard:pkg-01:the_approved_kernel_version_each_consumer_s_manifest_and_lockfil
         - vcard:pkg-01:raw_source_integration_checks_and_clean_room_published_consumer_
       state: sealed
@@ -5273,7 +5855,7 @@ sprints:
         - vcard:pkg-02:universal_zero_bare_import_scanner_written_and_verified_passing_
         - vcard:pkg-02:bundle_budgets_check_bundle_budgets_mjs_pass_with_zero_errors
         - vcard:pkg-02:isomorphic_kernel_primitives_execute_cleanly_in_headless_browser
-        - vcard:pkg-02:zero_changes_or_coupling_introduced_to_landingpage_inv_pkg_10
+        - vcard:pkg-02:zero_changes_or_coupling_introduced_to_pagesim_inv_pkg_10
       state: sealed
   - handle: urn:pcard:sprint:PKG-03
     card_type: pcard
@@ -5288,7 +5870,7 @@ sprints:
         - vcard:pkg-03:build_npm_app_mjs_stages_clean_package_into_dist_npm_mcard_studi
         - vcard:pkg-03:staged_package_manifest_verified_free_of_workspace_file_links_in
         - vcard:pkg-03:tarball_synthesized_and_audited_against_denyglobs_inv_np_02
-        - vcard:pkg-03:zero_changes_or_coupling_introduced_to_landingpage_inv_pkg_10
+        - vcard:pkg-03:zero_changes_or_coupling_introduced_to_pagesim_inv_pkg_10
       state: sealed
   - handle: urn:pcard:sprint:PKG-04
     card_type: pcard
@@ -5304,7 +5886,7 @@ sprints:
         - vcard:pkg-04:zero_bare_import_exceptions_verified_in_browser_console
         - vcard:pkg-04:multi_viewport_test_passes_desktop_tablet
         - vcard:pkg-04:supplier_independence_gate_inv_pkg_10_passes_cleanly
-        - vcard:pkg-04:neutral_dataset_ingestion_test_inv_pkg_11_passes_with_zero_landi
+        - vcard:pkg-04:neutral_dataset_ingestion_test_inv_pkg_11_passes_with_zero_pages
       state: sealed
   - handle: urn:pcard:sprint:PKG-05
     card_type: pcard
@@ -5328,18 +5910,18 @@ sprints:
     card_type: pcard
     archetype: ClmTriadManifest
     code: PKG-06
-    title: 'Sprint PKG-06: LandingPage Independence & Neutral Dataset Contract'
+    title: 'Sprint PKG-06: PageSim Independence & Neutral Dataset Contract'
     dod:
       total: 8
       vcard_refs:
         - vcard:pkg-06:landingpage_package_json_and_package_lock_json_declare_no_clm_ke
-        - vcard:pkg-06:no_landingpage_source_or_asset_imports_a_sibling_submodule_as_a_
+        - vcard:pkg-06:no_pagesim_source_or_asset_imports_a_sibling_submodule_as_a_bare
         - vcard:pkg-06:the_neutral_dataset_contract_is_documented_and_versioned_charter
         - vcard:pkg-06:the_supplier_independence_gate_4_1_passes_and_is_wired_into_ci
         - vcard:pkg-06:the_dataset_ingestion_acceptance_4_2_passes_from_a_clean_consume
         - vcard:pkg-06:any_residual_kernel_shaped_helper_is_labelled_an_optional_test_a
-        - vcard:pkg-06:mcard_tdd_records_the_landingpage_corpus_commit_b04e502_and_cont
-        - vcard:pkg-06:charter_1_5_and_the_active_readme_describe_landingpage_as_an_ind
+        - vcard:pkg-06:mcard_tdd_records_the_pagesim_corpus_commit_b04e502_and_contract
+        - vcard:pkg-06:charter_1_5_and_the_active_readme_describe_pagesim_as_an_indepen
       state: sealed
   - handle: urn:pcard:sprint:00-PROGRAM-CHARTER-EPIC-RDS-ROOT-DIRECTORY-SIMPLIFICATION-AND-ESTATE-HYGIENE
     card_type: mcard
@@ -5906,7 +6488,7 @@ sprints:
     card_type: pcard
     archetype: ClmTriadManifest
     code: SMR-09
-    title: 'Sprint Specification: SMR-09 — LandingPage Single-Page MCard Distillation & External Portal Samples'
+    title: 'Sprint Specification: SMR-09 — PageSim Single-Page MCard Distillation & External Portal Samples'
     dod:
       total: 8
       vcard_refs:
@@ -5932,7 +6514,7 @@ sprints:
         - vcard:smr-10:dod_smr_10_03_mcard_studio_src_components_studio_views_cardviewl
         - vcard:smr-10:dod_smr_10_04_unifiedfunctionexplorerviewlet_lists_descriptors_f
         - vcard:smr-10:dod_smr_10_05_read_only_discovery_works_without_execution_author
-        - vcard:smr-10:dod_smr_10_06_developers_can_open_any_function_pcard_and_landing
+        - vcard:smr-10:dod_smr_10_06_developers_can_open_any_function_pcard_and_pagesim
         - vcard:smr-10:dod_smr_10_07_all_newly_created_files_in_mcard_studio_obey_contr
         - vcard:smr-10:dod_smr_10_08_an_evidence_backed_documentationdeltarecord_is_emi
       state: sealed
@@ -6573,7 +7155,7 @@ sprints:
     card_type: pcard
     archetype: ClmTriadManifest
     code: ULR-06
-    title: 'Sprint Specification: ULR-06 — `LandingPage` Legacy-Surface Retirement & Published-Kernel Boundary'
+    title: 'Sprint Specification: ULR-06 — `PageSim` Legacy-Surface Retirement & Published-Kernel Boundary'
     dod:
       total: 8
       vcard_refs:
@@ -6581,7 +7163,7 @@ sprints:
         - vcard:ulr-06:dod_ulr_06_02_app_html_remains_in_the_package_when_the_retiremen
         - vcard:ulr-06:dod_ulr_06_03_the_retirement_checker_blocks_removing_ws_server_j
         - vcard:ulr-06:dod_ulr_06_04_clm_registry_yaml_internal_packages_and_heavy_depe
-        - vcard:ulr-06:dod_ulr_06_05_the_landingpage_consumer_resolves_the_exact_publis
+        - vcard:ulr-06:dod_ulr_06_05_the_pagesim_consumer_resolves_the_exact_published_
         - vcard:ulr-06:dod_ulr_06_06_the_remaining_application_surface_still_serves_the
         - vcard:ulr-06:dod_ulr_06_07_every_physically_deleted_candidate_has_zero_refere
         - vcard:ulr-06:dod_ulr_06_08_receipt_records_exact_commit_deleted_tombstoned_re
@@ -6657,8 +7239,8 @@ sprints:
 
 projection_provenance:
   generated_from: registry/sprints.yaml
-  source_sha256: d4562b0987e71387b75ab01697bdffb3be57ee8ac8148227927edd32fe80ebb9
-  projection_sha256: 369ae5142242587dba1ff9681f9f9b5a4e3465f9fdef8b88d9d1beb309a9b65b
-  kernel_version: 0.0.26
-  sprint_count: 335
+  source_sha256: 931cb14e89405796c4396355fe4e6012b4577c6a633e9a630ff0ab5f25eeb2fa
+  projection_sha256: 1a6fd2aed87cbc05d3cbee7d7f4d8829b5cc74aa9c88ab0fc811ece720621b87
+  kernel_version: 0.0.31
+  sprint_count: 372
   unresolved_trace_refs: 0

@@ -1,4 +1,4 @@
-# THK Mesh Landing Page
+# PageSim
 ## GitOps Deployment with ArgoCD
 
 **Live Demo & Technical Overview**
@@ -269,7 +269,7 @@ git push origin main
 
 ### Watch Build:
 ```
-https://github.com/xlp0/LandingPage/actions
+https://github.com/xlp0/PageSim/actions
 ```
 
 **What's happening:**
@@ -529,7 +529,7 @@ spec:
 ```
 🌐 Application: https://argocd-test.pkc.pub
 🎛️ ArgoCD: https://argocd.pkc.pub
-💻 GitHub: https://github.com/xlp0/LandingPage
+💻 GitHub: https://github.com/xlp0/PageSim
 🐳 Docker Hub: https://hub.docker.com/r/henry768/landingpage
 ```
 
@@ -608,7 +608,7 @@ A: 1-2 weeks for basics, 1-2 months for mastery
 ### Questions?
 
 **Contact:**
-- GitHub: https://github.com/xlp0/LandingPage
+- GitHub: https://github.com/xlp0/PageSim
 - Documentation: `docs/` folder
 - Live Demo: https://argocd-test.pkc.pub
 

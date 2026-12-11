@@ -8,7 +8,7 @@
 | Status | `IDLE` (`0` active sprints; `7` graduated programs archived) |
 | Drift Gate | `npm run docs:check` |
 
-This directory houses sprint planning, execution specifications, evidence reports, and graduated archives for the `LandingPage` repository.
+This directory houses sprint planning, execution specifications, evidence reports, and graduated archives for the `PageSim` repository.
 
 ## Directory Structure
 
