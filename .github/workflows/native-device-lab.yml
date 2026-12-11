@@ -1,0 +1,74 @@
+name: PageSim native device trials
+on:
+  workflow_call:
+    inputs:
+      pagesim_commit:
+        description: LandingPage gitlink in the tested root commit
+        required: true
+        type: string
+      artifact_prefix:
+        description: Prefix of desktop package artifacts suffixed with their D24 row ID
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - row: desktop-linux-x64
+            runner: '"ubuntu-24.04"'
+          - row: desktop-windows-x64
+            runner: '"windows-2025"'
+          - row: desktop-macos-arm64
+            runner: '["self-hosted","macOS","ARM64","tkn-d24"]'
+    runs-on: ${{ fromJSON(matrix.runner) }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: xlp0/LandingPage
+          ref: ${{ inputs.pagesim_commit }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --prefix tools/node-lab
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.artifact_prefix }}-${{ matrix.row }}
+          path: package
+      - name: Extract packaged desktop with executable permissions and resources
+        shell: bash
+        run: tar -xf package/bundle.tar -C package
+      - name: Linux test drivers
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y webkit2gtk-driver xvfb lsof
+      - name: Tauri driver
+        if: runner.os != 'macOS'
+        run: cargo install tauri-driver --version 2.2.0 --locked
+      - name: Run Linux packaged suite
+        if: runner.os == 'Linux'
+        run: xvfb-run -a node tools/node-lab/native/artifact-trial.mjs
+        env:
+          TKN_DEVICE_ROW: ${{ matrix.row }}
+      - name: Run Windows or macOS packaged suite
+        if: runner.os != 'Linux'
+        run: node tools/node-lab/native/artifact-trial.mjs
+        env:
+          TKN_DEVICE_ROW: ${{ matrix.row }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: observed-${{ matrix.row }}
+          path: |
+            device-results/**/suite.log
+            device-results/**/result.json
+            device-results/**/sockets.jsonl
+            device-results/observed.json
+          if-no-files-found: error

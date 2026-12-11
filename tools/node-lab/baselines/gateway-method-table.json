@@ -1,0 +1,276 @@
+{
+  "rows": [
+    {
+      "name": "card.describe",
+      "capability": "card.read",
+      "streaming": false,
+      "sets": [
+        "workbench",
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
+      "name": "card.get",
+      "capability": "card.read",
+      "streaming": false,
+      "sets": [
+        "workbench",
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
+      "name": "card.get_stream",
+      "capability": "card.read",
+      "streaming": true,
+      "sets": [
+        "workbench",
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
+      "name": "card.list",
+      "capability": "card.read",
+      "streaming": false,
+      "sets": [
+        "workbench",
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
+      "name": "card.put",
+      "capability": "card.write",
+      "streaming": false,
+      "sets": [
+        "workbench",
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
+      "name": "card.put_begin",
+      "capability": "card.write",
+      "streaming": false,
+      "sets": [
+        "workbench",
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
+      "name": "card.put_chunk",
+      "capability": "card.write",
+      "streaming": false,
+      "sets": [
+        "workbench",
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
+      "name": "card.put_commit",
+      "capability": "card.write",
+      "streaming": false,
+      "sets": [
+        "workbench",
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
+      "name": "card.seed_bundled",
+      "capability": "card.write",
+      "streaming": false,
+      "sets": [
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
+      "name": "evidence.sign_receipt",
+      "capability": "identity.manage",
+      "streaming": false,
+      "sets": [
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
+      "name": "handle.bind",
+      "capability": "card.write",
+      "streaming": false,
+      "sets": [
+        "workbench",
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
+      "name": "handle.history",
+      "capability": "card.read",
+      "streaming": false,
+      "sets": [
+        "workbench",
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
+      "name": "handle.list",
+      "capability": "card.read",
+      "streaming": false,
+      "sets": [
+        "workbench",
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
+      "name": "handle.resolve",
+      "capability": "card.read",
+      "streaming": false,
+      "sets": [
+        "workbench",
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
+      "name": "identity.create",
+      "capability": "identity.manage",
+      "streaming": false,
+      "sets": [
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
+      "name": "identity.export_recovery",
+      "capability": "identity.manage",
+      "streaming": false,
+      "sets": [
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
+      "name": "identity.first_run_status",
+      "capability": null,
+      "streaming": false,
+      "sets": [
+        "workbench",
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
+      "name": "identity.restore",
+      "capability": "identity.manage",
+      "streaming": false,
+      "sets": [
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
+      "name": "identity.verify_recovery",
+      "capability": "identity.manage",
+      "streaming": false,
+      "sets": [
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
+      "name": "module.list",
+      "capability": "module.manage",
+      "streaming": false,
+      "sets": [
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
+      "name": "module.mount",
+      "capability": "module.manage",
+      "streaming": false,
+      "sets": [
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
+      "name": "module.replace",
+      "capability": "module.manage",
+      "streaming": false,
+      "sets": [
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
+      "name": "module.unload",
+      "capability": "module.manage",
+      "streaming": false,
+      "sets": [
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
+      "name": "node.diagnose_stream",
+      "capability": "card.read",
+      "streaming": true,
+      "sets": [
+        "workbench",
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
+      "name": "node.methods",
+      "capability": null,
+      "streaming": false,
+      "sets": [
+        "workbench",
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
+      "name": "node.status",
+      "capability": null,
+      "streaming": false,
+      "sets": [
+        "workbench",
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
+      "name": "session.close",
+      "capability": null,
+      "streaming": false,
+      "sets": [
+        "workbench",
+        "console"
+      ],
+      "applies_to": []
+    },
+    {
+      "name": "session.open",
+      "capability": null,
+      "streaming": false,
+      "sets": [
+        "workbench",
+        "console"
+      ],
+      "applies_to": []
+    }
+  ],
+  "rows_sha256": "8a8495b15bc5690f6225b3dc73dfd8226f5aa9ffc9c57a6ec30b1fdf7914ed29",
+  "schema_sha256": "d00d9e67e9bb7b966cb10627731f80263cce3ea48629bc0c28f51c3b0cae9dcc"
+}

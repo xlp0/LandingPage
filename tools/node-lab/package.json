@@ -1,0 +1,11 @@
+{
+  "name": "pagesim-node-lab",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "dependencies": {
+    "@wdio/tauri-service": "1.5.1",
+    "fast-check": "4.11.0",
+    "webdriverio": "9.31.9"
+  }
+}
