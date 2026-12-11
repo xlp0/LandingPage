@@ -14,6 +14,7 @@ assert.ok(rel && !rel.startsWith('..') && !isAbsolute(rel), 'packaged executable
 const row = process.env.TKN_DEVICE_ROW;
 const rows = {
   'desktop-linux-x64': ['linux', 'x64'],
+  'desktop-linux-arm64': ['linux', 'arm64'],
   'desktop-windows-x64': ['win32', 'x64'],
   'desktop-macos-arm64': ['darwin', 'arm64'],
 };
